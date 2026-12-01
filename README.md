@@ -9,3 +9,4 @@ Public demo copies of mockups so they can be opened on any device. Anyone with a
 Pages:
 - Wizard v1: https://gmgos.github.io/gmg-previews/wizard-v1.html (copy of gmg-marketing-toolbox/wizard/Wizard-v1.html)
 - Wizard v1 motion graphic: https://gmgos.github.io/gmg-previews/wizard-v1-motion.html (copy of gmg-marketing-toolbox/wizard/Wizard-v1-motion.html)
+- Stryde recruiting motion graphic: https://gmgos.github.io/gmg-previews/stryde-recruiting-motion.html (copy of stryde-recruiting/motion-graphic/stryde-recruiting.html)
