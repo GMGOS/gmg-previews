@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wizard v1 · motion</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--muted:#454444;--rule:#e5e5e3;--red:#D43840;--red-dk:#A82C32;--red-lt:#E8666C;--tint:#fff0f0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#121212;overflow:hidden;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;overflow:hidden;color:var(--ink)}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.scene.on{opacity:1}
+.dark{background:linear-gradient(90deg,#121212,#262626 55%,#454444);color:#fff}
+.redbg{background:linear-gradient(90deg,#A82C32,#D43840 55%,#E8666C);color:#fff}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;padding:0 160px}
+.eyebrow{font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.3em;color:var(--red)}
+.dark .eyebrow,.redbg .eyebrow{color:#fff;opacity:.85}
+.mega{font-weight:900;font-size:128px;letter-spacing:-5px;line-height:1}
+.big{font-weight:900;font-size:76px;letter-spacing:-3px;line-height:1.05}
+.mid{font-size:38px;line-height:1.35;font-weight:500;opacity:.9}
+.rise{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rise.in{opacity:1;transform:none}
+.pad{padding:90px 140px}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:44px}
+.tile{position:relative;border:2px solid var(--rule);border-radius:12px;padding:24px;background:#fff;opacity:0;transform:scale(.85) translateY(20px);transition:all .45s cubic-bezier(.2,.9,.3,1.3)}
+.tile.in{opacity:1;transform:none}
+.tile .ic{font-size:52px;line-height:1}
+.tile h4{font-size:24px;font-weight:800;margin:14px 0 6px}
+.tile p{font-size:17px;line-height:1.4;color:var(--muted);margin:0}
+.tile .ck{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;transition:all .25s}
+.tile.on{border-color:var(--red);background:var(--tint);transform:scale(1.04)}
+.tile.on .ck{background:var(--red);border-color:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--tint);color:var(--red-dk);font-weight:800;font-size:26px;padding:14px 26px;border-radius:40px;transition:transform .25s}
+.pill.pop{transform:scale(1.12)}
+/* name rows */
+.rows{margin-top:50px;display:flex;flex-direction:column;gap:26px;max-width:1300px}
+.nrow{display:flex;align-items:center;gap:24px;opacity:0;transform:translateX(-40px);transition:all .5s ease}
+.nrow.in{opacity:1;transform:none}
+.gi{width:84px;height:84px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:46px;flex:none}
+.box{flex:1;border:2px solid var(--rule);border-radius:12px;padding:22px 26px;font-size:36px;font-weight:600;min-height:86px;display:flex;align-items:center}
+.box.active{border-color:var(--red)}
+.caret{display:inline-block;width:3px;height:40px;background:var(--red);margin-left:4px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+/* quick answers */
+.qrow{display:grid;grid-template-columns:420px 1fr;align-items:center;gap:30px;padding:26px 0;border-top:2px solid var(--rule)}
+.qname{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:800}
+.qname .gi{width:70px;height:70px;font-size:38px}
+.chips{display:flex;gap:16px;flex-wrap:wrap}
+.chip{border:2px solid var(--rule);border-radius:12px;padding:16px 24px;font-size:26px;font-weight:600;color:var(--ink);background:#fff;transition:all .2s}
+.chip.on{border-color:var(--red);background:var(--tint);color:var(--red-dk);font-weight:800;transform:scale(1.05)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:56px}
+.card{border:2px solid var(--rule);border-radius:16px;padding:34px;opacity:0;transform:translateY(30px);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.card.in{opacity:1;transform:none}
+.card .gi{margin-bottom:18px}
+.card h3{font-size:36px;font-weight:900;letter-spacing:-1px;margin:0 0 6px}
+.card .f{font-size:21px;color:var(--muted);line-height:1.4;min-height:60px}
+.lock{margin-top:22px;border-radius:10px;background:var(--tint);color:var(--red-dk);font-weight:800;font-size:24px;padding:16px 20px;height:76px;display:flex;align-items:center;gap:12px;overflow:hidden;position:relative}
+.lock .amt{position:absolute;left:20px;right:20px;top:100%;font-size:34px;font-weight:900;color:var(--red);transition:top .5s cubic-bezier(.2,.9,.3,1.2)}
+.lock .lk{transition:transform .4s,opacity .4s}
+.lock.open .lk{transform:translateY(-60px);opacity:0}
+.lock.open .amt{top:18px}
+/* total */
+.total{font-weight:900;font-size:180px;letter-spacing:-7px;line-height:1;margin:22px 0 10px;font-variant-numeric:tabular-nums}
+.fine{font-size:20px;opacity:.75;margin-top:40px}
+/* cursor */
+#cursor{position:absolute;left:0;top:0;width:44px;height:44px;z-index:50;pointer-events:none;transition:transform .7s cubic-bezier(.4,.1,.2,1),opacity .3s;opacity:0}
+#cursor svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+#cursor.click svg{transform:scale(.82)}
+.ripple{position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid var(--red);z-index:49;pointer-events:none;animation:rip .5s ease-out forwards}
+@keyframes rip{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(-50%,-50%) scale(4);opacity:0}}
+.logo{height:120px;margin-top:56px}
+#bar{position:absolute;left:0;bottom:0;height:8px;background:var(--red);width:0;z-index:60}
+#replay{position:fixed;right:18px;bottom:18px;z-index:99;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:10px 16px;font:700 13px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+</style></head><body>
+<div id="stage">
+  <!-- 1 hook -->
+  <section class="scene dark" id="s1"><div class="center">
+    <div class="eyebrow rise" id="s1a">Advisor Toolbox</div>
+    <div class="mega rise" id="s1b" style="margin-top:30px">"I can't think<br>of anyone."</div>
+    <div class="mid rise" id="s1c" style="margin-top:40px">Every advisor says it. Let's see if it's true.</div>
+  </div></section>
+
+  <!-- 2 tiles -->
+  <section class="scene pad" id="s2">
+    <div class="eyebrow">Step 1 · Tap what you know</div>
+    <div class="big" style="margin-top:16px">Who do you know that owns one of these?</div>
+    <div class="tiles" id="tiles"></div>
+    <div style="margin-top:40px"><span class="pill" id="cnt">Tap a business you know</span></div>
+  </section>
+
+  <!-- 3 names -->
+  <section class="scene pad" id="s3">
+    <div class="eyebrow">Step 2 · Name them</div>
+    <div class="big" style="margin-top:16px">Which businesses come to mind?</div>
+    <div class="rows" id="nrows"></div>
+  </section>
+
+  <!-- 4 quick answers -->
+  <section class="scene pad" id="s4">
+    <div class="eyebrow">Step 3 · A few quick taps</div>
+    <div class="big" style="margin-top:16px;margin-bottom:40px">Do they own their building?</div>
+    <div id="qrows"></div>
+  </section>
+
+  <!-- 5 teaser / unlock -->
+  <section class="scene pad" id="s5">
+    <div class="eyebrow">Step 4 · Unlock</div>
+    <div class="big" style="margin-top:16px">🎉 You spotted opportunities at 3 businesses!</div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- 6 total -->
+  <section class="scene redbg" id="s6"><div class="center">
+    <div class="eyebrow">From "I can't think of anyone"</div>
+    <div class="total" id="total">$0</div>
+    <div class="mid">in potential tax savings across 3 businesses you already knew.</div>
+    <div class="fine">Illustration based on typical results. Real numbers come from each Cash Recovery Analysis.</div>
+  </div></section>
+
+  <!-- 7 end card -->
+  <section class="scene dark" id="s7"><div class="center">
+    <div class="big rise" id="s7a">You bring the relationship.</div>
+    <div class="big rise" id="s7b" style="color:var(--red-lt);margin-top:10px">GMG brings the expertise.</div>
+    <div class="mid rise" id="s7c" style="margin-top:50px">Find yours in the Advisor Toolbox.</div>
+    <img class="logo rise" id="s7d" src="https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/r215rndw/hpr/y4g/8zg/GMG%20Logo.png" alt="GMG">
+  </div></section>
+
+  <div id="cursor"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.5L16 20l-3 1.5-3.5-7.5L4 18z" fill="#121212" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+  <div id="bar"></div>
+</div>
+<button id="replay" onclick="play()">↻ Replay</button>
+<script>
+const $=s=>document.querySelector(s),stage=$("#stage");
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener("resize",fit);fit();
+
+// Hooks from 📗 How GMG Explains Its Services to Advisors
+const TOP=[["🏨","Hotel","8 or 9 of 10 have never done Cost Seg."],["🏭","Manufacturer","Often qualify for more than one incentive."],["🏢","Apartment complex","One of the most often missed."],["🚗","Auto dealer","Every remodel is a new study."],["🍽️","Restaurant","Build-outs count, even leased."],["🦷","Medical or dental office","More rooms, more savings."],["🏡","Senior living","Often missed, usually big."],["🔑","Rental property owner","A top fit when run as a business."],["📋","Property management","They know other owners."],["🕊️","Funeral home","A best fit few think of."]];
+// Savings math (Ryan): building x 0.074; employees x 20% x $2,400 (non-manufacturers)
+const BIZ=[
+ {ic:"🏨",n:"Harbor Inn",f:"Owns the building · $1M–$3M · 11–25 employees",lo:79280,hi:234000,own:0,val:2,emp:1},
+ {ic:"🍽️",n:"Rossi Trattoria",f:"Owns the building · $500K–$1M · 11–25 employees",lo:42280,hi:86000,own:0,val:1,emp:1},
+ {ic:"🚗",n:"Metro Ford",f:"Owns the building · $1M–$3M · 26–50 employees",lo:86480,hi:246000,own:0,val:2,emp:2}];
+const money=n=>"$"+Math.round(n).toLocaleString();
+let timers=[];const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+const show=id=>{document.querySelectorAll(".scene").forEach(s=>s.classList.toggle("on",s.id===id))};
+const cur=$("#cursor");
+function moveTo(el,dx=.5,dy=.55){const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k=sr.width/1920;
+  const x=(r.left-sr.left)/k+r.width/k*dx,y=(r.top-sr.top)/k+r.height/k*dy;cur.style.opacity=1;cur.style.transform=`translate(${x}px,${y}px)`;return[x,y]}
+function tap(el,fn,dx,dy){const p=moveTo(el,dx,dy);at(0,()=>{});setTimeout(()=>{cur.classList.add("click");const r=document.createElement("div");r.className="ripple";r.style.left=p[0]+"px";r.style.top=p[1]+"px";stage.appendChild(r);setTimeout(()=>r.remove(),600);fn&&fn();setTimeout(()=>cur.classList.remove("click"),150)},720)}
+function type(el,text,ms){el.innerHTML='<span></span><i class="caret"></i>';const s=el.firstChild;let i=0;const step=ms/text.length;const t=setInterval(()=>{s.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(t)}},step);timers.push(t)}
+function countUp(el,to,ms){const t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=money(to*e);if(p<1)requestAnimationFrame(f);else el.textContent=money(to)}requestAnimationFrame(f)}
+
+function build(){
+ $("#tiles").innerHTML=TOP.map(([ic,t,h],i)=>`<div class="tile" id="t${i}"><span class="ck">✓</span><div class="ic">${ic}</div><h4>${t}</h4><p>${h}</p></div>`).join("");
+ $("#nrows").innerHTML=BIZ.map((b,i)=>`<div class="nrow" id="r${i}"><span class="gi">${b.ic}</span><div class="box" id="b${i}"></div></div>`).join("");
+ $("#qrows").innerHTML=BIZ.map((b,i)=>`<div class="qrow"><div class="qname"><span class="gi">${b.ic}</span>${b.n}</div><div class="chips"><span class="chip" id="q${i}a">Yes</span><span class="chip">No</span><span class="chip">Not sure</span><span class="chip" id="q${i}v1">$500K–$1M</span><span class="chip" id="q${i}v2">$1M–$3M</span></div></div>`).join("");
+ $("#cards").innerHTML=BIZ.map((b,i)=>`<div class="card" id="c${i}"><span class="gi">${b.ic}</span><h3>${b.n}</h3><div class="f">${b.f}</div><div class="lock" id="l${i}"><span class="lk">🔒 Savings unlock next</span><span class="amt">${money(b.lo)} – ${money(b.hi)}</span></div></div>`).join("");
+ $("#cnt").textContent="Tap a business you know";$("#total").textContent="$0";
+ document.querySelectorAll(".rise,.in,.on,.open").forEach(e=>{if(!e.classList.contains("scene"))e.classList.remove("in","on","open")});
+}
+const TOTAL_MS=38000;
+function play(){
+ timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];build();cur.style.opacity=0;
+ const bar=$("#bar");bar.style.transition="none";bar.style.width="0";requestAnimationFrame(()=>{bar.style.transition=`width ${TOTAL_MS}ms linear`;bar.style.width="100%"});
+ // 1 hook 0-4.5s
+ show("s1");at(300,()=>$("#s1a").classList.add("in"));at(700,()=>$("#s1b").classList.add("in"));at(2000,()=>$("#s1c").classList.add("in"));
+ // 2 tiles 4.5-12s
+ at(4500,()=>{show("s2");TOP.forEach((_,i)=>at(i*90,()=>$("#t"+i).classList.add("in")))});
+ const picks=[0,4,3];let n=0;
+ picks.forEach((ti,k)=>at(6300+k*1500,()=>tap($("#t"+ti),()=>{$("#t"+ti).classList.add("on");n++;const c=$("#cnt");c.textContent=`🎉 ${n} ${n===1?"opportunity":"opportunities"} spotted`;c.classList.add("pop");setTimeout(()=>c.classList.remove("pop"),250)})));
+ // 3 names 12-18s
+ at(11800,()=>{cur.style.opacity=0;show("s3");BIZ.forEach((b,i)=>at(300+i*1600,()=>{$("#r"+i).classList.add("in");const bx=$("#b"+i);document.querySelectorAll(".box").forEach(x=>x.classList.remove("active"));bx.classList.add("active");type(bx,b.n,900)}))});
+ // 4 quick answers 18-24s
+ at(17600,()=>{show("s4");BIZ.forEach((b,i)=>{at(500+i*1500,()=>tap($(`#q${i}a`),()=>$(`#q${i}a`).classList.add("on")));at(1250+i*1500,()=>tap($(`#q${i}v${b.val}`),()=>$(`#q${i}v${b.val}`).classList.add("on")))})});
+ // 5 teaser + unlock 24-30.5s
+ at(23400,()=>{cur.style.opacity=0;show("s5");BIZ.forEach((_,i)=>at(200+i*250,()=>$("#c"+i).classList.add("in")));BIZ.forEach((_,i)=>at(3000+i*450,()=>$("#l"+i).classList.add("open")))});
+ // 6 total 30.5-34.5s
+ const total=BIZ.reduce((a,b)=>a+b.hi,0);
+ at(30200,()=>{show("s6");at(400,()=>countUp($("#total"),total,2200));at(2700,()=>{$("#total").textContent="Up to "+money(total)})});
+ // 7 end 34.5-38s
+ at(34400,()=>{show("s7");["#s7a","#s7b","#s7c","#s7d"].forEach((s,k)=>at(200+k*450,()=>$(s).classList.add("in")))});
+ at(TOTAL_MS+2500,play);
+}
+document.fonts.ready.then(play);
+</script></body></html>
