@@ -382,7 +382,7 @@ calc(){const n=esc(who());return`<div class="eyebrow">Cash Recovery Analysis</di
 ${S.next==="with"?`<div class="msg"><div class="mh"><b>With ${n} right now? Say this</b></div><pre>"${S.first||"Hi"}, I want to show you something. Your building might qualify for tax savings that could put real money back into the business. Let's answer a few questions together and see what the numbers look like."</pre></div>`:""}
 <details class="dev"><summary>What happens next (for the build team)</summary><code>Opens Client Updater Calculator on a client page with ${n}'s client ID.
 Updater tags for this choice: ${S.next==="with"?"Calculator Update, Client Entered":"Calculator Update, Advisor Entered"}
-(Updater page: [component client-updater-calculator tags="${S.next==="with"?"Calculator Update,Client Entered":"Calculator Update,Advisor Entered"}" ...]
+(Updater: client-updater-calculator, tags="${S.next==="with"?"Calculator Update,Client Entered":"Calculator Update,Advisor Entered"}")
 Every tag must be in ActiveCampaign and the Make Tag Translator first.)</code></details>
 <div class="nav"><button class="btn ghost" onclick="go('next')">← Back</button><button class="btn" onclick="openUpdater()">Open ${n}'s Cash Recovery Analysis →</button></div>`},
 
