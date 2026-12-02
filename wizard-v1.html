@@ -155,7 +155,7 @@ const COST_SEG=0.074, MFG_PER=3200, NON_PER=0.20*2400;
 
 let S, step;
 function reset(){S={path:null,first:"",last:"",company:"",email:"",rel:null,industry:null,other:"",owns:null,otherProp:null,value:null,emp:null,saved:false,demo:false,next:null,picks:[],cands:{},done:[],list:[],cur:null,full:""};step="start";render()}
-const $=s=>document.querySelector(s);
+const qs=s=>document.querySelector(s);
 const money=n=>"$"+Math.round(n).toLocaleString();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const who=()=>S.first||S.company||"this business";
@@ -186,7 +186,7 @@ function nextStep(){const L=steps();let i=L.indexOf(step)+1;if(L[i]==="value"&&!
 function prevStep(){const L=steps();let i=L.indexOf(step)-1;if(L[i]==="value"&&!hasProp())i--;go(i<0?"start":L[i])}
 
 function render(){
-  const app=$("#app");
+  const app=qs("#app");
   if(step==="start"){app.innerHTML=startHTML();return}
   if(step==="calc"||step==="kit"||step==="intro"||step==="next"){app.innerHTML=`<div class="layout"><div class="card">${SCREENS[step]()}</div>${meterHTML()}</div>`;after();return}
   const L=steps(),i=L.indexOf(step),pct=Math.round((i+1)/L.length*100);
@@ -257,7 +257,7 @@ return`<div class="q">${q}</div>
 ${S.industry==="Something else"?`<div style="margin-top:14px"><input type="text" placeholder="What kind of business?" value="${esc(S.other)}" oninput="S.other=this.value"></div>`:""}
 ${boost(B[0],B[1])}
 <div style="margin-top:28px"><div class="q" style="font-size:22px">What's the name of ${n}'s business?</div><p class="sub">So we can personalize ${n}'s results.</p>
-<input type="text" id="co" placeholder="Business name" value="${esc(S.company)}" oninput="S.company=this.value;$('#nx').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&this.value.trim())nextStep()"></div>
+<input type="text" id="co" placeholder="Business name" value="${esc(S.company)}" oninput="S.company=this.value;qs('#nx').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&this.value.trim())nextStep()"></div>
 ${navHTML(ok)}`},
 
 multi(){const tile=(ic,t,h,label)=>{const on=S.picks.includes(t);return`<div class="tile ${on?"on":""}" onclick="togglePick('${t}')"><span class="ck">${on?"✓":""}</span><div class="ic">${ic}</div><h4>${esc(label||t)}</h4>${h?`<p>${h}</p>`:""}</div>`};
@@ -312,7 +312,7 @@ ${done.map(i=>resultCard(i)).join("")}${later.map(i=>laterCard(i)).join("")}
 <div class="nav"><button class="btn ghost" onclick="prevStep()">← Back</button><button class="btn" onclick="window.open(location.href.split('#')[0],'_blank')">Find more opportunities →</button></div>${listDevHTML()}`},
 bizname(){const ok=S.company.trim().length>0;return`
 <div class="q">What's the name of the ${esc(ind().toLowerCase())} you're thinking of?</div><p class="sub">Just the business name is enough to get started.</p>
-<input type="text" placeholder="Business name" value="${esc(S.company)}" oninput="S.company=this.value;$('#nx').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&this.value.trim())nextStep()">
+<input type="text" placeholder="Business name" value="${esc(S.company)}" oninput="S.company=this.value;qs('#nx').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&this.value.trim())nextStep()">
 ${boost("","")}${navHTML(ok,"Let's explore")}`},
 
 owns(){const n=esc(who());let B=[];
@@ -383,7 +383,7 @@ ${S.next==="with"?`<div class="msg"><div class="mh"><b>With ${n} right now? Say 
 Updater tags for this choice: ${S.next==="with"?"Calculator Update, Client Entered":"Calculator Update, Advisor Entered"}
 (Updater page: [component client-updater-calculator tags="${S.next==="with"?"Calculator Update,Client Entered":"Calculator Update,Advisor Entered"}" ...]
 Every tag must be in ActiveCampaign and the Make Tag Translator first.)</code></details>
-<div class="nav"><button class="btn ghost" onclick="go('next')">← Back</button><button class="btn" onclick="toast('In the live version, this opens the calculator updater with ${n}\\'s saved record.')">Open ${n}'s Cash Recovery Analysis →</button></div>`},
+<div class="nav"><button class="btn ghost" onclick="go('next')">← Back</button><button class="btn" onclick="openUpdater()">Open ${n}'s Cash Recovery Analysis →</button></div>`},
 
 kit(){const n=esc(who());const m=messages();return`
 <div class="eyebrow">Your approach</div><div class="q">${em()}Here's how to start the conversation with ${n}</div>
@@ -417,8 +417,11 @@ function messages(){
 
 // Relationship tags (Ryan, Dec 2, 2026): one per card
 const relTag=r=>({client:"Relationship Client",friend:"Relationship Warm",biz:"Relationship Warm",know:"Relationship Cold"})[r]||"";
-function devHTML(){const tags=["wizard-v1","wizard-path-"+S.path,relTag(S.rel),"wizard-own-"+(S.owns==="no"?(S.otherProp==="yes"?"other-property":"no"):S.owns),
-  S.value!=null?"wizard-value-"+["u500k","500k-1m","1m-3m","3m-plus","unknown"][S.value]:null,S.emp!=null?"wizard-emp-"+["0","1-10","11-25","26-50","51-100","100-plus","unknown"][S.emp]:null,S.demo?"Demo":null].filter(Boolean);
+// Detail tags (Ryan, Dec 2, 2026): no base or path tags; one consistent "Category Value" format
+const propTag=(o,other)=>o==="yes"?"Property Owns":o==="unsure"?"Property Unsure":o==="no"?(other==="yes"?"Property Leases Owns Other":"Property Leases"):null;
+const valTag=v=>v==null?null:["Building Value Under 500K","Building Value 500K-1M","Building Value 1M-3M","Building Value Over 3M","Building Value Unknown"][v];
+const empTag=e=>e==null?null:["Employees 0","Employees 1-10","Employees 11-25","Employees 26-50","Employees 51-100","Employees 100 Plus","Employees Unknown"][e];
+function devHTML(){const tags=[relTag(S.rel),propTag(S.owns,S.otherProp),valTag(S.value),empTag(S.emp),S.demo?"Demo":null].filter(Boolean);
   return`<details class="dev"><summary>What gets saved (for the build team)</summary><code>Client Creator Short
 first name: ${esc(S.first)}
 last name: ${esc(S.last)}
@@ -444,8 +447,20 @@ function facts(e){const a=[e.t==="Something else"?"Business":e.t];
 function saveList(){const L=named();let bad=null;
   L.forEach(i=>{const e=S.list[i];if(e.later)return;const p=(e.full||"").trim().split(/\s+/).filter(Boolean);
     if(p.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((e.email||"").trim()))bad=bad||e.n});
-  if(bad){$("#err").textContent=`Add the owner's first and last name and email for ${bad}, or tap "I'll get this later."`;return}
-  L.forEach(i=>{const e=S.list[i];if(e.later){e.saved=false;return}const p=e.full.trim().split(/\s+/);e.first=p[0];e.last=p.slice(1).join(" ");e.saved=true});nextStep()}
+  if(bad){qs("#err").textContent=`Add the owner's first and last name and email for ${bad}, or tap "I'll get this later."`;return}
+  L.forEach(i=>{const e=S.list[i];if(e.later){e.saved=false;return}const p=e.full.trim().split(/\s+/);e.first=p[0];e.last=p.slice(1).join(" ");e.email=e.email.trim();if(!LIVE())e.saved=true});
+  if(!LIVE()){nextStep();return}
+  saveListLive(L)}
+// Live save for Path 3: one client card per business, one at a time; keep each client ID; run the export once at the end
+async function saveListLive(L){if(S.saving)return;S.saving=true;const err=qs("#err");err.textContent="Saving…";
+  let newly=0;const failed=[];
+  for(const i of L){const e=S.list[i];if(e.later||e.saved)continue;
+    const id=await gwCreate({first:e.first,last:e.last,email:e.email,company:e.n.trim(),industry:e.t,tags:tagsFor({rel:e.rel,owns:e.owns,value:e.value,emp:e.emp})});
+    if(id){e.clientId=id;e.saved=true;newly++}else failed.push(e.n)}
+  if(newly)await gwExport();
+  S.saving=false;
+  if(failed.length){err.textContent=`We couldn't save ${failed.join(", ")}. Tap the button again to retry (saved ones won't be saved twice).`;return}
+  nextStep()}
 function withE(e,fn){const keep={first:S.first,company:S.company,industry:S.industry,rel:S.rel,owns:S.owns,otherProp:S.otherProp};
   Object.assign(S,{first:e.first||"",company:e.n,industry:e.t,rel:e.rel,owns:e.owns,otherProp:null});const r=fn();Object.assign(S,keep);return r}
 function resultCard(i){const e=S.list[i],s=savingsFor(e),m=withE(e,messages);
@@ -460,16 +475,37 @@ function listMeterHTML(){const L=named(),sv=L.filter(i=>S.list[i].saved);let lo=
   <div class="amt"><small>Potential tax savings</small><div>${sv.length?((lo||hi)?rangeTxt(lo,hi,open):"Let's find out"):`<span style="font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0">🔒 Unlocks with your results</span>`}</div></div>
   <ul>${L.map(i=>{const e=S.list[i];const d=[e.rel,e.owns,e.emp!=null].filter(Boolean).length;return`<li class="${e.saved||d===3?"done":""}"><span class="ck">${e.saved||d===3?"✓":""}</span><div>${icon(e.t)} ${esc(e.n)}<em>${e.saved?"Saved to your clients":e.later?"Get info later":d===3?"Ready":d+" of 3 answered"}</em></div></li>`}).join("")}</ul></aside>`}
 function listDevHTML(){const L=named().filter(i=>S.list[i].saved);if(!L.length)return"";
-  return`<details class="dev"><summary>What gets saved (for the build team)</summary><code>${L.map(i=>{const e=S.list[i];return`Client Creator Short: ${esc(e.first)} | ${esc(e.last)} | ${esc(e.email)} | ${esc(e.n)} | ${esc(gwInd(e.t))}\nTags: wizard-v1, wizard-path-C, ${relTag(e.rel)}, wizard-own-${e.owns}${e.value!=null?", wizard-value-"+["u500k","500k-1m","1m-3m","3m-plus","unknown"][e.value]:""}, wizard-emp-${["0","1-10","11-25","26-50","51-100","100-plus","unknown"][e.emp]}${S.demo?", Demo":""}`}).join("\n\n")}\n\nNo client emails: wizard entries are kept out of ActiveCampaign client follow-up.</code></details>`}
-function save(){const e=$("#err");
+  return`<details class="dev"><summary>What gets saved (for the build team)</summary><code>${L.map(i=>{const e=S.list[i];return`Client Creator Short: ${esc(e.first)} | ${esc(e.last)} | ${esc(e.email)} | ${esc(e.n)} | ${esc(gwInd(e.t))}\nTags: ${[relTag(e.rel),propTag(e.owns),valTag(e.value),empTag(e.emp),S.demo?"Demo":null].filter(Boolean).join(", ")}`}).join("\n\n")}\n\nNo client emails: wizard entries are kept out of ActiveCampaign client follow-up.</code></details>`}
+// ---- Live mode: on GMG Pages a small bridge script sets window.GMG ($http, $store, advisor ID). ----
+// In the public preview there is no bridge, so nothing is saved (mock mode).
+const LIVE=()=>!!(window.GMG&&window.GMG.http);
+const GW="https://portal.gmgsavings.com/gateway/?";
+// Same request Client Creator Short sends (we don't use or change that component)
+async function gwCreate(c){const G=window.GMG;let r=null;
+  try{r=await G.http.post(GW+"createClient",{agent_id:G.agentId(),Company_Name:c.company,Contact_First_Name:c.first,Contact_Last_Name:c.last,Email:c.email,"Industry:":gwInd(c.industry||"Something else"),Track_Source:"Web Signup",tag:c.tags.join(","),reroute:true},{"Content-Type":"form-data"})}
+  catch(x){console.log("Wizard: createClient error",x)}
+  console.log("Wizard: createClient reply for",c.company,r);
+  return r&&r.data&&r.data.insert_id?String(r.data.insert_id):""}
+// Exports cards created in the last minute to Make: run once, after all saves
+async function gwExport(){try{await window.GMG.http.post(GW+"retoolWorkflow",{workflow_name:"Auto Export Client Creator Short"})}catch(x){console.log("Wizard: export error",x)}}
+function tagsFor(o){return[relTag(o.rel),propTag(o.owns,o.otherProp),valTag(o.value),empTag(o.emp),S.demo?"Demo":null].filter(Boolean)}
+// Load the calculator updater in place: set $store.clientId first (the updater reads it when it loads)
+function openUpdater(){if(!LIVE()){toast("In the live version, this opens the calculator updater with "+who()+"'s saved record.");return}
+  const G=window.GMG;G.store.clientId=S.clientId;G.store.wizardUpdater=S.next==="with"?"client":"advisor";
+  qs("#app").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
+function save(){const e=qs("#err");
   if(!S.first.trim()||!S.last.trim()||!S.company.trim()){e.textContent="Please fill in first name, last name and business name.";return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim())){e.textContent="Please enter their email address.";return}
-  S.saved=true;go("preview")}
+  if(!LIVE()){S.saved=true;go("preview");return}
+  if(S.saving)return;S.saving=true;e.textContent="Saving…";
+  gwCreate({first:S.first.trim(),last:S.last.trim(),email:S.email.trim(),company:S.company.trim(),industry:S.industry,tags:tagsFor(S)}).then(async id=>{
+    S.saving=false;if(!id){e.textContent="We couldn't save this client. Please try again.";return}
+    S.clientId=id;S.saved=true;await gwExport();go("preview")})}
 function togglePick(t){const i=S.picks.indexOf(t);if(i>=0){S.picks.splice(i,1);S.list=S.list.filter(e=>e.t!==t)}else S.picks.push(t);render()}
-function multiState(){const k=S.picks.length,c=$("#mcnt"),b=$("#nx");if(!c)return;
+function multiState(){const k=S.picks.length,c=qs("#mcnt"),b=qs("#nx");if(!c)return;
   c.textContent=k===0?"Tap a business you know":k===1?"🎉 1 opportunity spotted":`🎉 ${k} opportunities spotted`;b.disabled=k===0}
 function goCands(){S.picks.forEach(t=>{if(!S.list.some(e=>e.t===t))S.list.push({t,n:""})});go("cands")}
-function candState(){const k=S.list.filter(e=>e.n.trim()).length,c=$("#ccnt"),b=$("#nx");if(!c)return;
+function candState(){const k=S.list.filter(e=>e.n.trim()).length,c=qs("#ccnt"),b=qs("#nx");if(!c)return;
   c.textContent=k===0?"Add at least one name":k===1?"🎉 1 business named":`🎉 ${k} businesses named`;b.disabled=k===0}
 function startCand(i){if(i<0)return;S.cur=i;S.industry=S.list[i].t;S.company=S.list[i].n;go("rel")}
 function nextUp(){return S.list.map((e,i)=>i).filter(i=>S.list[i].n.trim()&&i!==S.cur&&!S.done.includes(i))}
@@ -477,8 +513,8 @@ function nextCand(i){S.done.push(S.cur);Object.assign(S,{first:"",last:"",email:
 function nextUpHTML(){if(S.path!=="C")return"";const L=nextUp();if(!L.length)return"";
   return`<div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)"><div class="eyebrow">Next up on your list</div><div class="opts">${L.map(i=>{const e=S.list[i];return`<button class="opt" onclick="nextCand(${i})">${esc(e.n)} <span style="color:var(--muted);font-weight:400">· ${esc(e.t==="Something else"?"Business":e.t)}</span> →</button>`}).join("")}</div></div>`}
 function filterInd(q){q=q.toLowerCase().trim();document.querySelectorAll("#pills .opt").forEach(b=>{b.style.display=!q||b.dataset.t.includes(q)||b.dataset.t==="something else"?"":"none"})}
-function copy(id){navigator.clipboard&&navigator.clipboard.writeText($("#"+id).textContent);toast("Copied")}
-function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove("show"),2600)}
-function after(){if(step==="multi")multiState();if(step==="cands")candState();if(step==="industry"&&S.industry){const c=$("#co");if(c&&!c.value)c.focus()}const f=document.querySelector(".card input[type=text]");if(f&&((step==="name"&&!S.nameDone)||step==="bizname")){f.focus();f.setSelectionRange(f.value.length,f.value.length)}}
+function copy(id){navigator.clipboard&&navigator.clipboard.writeText(qs("#"+id).textContent);toast("Copied")}
+function toast(t){const x=qs("#toast");x.textContent=t;x.classList.add("show");clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove("show"),2600)}
+function after(){if(step==="multi")multiState();if(step==="cands")candState();if(step==="industry"&&S.industry){const c=qs("#co");if(c&&!c.value)c.focus()}const f=document.querySelector(".card input[type=text]");if(f&&((step==="name"&&!S.nameDone)||step==="bizname")){f.focus();f.setSelectionRange(f.value.length,f.value.length)}}
 reset();
 </script></body></html>
