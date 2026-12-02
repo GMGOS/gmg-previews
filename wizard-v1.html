@@ -153,9 +153,10 @@ const RELS={A:[["client","They're already my client"],["friend","A friend or fam
             C:[["client","They're already my client"],["friend","I know the owner personally"],["biz","Through business or networking"],["know","I just know the business"]]};
 const COST_SEG=0.074, MFG_PER=3200, NON_PER=0.20*2400;
 
-let S, step;
+// var (not let): GMG Pages runs this script inside eval, where let/const stay private; inline handlers need S
+var S, step;
 function wzReset(){S={path:null,first:"",last:"",company:"",email:"",rel:null,industry:null,other:"",owns:null,otherProp:null,value:null,emp:null,saved:false,demo:false,next:null,picks:[],cands:{},done:[],list:[],cur:null,full:""};step="start";wzRender()}
-const qs=s=>document.querySelector(s);
+function qs(s){return document.querySelector(s)}
 const money=n=>"$"+Math.round(n).toLocaleString();
 // Entities built from char codes: the Pages editor decodes literal entity text inside scripts
 const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
