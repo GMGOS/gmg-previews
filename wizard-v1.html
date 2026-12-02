@@ -157,7 +157,8 @@ let S, step;
 function reset(){S={path:null,first:"",last:"",company:"",email:"",rel:null,industry:null,other:"",owns:null,otherProp:null,value:null,emp:null,saved:false,demo:false,next:null,picks:[],cands:{},done:[],list:[],cur:null,full:""};step="start";render()}
 const qs=s=>document.querySelector(s);
 const money=n=>"$"+Math.round(n).toLocaleString();
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Entities built from char codes: the Pages editor decodes literal entity text inside scripts
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const who=()=>S.first||S.company||"this business";
 const icon=t=>{const h=TOP_HOOKS.find(x=>x[1]===t);return h?h[0]:"🏪"};
 const em=()=>S.industry?icon(S.industry)+" ":"";
