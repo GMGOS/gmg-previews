@@ -111,9 +111,6 @@ label.f{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .saved{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:8px;background:#f7f7f5;margin:0 0 20px;font-size:15px}
 .saved .ck{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
-details.dev{margin-top:22px;font-size:13px;color:var(--muted)}
-details.dev summary{cursor:pointer;font-weight:600}
-details.dev code{display:block;white-space:pre-wrap;background:#f7f7f5;border-radius:6px;padding:12px;margin-top:8px;font-size:12px}
 .err{color:var(--red);font-size:13px;margin-top:10px;min-height:1em}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#121212;color:#fff;padding:12px 18px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.show{opacity:1}
@@ -312,7 +309,7 @@ return`<div class="q">Here's what you found</div>
 <p class="sub">${done.length?`${done.length} saved to your clients. `:""}An illustration based on typical results. Real numbers come from each business's Cash Recovery Analysis.</p>${total}
 ${done.map(i=>resultCard(i)).join("")}${later.map(i=>laterCard(i)).join("")}
 <p style="margin-top:6px;font-size:16px;color:var(--ink)"><b>You bring the relationship. GMG brings the expertise.</b></p>
-<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><button class="btn" onclick="window.open(location.href.split('#')[0],'_blank')">Find more opportunities →</button></div>${listDevHTML()}`},
+<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><button class="btn" onclick="window.open(location.href.split('#')[0],'_blank')">Find more opportunities →</button></div>`},
 bizname(){const ok=S.company.trim().length>0;return`
 <div class="q">What's the name of the ${esc(ind().toLowerCase())} you're thinking of?</div><p class="sub">Just the business name is enough to get started.</p>
 <input type="text" placeholder="Business name" value="${esc(S.company)}" oninput="S.company=this.value;qs('#nx').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&this.value.trim())wzNext()">
@@ -376,16 +373,13 @@ next(){const n=esc(who());return`
 <button class="goal" onclick="S.next='with';wzGo('calc')"><div class="hd"><span class="gi">👥</span><h4>I'm with ${n}, or on the phone with ${n}</h4></div><p>Let's build ${n}'s Cash Recovery Analysis together, right now.</p></button>
 <button class="goal" onclick="S.next='info';wzGo('calc')"><div class="hd"><span class="gi">📋</span><h4>I have ${n}'s info. Let's build the report.</h4></div><p>I'll enter what I know and build ${n}'s Cash Recovery Analysis.</p></button>
 <button class="goal" onclick="S.next='approach';wzGo('kit')"><div class="hd"><span class="gi">💬</span><h4>Help me approach ${n}</h4></div><p>Give me the words to start the conversation.</p></button>
-</div>${devHTML()}`},
+</div>`},
 
 calc(){const n=esc(who());return`<div class="eyebrow">Cash Recovery Analysis</div>
 <div class="q">${em()}Let's put real numbers behind it</div><p class="sub">${n}'s record is saved, so we already have a head start.</p>
 <div class="known"><span>${esc(S.company)}</span><span>${esc(ind())}</span>${S.value!=null?`<span>${esc(VALUES[S.value].t)}</span>`:""}${S.emp!=null?`<span>${esc(EMPS[S.emp].t)} employees</span>`:""}</div>
 ${S.next==="with"?`<div class="msg"><div class="mh"><b>With ${n} right now? Say this</b></div><pre>"${S.first||"Hi"}, I want to show you something. Your building might qualify for tax savings that could put real money back into the business. Let's answer a few questions together and see what the numbers look like."</pre></div>`:""}
-<details class="dev"><summary>What happens next (for the build team)</summary><code>Opens Client Updater Calculator on a client page with ${n}'s client ID.
-Updater tags for this choice: ${S.next==="with"?"Calculator Update, Client Entered":"Calculator Update, Advisor Entered"}
-(Updater: client-updater-calculator, tags="${S.next==="with"?"Calculator Update,Client Entered":"Calculator Update,Advisor Entered"}")
-Every tag must be in ActiveCampaign and the Make Tag Translator first.)</code></details>
+
 <div class="nav"><button class="btn ghost" onclick="wzGo('next')">← Back</button><button class="btn" onclick="openUpdater()">Open ${n}'s Cash Recovery Analysis →</button></div>`},
 
 kit(){const n=esc(who());const m=messages();return`
@@ -420,21 +414,12 @@ function messages(){
 
 // Relationship tags (Ryan, Dec 2, 2026): one per card
 const relTag=r=>({client:"Relationship Client",friend:"Relationship Warm",biz:"Relationship Warm",know:"Relationship Cold"})[r]||"";
-// Detail tags (Ryan, Dec 2, 2026): no base or path tags; one consistent "Category Value" format
-const propTag=(o,other)=>o==="yes"?"Property Owns":o==="unsure"?"Property Unsure":o==="no"?(other==="yes"?"Property Leases Owns Other":"Property Leases"):null;
-const valTag=v=>v==null?null:["Building Value Under 500K","Building Value 500K-1M","Building Value 1M-3M","Building Value Over 3M","Building Value Unknown"][v];
-const empTag=e=>e==null?null:["Employees 0","Employees 1-10","Employees 11-25","Employees 26-50","Employees 51-100","Employees 100 Plus","Employees Unknown"][e];
-function devHTML(){const tags=[relTag(S.rel),propTag(S.owns,S.otherProp),valTag(S.value),empTag(S.emp),S.demo?"Demo":null].filter(Boolean);
-  return`<details class="dev"><summary>What gets saved (for the build team)</summary><code>Client Creator Short
-first name: ${esc(S.first)}
-last name: ${esc(S.last)}
-email: ${esc(S.email)}
-company: ${esc(S.company)}
-industry: ${esc(gwInd(S.industry))}
+// Profile tags (Ryan, Dec 2, 2026): the Advisor's wizard answers, grouped under "Profile";
+// ranges numbered so they sort in order in a tags table
+const propTag=(o,other)=>o==="yes"?"Profile Building Owns":o==="unsure"?"Profile Building Unsure":o==="no"?(other==="yes"?"Profile Building Leases Owns Other":"Profile Building Leases"):null;
+const valTag=v=>v==null?null:["Profile Building Value 1 Under 500K","Profile Building Value 2 500K-1M","Profile Building Value 3 1M-3M","Profile Building Value 4 Over 3M","Profile Building Value 5 Unknown"][v];
+const empTag=e=>e==null?null:["Profile Employees 1 None","Profile Employees 2 1-10","Profile Employees 3 11-25","Profile Employees 4 26-50","Profile Employees 5 51-100","Profile Employees 6 100 Plus","Profile Employees 7 Unknown"][e];
 
-Tags: ${tags.join(", ")}
-
-No client emails: wizard entries are kept out of ActiveCampaign client follow-up.</code></details>`}
 
 const VSHORT=["Under $500K","$500K–$1M","$1M–$3M","Over $3M","No idea"];
 const ESHORT=["Just the owner","1–10","11–25","26–50","51–100","100+","Not sure"];
@@ -477,8 +462,7 @@ function listMeterHTML(){const L=named(),sv=L.filter(i=>S.list[i].saved);let lo=
   return`<aside class="meter"><div class="top"><div class="eyebrow">Your list</div><div class="who">${L.length} ${L.length===1?"business":"businesses"}</div></div>
   <div class="amt"><small>Potential tax savings</small><div>${sv.length?((lo||hi)?rangeTxt(lo,hi,open):"Let's find out"):`<span style="font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0">🔒 Unlocks with your results</span>`}</div></div>
   <ul>${L.map(i=>{const e=S.list[i];const d=[e.rel,e.owns,e.emp!=null].filter(Boolean).length;return`<li class="${e.saved||d===3?"done":""}"><span class="ck">${e.saved||d===3?"✓":""}</span><div>${icon(e.t)} ${esc(e.n)}<em>${e.saved?"Saved to your clients":e.later?"Get info later":d===3?"Ready":d+" of 3 answered"}</em></div></li>`}).join("")}</ul></aside>`}
-function listDevHTML(){const L=named().filter(i=>S.list[i].saved);if(!L.length)return"";
-  return`<details class="dev"><summary>What gets saved (for the build team)</summary><code>${L.map(i=>{const e=S.list[i];return`Client Creator Short: ${esc(e.first)} | ${esc(e.last)} | ${esc(e.email)} | ${esc(e.n)} | ${esc(gwInd(e.t))}\nTags: ${[relTag(e.rel),propTag(e.owns),valTag(e.value),empTag(e.emp),S.demo?"Demo":null].filter(Boolean).join(", ")}`}).join("\n\n")}\n\nNo client emails: wizard entries are kept out of ActiveCampaign client follow-up.</code></details>`}
+
 // ---- Live mode: on GMG Pages a small bridge script sets window.GMG ($http, $store, advisor ID). ----
 // In the public preview there is no bridge, so nothing is saved (mock mode).
 const LIVE=()=>!!(window.GMG&&window.GMG.http);
