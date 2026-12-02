@@ -127,7 +127,12 @@ details.dev code{display:block;white-space:pre-wrap;background:#f7f7f5;border-ra
 // (from 📗 How GMG Explains Its Services to Advisors). "Strategic Partnership" and "Agent" are left out on purpose.
 const TOP=["Hotel","Manufacturing","Auto Dealership","Restaurant","Medical","Funeral Home"];
 const OTHERS=["Commercial Contractor","Grocery Store","Salon/Spa","Accounting/CPA","Architectural/Engineering","Software/IT","BioTech/BioMed","Staffing Company"];
-const OTHERS_C=OTHERS;
+const OTHERS_C=OTHERS.filter(t=>t!=="Accounting/CPA"&&t!=="Commercial Contractor");
+// Path 3 "Other businesses" tiles: one-line reasons so they look like the main tiles
+const OTHER_HOOKS={"Grocery Store":["🛒","Big buildings full of coolers, lighting and fixtures."],"Salon/Spa":["💇","Build-outs and plumbing add up, even in a leased space."],
+ "Architectural/Engineering":["📐","Design work can qualify for R&D credits."],"Software/IT":["💻","Building and improving software can qualify for R&D credits."],
+ "BioTech/BioMed":["🧪","Labs and research: the building and R&D credits."],"Staffing Company":["🧑‍💼","Lots of hires means employee-based credits."],
+ "Something else":["🏪","Any owner you know. We'll look at it together."]};
 // What the gateway expects when the label differs; "Something else" saves as Other
 const GW_IND={"Architectural/Engineering":"AEC","Something else":"Other"};
 const gwInd=t=>GW_IND[t]||t;
@@ -139,7 +144,9 @@ const TOP_HOOKS=[
  ["🚗","Auto Dealership","Brands make them remodel every 5–7 years. Every remodel is a new study."],
  ["🍽️","Restaurant","Build-outs count, even in a leased space."],
  ["🩺","Medical","Medical and dental offices: more rooms, plumbing and wiring means more savings."],
- ["🕊️","Funeral Home","A best-fit property most people never think of."]];
+ ["🕊️","Funeral Home","A best-fit property most people never think of."],
+ ["🧾","Accounting/CPA","They own their office, and they know every business owner in town.","CPA"],
+ ["🏗️","Commercial Contractor","Equipment, buildings and crews. One of our best fits for WOTC."]];
 const VALUES=[{t:"Under $500,000",lo:0,hi:500000},{t:"$500,000 – $1 million",lo:500000,hi:1000000},{t:"$1 million – $3 million",lo:1000000,hi:3000000},{t:"Over $3 million",lo:3000000,hi:null},{t:"No idea",unk:1}];
 const EMPS=[{t:"Just the owner",lo:0,hi:0},{t:"1–10",lo:1,hi:10},{t:"11–25",lo:11,hi:25},{t:"26–50",lo:26,hi:50},{t:"51–100",lo:51,hi:100},{t:"More than 100",lo:100,hi:null},{t:"Not sure",unk:1}];
 const RELS={A:[["client","They're already my client"],["friend","A friend or family member"],["biz","A business contact"],["know","I know of them, but we haven't connected"]],
@@ -203,7 +210,7 @@ function meterHTML(){
   const s=savings(),v=S.value!=null?VALUES[S.value]:null,e=S.emp!=null?EMPS[S.emp]:null;
   const li=(done,t,d)=>`<li class="${done?"done":""}"><span class="ck">${done?"✓":""}</span><div>${t}${done&&d?`<em>${esc(d)}</em>`:""}</div></li>`;
   const relTxt=S.rel?(RELS[S.path==="C"?"C":"A"].find(r=>r[0]===S.rel)||[])[1]:"";
-  const ownTxt=S.owns==="yes"?"Owns the building":S.owns==="unsure"?"Not sure yet (a great question to ask)":S.owns==="no"?(S.otherProp==="yes"?"Rents, but owns other property":S.otherProp?"Rents":""):"";
+  const ownTxt=S.owns==="yes"?"Owns the building":S.owns==="unsure"?"Not sure yet (a great question to ask)":S.owns==="no"?(S.otherProp==="yes"?"Leases, but owns other property":S.otherProp?"Leases":""):"";
   return`<aside class="meter"><div class="top"><div class="eyebrow">Opportunity</div><div class="who">${em()}${esc(S.first?S.first+(S.company?" · "+S.company:""):(S.company||"Your next client"))}</div></div>
   <div class="amt"><small>Potential tax savings</small><div>${!S.saved?`<span style="font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0">🔒 Unlocks with ${esc(S.first||"their")}${S.first?"'s":""} results</span>`:s.parts.length?rangeTxt(s.lo,s.hi,s.open):"Let's find out"}</div></div>
   <ul>${li(!!S.rel,"How you know them",relTxt)}${li(!!S.industry,"Industry",S.industry?ind():"")}${li(S.owns&&(S.owns!=="no"||S.otherProp),"Property",ownTxt)}${li(v,"Building value",v?v.t:"")}${li(e,"Employees",e?e.t:"")}${li(S.saved,"Saved to My Clients",S.saved?"Client card created":"")}</ul></aside>`}
@@ -256,9 +263,9 @@ ${navHTML(ok)}`},
 multi(){const tile=(ic,t,h,label)=>{const on=S.picks.includes(t);return`<div class="tile ${on?"on":""}" onclick="togglePick('${t}')"><span class="ck">${on?"✓":""}</span><div class="ic">${ic}</div><h4>${esc(label||t)}</h4>${h?`<p>${h}</p>`:""}</div>`};
 return`<div class="q">Who do you know that owns one of these?</div>
 <p class="sub">Think about your area: the hotel down the street, the restaurant you love, your dentist, the dealership you buy from. These are the businesses that win biggest with Cost Seg. Tap every one you know, even a little.</p>
-<div class="tiles">${TOP_HOOKS.map(([ic,t,h])=>tile(ic,t,h)).join("")}</div>
-${S.showMore?`<div class="eyebrow" style="margin:24px 0 10px;color:var(--muted)">Other businesses</div><div class="tiles small">${OTHERS_C.concat("Something else").map(t=>tile("🏪",t,"",t==="Something else"?"Another business":t)).join("")}</div>`
-:`<div class="more">Know a different kind of business? <button onclick="S.showMore=true;render()">See more businesses →</button></div>`}
+<div class="tiles">${TOP_HOOKS.map(([ic,t,h,l])=>tile(ic,t,h,l)).join("")}<div class="tile ${S.showMore?"on":""}" onclick="S.showMore=!S.showMore;render()"><span class="ck">${S.showMore?"✓":""}</span><div class="ic">➕</div><h4>Another business</h4><p>${S.showMore?"More types are below.":"See more types of businesses you might know."}</p></div></div>
+${S.picks.length?boost(S.picks.length===1?"Great start! Know any others?":"You're on a roll! Keep going.","Tap every business you can think of. Each one is another opportunity."):""}
+${S.showMore?`<div class="eyebrow" style="margin:24px 0 10px;color:var(--muted)">Other businesses</div><div class="tiles">${OTHERS_C.concat("Something else").map(t=>tile(OTHER_HOOKS[t][0],t,OTHER_HOOKS[t][1],t==="Something else"?"Something else":null)).join("")}</div>`:""}
 <div class="nav"><button class="btn ghost" onclick="prevStep()">← Back</button><span style="display:flex;gap:14px;align-items:center"><span class="counter" id="mcnt"></span><button class="btn" id="nx" onclick="goCands()">Continue →</button></span></div>`},
 
 cands(){const groups=S.picks.map(t=>{const lab=t==="Something else"?"other business":t.toLowerCase();
@@ -276,7 +283,7 @@ ${listBoost(ok?["Nice work!","That was the hardest part. Two more quick taps per
 
 cown(){const L=named();const ok=L.length&&L.every(i=>{const e=S.list[i];return e.owns&&(e.owns!=="yes"||e.value!=null)});
 return`${lhead("Do they own their building?","Your best guess is fine. If yes, tell us roughly what it's worth.")}
-${L.map(i=>{const e=S.list[i];return lrow(i,chips(i,"owns",[["yes","Yes"],["no","No, they rent"],["unsure","Not sure"]])+(e.owns==="yes"?`<div style="margin-top:8px">${chips(i,"value",VALUES.map((x,k)=>[k,VSHORT[k]]))}</div>`:""))}).join("")}
+${L.map(i=>{const e=S.list[i];return lrow(i,chips(i,"owns",[["yes","Yes"],["no","No, they lease"],["unsure","Not sure"]])+(e.owns==="yes"?`<div style="margin-top:8px">${chips(i,"value",VALUES.map((x,k)=>[k,VSHORT[k]]))}</div>`:""))}).join("")}
 ${listBoost(ok?["You're building a real list.","Owners of their building are exactly who Cost Seg is made for."]:null)}${navHTML(ok)}`},
 
 cemp(){const L=named();const ok=L.length&&L.every(i=>S.list[i].emp!=null);
@@ -293,7 +300,7 @@ ccontact(){const L=named();return`<div class="q">Let's customize your results</d
 <p class="sub">Who owns each one? Just a name and email. We won't contact them. You stay in control. Don't know someone yet? Tap "I'll get this later."</p>
 ${L.map(i=>{const e=S.list[i];return`<div class="crow ${e.later?"later":""}"><div class="lname"><span class="gi">${icon(e.t)}</span><b>${esc(e.n)}</b></div>${e.later?`<div class="laterNote">No problem. We'll give you an intro message for this one. <button class="link" onclick="S.list[${i}].later=false;render()">Undo</button></div>`:`<div class="cf"><input type="text" placeholder="Owner's first and last name" value="${esc(e.full||"")}" oninput="S.list[${i}].full=this.value"><input type="email" placeholder="Owner's email" value="${esc(e.email||"")}" oninput="S.list[${i}].email=this.value"></div><button class="link" style="font-size:13px" onclick="S.list[${i}].later=true;render()">I'll get this later</button>`}</div>`}).join("")}
 <div class="err" id="err"></div>
-<div class="nav"><button class="btn ghost" onclick="prevStep()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;saveList()">This is a test, show me results</button><button class="btn" onclick="S.demo=false;saveList()">Show my results →</button></div></div>`},
+<div class="nav"><button class="btn ghost" onclick="prevStep()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;saveList()">This is a demo, show me results</button><button class="btn" onclick="S.demo=false;saveList()">Show my results →</button></div></div>`},
 
 cresults(){const L=named(),done=L.filter(i=>S.list[i].saved),later=L.filter(i=>!S.list[i].saved);
 let lo=0,hi=0,open=false;done.forEach(i=>{const s=savingsFor(S.list[i]);lo+=s.lo;if(s.open)open=true;else hi+=s.hi});
@@ -302,7 +309,7 @@ return`<div class="q">Here's what you found</div>
 <p class="sub">${done.length?`${done.length} saved to your clients. `:""}An illustration based on typical results. Real numbers come from each business's Cash Recovery Analysis.</p>${total}
 ${done.map(i=>resultCard(i)).join("")}${later.map(i=>laterCard(i)).join("")}
 <p style="margin-top:6px;font-size:16px;color:var(--ink)"><b>You bring the relationship. GMG brings the expertise.</b></p>
-<div class="nav"><button class="btn ghost" onclick="prevStep()">← Back</button><button class="btn" onclick="reset()">Find more opportunities →</button></div>${listDevHTML()}`},
+<div class="nav"><button class="btn ghost" onclick="prevStep()">← Back</button><button class="btn" onclick="window.open(location.href.split('#')[0],'_blank')">Find more opportunities →</button></div>${listDevHTML()}`},
 bizname(){const ok=S.company.trim().length>0;return`
 <div class="q">What's the name of the ${esc(ind().toLowerCase())} you're thinking of?</div><p class="sub">Just the business name is enough to get started.</p>
 <input type="text" placeholder="Business name" value="${esc(S.company)}" oninput="S.company=this.value;$('#nx').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&this.value.trim())nextStep()">
@@ -317,7 +324,7 @@ const v=S.value!=null?VALUES[S.value]:null;
 if(hasProp()&&v)B=v.unk?["That's okay!","You don't need all the answers. The real numbers come from their free Cash Recovery Analysis."]:["Now we're getting somewhere!","Property in this range can hold real savings. You'll see the numbers in just a moment."];
 const ok=S.owns&&(S.owns!=="no"||S.otherProp)&&(!hasProp()||S.value!=null);
 return`<div class="q">${em()}Does ${n} own the building where the business operates?</div><p class="sub">Your best guess is fine.</p>
-${opts("owns",[["yes","Yes, they own it"],["no","No, they rent"],["unsure","I'm not sure"]])}
+${opts("owns",[["yes","Yes, they own it"],["no","No, they lease"],["unsure","I'm not sure"]])}
 ${S.owns==="no"?`<p class="sub" style="margin:22px 0 10px;font-weight:600;color:var(--ink)">Do they own any other commercial or rental property?</p>${opts("otherProp",[["yes","Yes"],["none","No"],["unsure","I'm not sure"]])}`:""}
 ${hasProp()?`<div style="margin-top:28px"><div class="q" style="font-size:22px">Any idea what it's worth?</div><p class="sub">A rough guess is fine.</p>${opts("value",VALUES.map((x,i)=>[i,x.t]))}</div>`:""}
 ${boost(B[0],B[1])}${navHTML(ok)}`},
@@ -358,7 +365,7 @@ ${C?`<div><label class="f">Owner's first name</label><input type="text" id="d1" 
 <div class="full"><label class="f">${C?"Owner's":n+"'s"} email</label><input type="email" id="d4" value="${esc(S.email)}" oninput="S.email=this.value"></div>
 </div><div class="err" id="err"></div>
 ${C?`<p style="margin-top:6px"><button class="link" onclick="go('intro')">I don't know the owner's name or email yet</button></p>`:""}
-<div class="nav"><button class="btn ghost" onclick="prevStep()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;save()">This is a test, show me results</button><button class="btn" onclick="S.demo=false;save()">Show ${who2}'s results →</button></div></div>`},
+<div class="nav"><button class="btn ghost" onclick="prevStep()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;save()">This is a demo, show me results</button><button class="btn" onclick="S.demo=false;save()">Show ${who2}'s results →</button></div></div>`},
 
 next(){const n=esc(who());return`
 <div class="q">${em()}What would you like to do next?</div><p class="sub">Three ways to turn ${n}'s potential into a real opportunity.</p>
@@ -373,7 +380,9 @@ calc(){const n=esc(who());return`<div class="eyebrow">Cash Recovery Analysis</di
 <div class="known"><span>${esc(S.company)}</span><span>${esc(ind())}</span>${S.value!=null?`<span>${esc(VALUES[S.value].t)}</span>`:""}${S.emp!=null?`<span>${esc(EMPS[S.emp].t)} employees</span>`:""}</div>
 ${S.next==="with"?`<div class="msg"><div class="mh"><b>With ${n} right now? Say this</b></div><pre>"${S.first||"Hi"}, I want to show you something. Your building might qualify for tax savings that could put real money back into the business. Let's answer a few questions together and see what the numbers look like."</pre></div>`:""}
 <details class="dev"><summary>What happens next (for the build team)</summary><code>Opens Client Updater Calculator on a client page with ${n}'s client ID.
-Updater tag for this choice: ${S.next==="with"?"[with client tag, name TBD]":"[has info tag, name TBD]"} (tag must be in the Tag Translator first)</code></details>
+Updater tags for this choice: ${S.next==="with"?"Calculator Update, Client Entered":"Calculator Update, Advisor Entered"}
+(Updater page: [component client-updater-calculator tags="${S.next==="with"?"Calculator Update,Client Entered":"Calculator Update,Advisor Entered"}" ...]
+Every tag must be in ActiveCampaign and the Make Tag Translator first.)</code></details>
 <div class="nav"><button class="btn ghost" onclick="go('next')">← Back</button><button class="btn" onclick="toast('In the live version, this opens the calculator updater with ${n}\\'s saved record.')">Open ${n}'s Cash Recovery Analysis →</button></div>`},
 
 kit(){const n=esc(who());const m=messages();return`
@@ -406,7 +415,9 @@ function messages(){
   return{text,email,yes}
 }
 
-function devHTML(){const tags=["wizard-v1","wizard-path-"+S.path,"wizard-rel-"+S.rel,"wizard-own-"+(S.owns==="no"?(S.otherProp==="yes"?"other-property":"no"):S.owns),
+// Relationship tags (Ryan, Dec 2, 2026): one per card
+const relTag=r=>({client:"Relationship Client",friend:"Relationship Warm",biz:"Relationship Warm",know:"Relationship Cold"})[r]||"";
+function devHTML(){const tags=["wizard-v1","wizard-path-"+S.path,relTag(S.rel),"wizard-own-"+(S.owns==="no"?(S.otherProp==="yes"?"other-property":"no"):S.owns),
   S.value!=null?"wizard-value-"+["u500k","500k-1m","1m-3m","3m-plus","unknown"][S.value]:null,S.emp!=null?"wizard-emp-"+["0","1-10","11-25","26-50","51-100","100-plus","unknown"][S.emp]:null,S.demo?"Demo":null].filter(Boolean);
   return`<details class="dev"><summary>What gets saved (for the build team)</summary><code>Client Creator Short
 first name: ${esc(S.first)}
@@ -449,7 +460,7 @@ function listMeterHTML(){const L=named(),sv=L.filter(i=>S.list[i].saved);let lo=
   <div class="amt"><small>Potential tax savings</small><div>${sv.length?((lo||hi)?rangeTxt(lo,hi,open):"Let's find out"):`<span style="font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0">🔒 Unlocks with your results</span>`}</div></div>
   <ul>${L.map(i=>{const e=S.list[i];const d=[e.rel,e.owns,e.emp!=null].filter(Boolean).length;return`<li class="${e.saved||d===3?"done":""}"><span class="ck">${e.saved||d===3?"✓":""}</span><div>${icon(e.t)} ${esc(e.n)}<em>${e.saved?"Saved to your clients":e.later?"Get info later":d===3?"Ready":d+" of 3 answered"}</em></div></li>`}).join("")}</ul></aside>`}
 function listDevHTML(){const L=named().filter(i=>S.list[i].saved);if(!L.length)return"";
-  return`<details class="dev"><summary>What gets saved (for the build team)</summary><code>${L.map(i=>{const e=S.list[i];return`Client Creator Short: ${esc(e.first)} | ${esc(e.last)} | ${esc(e.email)} | ${esc(e.n)} | ${esc(gwInd(e.t))}\nTags: wizard-v1, wizard-path-C, wizard-rel-${e.rel}, wizard-own-${e.owns}${e.value!=null?", wizard-value-"+["u500k","500k-1m","1m-3m","3m-plus","unknown"][e.value]:""}, wizard-emp-${["0","1-10","11-25","26-50","51-100","100-plus","unknown"][e.emp]}${S.demo?", Demo":""}`}).join("\n\n")}\n\nNo client emails: wizard entries are kept out of ActiveCampaign client follow-up.</code></details>`}
+  return`<details class="dev"><summary>What gets saved (for the build team)</summary><code>${L.map(i=>{const e=S.list[i];return`Client Creator Short: ${esc(e.first)} | ${esc(e.last)} | ${esc(e.email)} | ${esc(e.n)} | ${esc(gwInd(e.t))}\nTags: wizard-v1, wizard-path-C, ${relTag(e.rel)}, wizard-own-${e.owns}${e.value!=null?", wizard-value-"+["u500k","500k-1m","1m-3m","3m-plus","unknown"][e.value]:""}, wizard-emp-${["0","1-10","11-25","26-50","51-100","100-plus","unknown"][e.emp]}${S.demo?", Demo":""}`}).join("\n\n")}\n\nNo client emails: wizard entries are kept out of ActiveCampaign client follow-up.</code></details>`}
 function save(){const e=$("#err");
   if(!S.first.trim()||!S.last.trim()||!S.company.trim()){e.textContent="Please fill in first name, last name and business name.";return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim())){e.textContent="Please enter their email address.";return}
