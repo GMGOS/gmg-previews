@@ -305,7 +305,8 @@ ${L.map(i=>{const e=S.list[i];return`<div class="crow ${e.later?"later":""}"><di
 cresults(){const L=named(),done=L.filter(i=>S.list[i].saved),later=L.filter(i=>!S.list[i].saved);
 let lo=0,hi=0,open=false;done.forEach(i=>{const s=wzSavingsFor(S.list[i]);lo+=s.lo;if(s.open)open=true;else hi+=s.hi});
 const total=done.length?`<div class="big"><div><small>Across ${done.length} ${done.length===1?"business":"businesses"}, you could help uncover</small><div class="n">${(lo||hi)?rangeTxt(lo,hi,open):"Let's find out"}</div></div></div>`:"";
-return`<div class="q">Here's what you found</div>
+const crm=done.length?`<div class="saved"><span class="ck">✓</span><div><b>${done.length===1?"This business is":`These ${done.length} businesses are`} now ${done.length===1?"a client":"clients"} in your CRM.</b><br><span style="color:var(--muted);font-size:14px">We'll also email you a new client action plan.</span></div></div>`:"";
+return`${crm}<div class="q">Here's what you found</div>
 <p class="sub">${done.length?`${done.length} saved to your clients. `:""}An illustration based on typical results. Real numbers come from each business's Cash Recovery Analysis.</p>${total}
 ${done.map(i=>resultCard(i)).join("")}${later.map(i=>laterCard(i)).join("")}
 <p style="margin-top:6px;font-size:16px;color:var(--ink)"><b>You bring the relationship. GMG brings the expertise.</b></p>
@@ -475,7 +476,8 @@ async function gwCreate(c){const G=window.GMG;let r=null;
   return r&&r.data&&r.data.insert_id?String(r.data.insert_id):""}
 // Exports cards created in the last minute to Make: run once, after all saves
 async function gwExport(){try{await window.GMG.http.post(GW+"retoolWorkflow",{workflow_name:"Auto Export Client Creator Short"})}catch(x){console.log("Wizard: export error",x)}}
-function tagsFor(o){return[relTag(o.rel),propTag(o.owns,o.otherProp),valTag(o.value),empTag(o.emp),S.demo?"Demo":null].filter(Boolean)}
+// Demo goes first so people spot demo cards at a glance (Ryan, Dec 2, 2026)
+function tagsFor(o){return[S.demo?"Demo":null,relTag(o.rel),propTag(o.owns,o.otherProp),valTag(o.value),empTag(o.emp)].filter(Boolean)}
 // Load the calculator updater in place: set $store.clientId first (the updater reads it when it loads)
 function openUpdater(){if(!LIVE()){wzToast("In the live version, this opens the calculator updater with "+who()+"'s saved record.");return}
   const G=window.GMG;G.store.clientId=S.clientId;G.store.wizardUpdater=S.next==="with"?"client":"advisor";
