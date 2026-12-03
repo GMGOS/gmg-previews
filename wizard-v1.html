@@ -146,9 +146,9 @@ const TOP_HOOKS=[
  ["🧾","Accounting/CPA","They own their office, and they know every business owner in town.","CPA"],
  ["🏗️","Commercial Contractor","Equipment, buildings and crews. One of our best fits for WOTC."]];
 const VALUES=[{t:"Under $500,000",lo:0,hi:500000},{t:"$500,000 – $1 million",lo:500000,hi:1000000},{t:"$1 million – $3 million",lo:1000000,hi:3000000},{t:"Over $3 million",lo:3000000,hi:null},{t:"No idea",unk:1}];
-const EMPS=[{t:"Just the owner",lo:0,hi:0},{t:"1–10",lo:1,hi:10},{t:"11–25",lo:11,hi:25},{t:"26–50",lo:26,hi:50},{t:"51–100",lo:51,hi:100},{t:"More than 100",lo:100,hi:null},{t:"Not sure",unk:1}];
+const EMPS=[{t:"No employees",lo:0,hi:0},{t:"1–10",lo:1,hi:10},{t:"11–25",lo:11,hi:25},{t:"26–50",lo:26,hi:50},{t:"51–100",lo:51,hi:100},{t:"More than 100",lo:100,hi:null},{t:"Not sure",unk:1}];
 const RELS={A:[["client","They're already my client"],["friend","A friend or family member"],["biz","A business contact"],["know","I know of them, but we haven't connected"]],
-            C:[["client","They're already my client"],["friend","I know the owner personally"],["biz","Through business or networking"],["know","I just know the business"]]};
+            C:[["client","They're already my client"],["friend","I know someone there personally"],["biz","Through business or networking"],["know","I just know the business"]]};
 const COST_SEG=0.074, MFG_PER=3200, NON_PER=0.20*2400;
 
 // var (not let): GMG Pages runs this script inside eval, where let/const stay private; inline handlers need S
@@ -193,16 +193,16 @@ function wzRender(){
   app.innerHTML=`<div class="layout"><div class="card"><div class="eyebrow">${esc(pathName())} · Step ${i+1} of ${L.length}</div><div class="bar"><i style="width:${pct}%"></i></div>${SCREENS[step]()}</div>${meterHTML()}</div>`;
   after();
 }
-function pathName(){return{A:"What might they qualify for?",B:"Where do I start?",C:"Find someone"}[S.path]}
+function pathName(){return{A:"See what they qualify for",B:"Where do I start?",C:"Find someone"}[S.path]}
 
 function startHTML(){return`
 <div class="eyebrow">Advisor Toolbox</div>
 <h1>Let's uncover your next opportunity</h1>
-<p class="lead">You could be the reason a business owner discovers hundreds of thousands, or even millions, in hidden tax savings. Which sounds most like you?</p>
+<p class="lead">You could be the reason a business owner discovers hundreds of thousands in hidden tax savings. Let's find them. Choose your path below.</p>
 <div class="g">
-<button class="goal" onclick="S.path='A';wzGo('name')"><div class="hd"><span class="gi">🔍</span><h4>I have someone in mind. What might they qualify for?</h4></div><p>Help me discover their potential tax savings.</p></button>
-<button class="goal" onclick="S.path='B';wzGo('name')"><div class="hd"><span class="gi">🤝</span><h4>I know someone, but I don't know where to start.</h4></div><p>Walk me through what to do and how to approach them.</p></button>
-<button class="goal" onclick="S.path='C';wzGo('multi')"><div class="hd"><span class="gi">💡</span><h4>I can't think of anyone. Help me find someone.</h4></div><p>Walk me through finding someone I could help.</p></button>
+<button class="goal" onclick="S.path='A';wzGo('name')"><div class="hd"><span class="gi">🔍</span><h4>I have someone in mind.</h4></div><p>See what they qualify for.</p></button>
+<button class="goal" onclick="S.path='B';wzGo('name')"><div class="hd"><span class="gi">🤝</span><h4>I know someone, but I'm not sure where to start.</h4></div><p>Show me how to approach them.</p></button>
+<button class="goal" onclick="S.path='C';wzGo('multi')"><div class="hd"><span class="gi">💡</span><h4>I can't think of anyone. Help me find someone.</h4></div><p>Show me business owners I might already know.</p></button>
 </div>`}
 
 function meterHTML(){
@@ -224,6 +224,11 @@ function pillsHTML(isOn,click,others){const b=t=>`<button class="opt ${isOn(t)?"
   <div class="eyebrow" style="margin:22px 0 10px;color:var(--muted)">Other businesses</div><div class="opts pills">${others.concat("Something else").map(b).join("")}</div></div>`}
 function pickInd(t){pick("industry",t)}
 function submitName(){const p=(S.full||"").trim().split(/\s+/).filter(Boolean);if(!p.length)return;S.first=p[0];S.last=p.slice(1).join(" ");S.nameDone=true;wzRender()}
+function wzNameInput(el){const p=el.value.trim().split(/\s+/).filter(Boolean);const had=!!(S.nameDone&&S.first.trim());
+  S.full=el.value;S.first=p[0]||"";S.last=p.slice(1).join(" ");S.nameDone=p.length>0;
+  if(had!==S.nameDone){const a=el.selectionStart,b=el.selectionEnd;wzRender();const f=qs("#fn");if(f){f.focus();f.setSelectionRange(a,b)}return}
+  const s=qs("#relnm");if(s)s.textContent=S.first;const m=document.querySelector("aside.meter");if(m)m.outerHTML=meterHTML();
+  const r=relBlock(),x=document.querySelector(".card .boost");if(x&&r.B[0])x.innerHTML=`<b>${r.B[0]}</b><span>${r.B[1]}</span>`}
 function relBlock(){const n=esc(who());const list=RELS[S.path==="C"?"C":"A"];const B={
 client:["You're already in a great position!",`${n} already trusts you. Bringing them money they didn't know about makes you look even better.`],
 friend:["The easiest conversation you'll have.",`You're not selling anything. You're looking out for someone you care about.`],
@@ -233,15 +238,15 @@ return{html:opts("rel",list,"col"),B}}
 
 const SCREENS={
 name(){const has=S.nameDone&&S.first.trim();const r=relBlock();return`
-<div class="q">Who came to mind?</div><p class="sub">Their first and last name. That's all we need to get started.</p>
-<div style="display:flex;gap:10px"><input type="text" id="fn" placeholder="First and last name" value="${esc(S.full||"")}" oninput="S.full=this.value" onkeydown="if(event.key==='Enter')submitName()"><button class="btn" style="flex:none" onclick="submitName()">${has?"Update":"Go"}</button></div>
-${has?`<div style="margin-top:28px"><div class="q" style="font-size:22px">How do you know ${esc(S.first)}?</div><p class="sub">This helps us shape the right approach for you.</p>${r.html}</div>`:""}
+<div class="q">Who came to mind?</div><p class="sub">Just their first and last name for now. We'll take it from there.</p>
+<input type="text" id="fn" placeholder="First and last name" value="${esc(S.full||"")}" oninput="wzNameInput(this)" onkeydown="if(event.key==='Enter')submitName()">
+${has?`<div style="margin-top:28px"><div class="q" style="font-size:22px">How do you know <span id="relnm">${esc(S.first)}</span>?</div><p class="sub">This helps us shape the right approach for you.</p>${r.html}</div>`:""}
 ${boost(r.B[0],r.B[1])}${navHTML(has&&!!S.rel)}`},
 
 rel(){const n=esc(who());const r=relBlock();
 return`<div class="q">${em()}How do you know ${n}?</div><p class="sub">This helps us shape the right approach for you.</p>${r.html}${boost(r.B[0],r.B[1])}${navHTML(!!S.rel)}`},
 
-industry(){const C=S.path==="C";const q=C?"Do you know anyone who owns one of these?":`What kind of business does ${esc(who())} have?`;
+industry(){const C=S.path==="C";const q=C?"Do you know anyone who owns one of these?":`What kind of business is ${esc(who())} connected to?`;
 const sub=C?"A client, a friend, a business you visit, or someone you've met. Tap the first one that brings someone to mind.":"Pick the closest match.";
 const B=S.industry?(C?["Great place to start looking!",`Think of a ${esc(ind().toLowerCase())} you visit, an owner you've met, or someone who could introduce you.`]:
  isMfg()?["Manufacturers are some of our best fits.","They often qualify for more than one incentive, from the building to the people they employ."]:
@@ -256,7 +261,7 @@ return`<div class="q">${q}</div>
 <div class="opts" style="align-items:center;margin-top:14px"><button class="opt on">✓ ${esc(S.industry)}</button><button class="link" onclick="S.industry=null;wzRender()">Change</button></div>
 ${S.industry==="Something else"?`<div style="margin-top:14px"><input type="text" placeholder="What kind of business?" value="${esc(S.other)}" oninput="S.other=this.value"></div>`:""}
 ${boost(B[0],B[1])}
-<div style="margin-top:28px"><div class="q" style="font-size:22px">What's the name of ${n}'s business?</div><p class="sub">So we can personalize ${n}'s results.</p>
+<div style="margin-top:28px"><div class="q" style="font-size:22px">What's the name of the business?</div><p class="sub">So we can personalize ${n}'s results.</p>
 <input type="text" id="co" placeholder="Business name" value="${esc(S.company)}" oninput="S.company=this.value;qs('#nx').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&this.value.trim())wzNext()"></div>
 ${navHTML(ok)}`},
 
@@ -272,19 +277,19 @@ cands(){const groups=S.picks.map(t=>{const lab=t==="Something else"?"other busin
   const rows=S.list.map((e,i)=>e.t===t?`<div style="display:flex;gap:12px;align-items:center;margin-top:10px"><span class="gi" style="width:46px;height:46px;font-size:24px">${icon(t)}</span><input type="text" placeholder="Name of the ${esc(lab)}" value="${esc(e.n)}" oninput="S.list[${i}].n=this.value;candState()"></div>`:"").join("");
   return`<div style="margin:0 0 22px"><label class="f" style="font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink)">What's the name of the ${esc(lab)}?</label>${rows}<button class="link" style="margin:10px 0 0 58px;font-size:13px" onclick="S.list.push({t:'${t}',n:''});wzRender()">+ Add another ${esc(lab)}</button></div>`}).join("");
 return`<div class="q">Which businesses come to mind?</div>
-<p class="sub">The business name is enough. You don't need to know the owner yet. Know more than one? Add them all.</p>
+<p class="sub">The business name is enough. You don't need a contact there yet. Know more than one? Add them all.</p>
 ${groups}
 <div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><span style="display:flex;gap:14px;align-items:center"><span class="counter" id="ccnt"></span><button class="btn" id="nx" onclick="wzNext()">Continue →</button></span></div>`},
 
 crel(){const L=named();const ok=L.length&&L.every(i=>S.list[i].rel);
 return`${lhead("How do you know each of them?","One tap each. This helps us write the right approach for every business.")}
-${L.map(i=>lrow(i,chips(i,"rel",[["client","My client"],["friend","Know the owner"],["biz","Networking"],["know","Just know the business"]]))).join("")}
+${L.map(i=>lrow(i,chips(i,"rel",[["client","My client"],["friend","Know someone there"],["biz","Networking"],["know","Just know the business"]]))).join("")}
 ${listBoost(ok?["Nice work!","That was the hardest part. Two more quick taps per business."]:null)}${navHTML(ok)}`},
 
 cown(){const L=named();const ok=L.length&&L.every(i=>{const e=S.list[i];return e.owns&&(e.owns!=="yes"||e.value!=null)});
-return`${lhead("Do they own their building?","Your best guess is fine. If yes, tell us roughly what it's worth.")}
+return`${lhead("Does each business own the building it operates in?","Your best guess is fine. If yes, tell us roughly what it's worth.")}
 ${L.map(i=>{const e=S.list[i];return lrow(i,chips(i,"owns",[["yes","Yes"],["no","No, they lease"],["unsure","Not sure"]])+(e.owns==="yes"?`<div style="margin-top:8px">${chips(i,"value",VALUES.map((x,k)=>[k,VSHORT[k]]))}</div>`:""))}).join("")}
-${listBoost(ok?["You're building a real list.","Owners of their building are exactly who Cost Seg is made for."]:null)}${navHTML(ok)}`},
+${listBoost(ok?["You're building a real list.","Businesses that own their building are exactly who Cost Seg is made for."]:null)}${navHTML(ok)}`},
 
 cemp(){const L=named();const ok=L.length&&L.every(i=>S.list[i].emp!=null);
 return`${lhead("About how many employees?","Your best guess is fine.")}
@@ -298,7 +303,7 @@ cteaser(){const L=named();return`<div class="q">🎉 You spotted opportunities a
 
 ccontact(){const L=named();return`<div class="q">Let's customize your results</div>
 <p class="sub">Who owns each one? Just a name and email. We won't contact them. You stay in control. Don't know someone yet? Tap "I'll get this later."</p>
-${L.map(i=>{const e=S.list[i];return`<div class="crow ${e.later?"later":""}"><div class="lname"><span class="gi">${icon(e.t)}</span><b>${esc(e.n)}</b></div>${e.later?`<div class="laterNote">No problem. We'll give you an intro message for this one. <button class="link" onclick="S.list[${i}].later=false;wzRender()">Undo</button></div>`:`<div class="cf"><input type="text" placeholder="Owner's first and last name" value="${esc(e.full||"")}" oninput="S.list[${i}].full=this.value"><input type="email" placeholder="Owner's email" value="${esc(e.email||"")}" oninput="S.list[${i}].email=this.value"></div><button class="link" style="font-size:13px" onclick="S.list[${i}].later=true;wzRender()">I'll get this later</button>`}</div>`}).join("")}
+${L.map(i=>{const e=S.list[i];return`<div class="crow ${e.later?"later":""}"><div class="lname"><span class="gi">${icon(e.t)}</span><b>${esc(e.n)}</b></div>${e.later?`<div class="laterNote">No problem. We'll give you an intro message for this one. <button class="link" onclick="S.list[${i}].later=false;wzRender()">Undo</button></div>`:`<div class="cf"><input type="text" placeholder="Contact's first and last name" value="${esc(e.full||"")}" oninput="S.list[${i}].full=this.value"><input type="email" placeholder="Contact's email" value="${esc(e.email||"")}" oninput="S.list[${i}].email=this.value"></div><button class="link" style="font-size:13px" onclick="S.list[${i}].later=true;wzRender()">I'll get this later</button>`}</div>`}).join("")}
 <div class="err" id="err"></div>
 <div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;saveList()">This is a demo, show me results</button><button class="btn" onclick="S.demo=false;saveList()">Show my results →</button></div></div>`},
 
@@ -317,16 +322,16 @@ bizname(){const ok=S.company.trim().length>0;return`
 ${boost("","")}${navHTML(ok,"Let's explore")}`},
 
 owns(){const n=esc(who());let B=[];
-if(S.owns==="yes")B=["That's an important discovery!",`${n}'s building may hold significant tax savings that haven't been uncovered yet. And you don't have to figure it out. GMG handles the analysis.`];
+if(S.owns==="yes")B=["That's an important discovery!",`This building may hold significant tax savings that haven't been uncovered yet. And you don't have to figure it out. GMG handles the analysis.`];
 if(S.owns==="unsure")B=["No problem. You don't need to know yet.",`You've just found a great first question to ask. We'll give you the words.`];
 if(S.owns==="no"&&S.otherProp==="yes")B=["Even better than you thought.","Rental and commercial property can hold the same kind of savings as a business building."];
 if(S.owns==="no"&&S.otherProp&&S.otherProp!=="yes")B=["Good to know.","There may still be savings tied to the people they employ. Let's keep going."];
 const v=S.value!=null?VALUES[S.value]:null;
 if(hasProp()&&v)B=v.unk?["That's okay!","You don't need all the answers. The real numbers come from their free Cash Recovery Analysis."]:["Now we're getting somewhere!","Property in this range can hold real savings. You'll see the numbers in just a moment."];
 const ok=S.owns&&(S.owns!=="no"||S.otherProp)&&(!hasProp()||S.value!=null);
-return`<div class="q">${em()}Does ${n} own the building where the business operates?</div><p class="sub">Your best guess is fine.</p>
+return`<div class="q">${em()}Does the business own the building it operates in?</div><p class="sub">Your best guess is fine.</p>
 ${opts("owns",[["yes","Yes, they own it"],["no","No, they lease"],["unsure","I'm not sure"]])}
-${S.owns==="no"?`<p class="sub" style="margin:22px 0 10px;font-weight:600;color:var(--ink)">Do they own any other commercial or rental property?</p>${opts("otherProp",[["yes","Yes"],["none","No"],["unsure","I'm not sure"]])}`:""}
+${S.owns==="no"?`<p class="sub" style="margin:22px 0 10px;font-weight:600;color:var(--ink)">Does the business or its owner own any other commercial or rental property?</p>${opts("otherProp",[["yes","Yes"],["none","No"],["unsure","I'm not sure"]])}`:""}
 ${hasProp()?`<div style="margin-top:28px"><div class="q" style="font-size:22px">Any idea what it's worth?</div><p class="sub">A rough guess is fine.</p>${opts("value",VALUES.map((x,i)=>[i,x.t]))}</div>`:""}
 ${boost(B[0],B[1])}${navHTML(ok)}`},
 
@@ -360,12 +365,12 @@ const cnt=C?3:(S._needLast?2:1);
 return`<div class="q">${em()}Let's customize ${who2}'s results</div>
 <p class="sub">${cnt===1?"Just one quick detail":`Just ${cnt} quick details`} and we'll tailor the savings picture and your approach. We won't contact them. You stay in control.</p>
 <div class="fields">
-${C?`<div><label class="f">Owner's first name</label><input type="text" id="d1" value="${esc(S.first)}" oninput="S.first=this.value"></div>
-<div><label class="f">Owner's last name</label><input type="text" id="d2" value="${esc(S.last)}" oninput="S.last=this.value"></div>`
+${C?`<div><label class="f">Contact's first name</label><input type="text" id="d1" value="${esc(S.first)}" oninput="S.first=this.value"></div>
+<div><label class="f">Contact's last name</label><input type="text" id="d2" value="${esc(S.last)}" oninput="S.last=this.value"></div>`
 :S._needLast?`<div class="full"><label class="f">${n}'s last name</label><input type="text" id="d2" value="${esc(S.last)}" oninput="S.last=this.value"></div>`:""}
-<div class="full"><label class="f">${C?"Owner's":n+"'s"} email</label><input type="email" id="d4" value="${esc(S.email)}" oninput="S.email=this.value"></div>
+<div class="full"><label class="f">${C?"Contact's":n+"'s"} email</label><input type="email" id="d4" value="${esc(S.email)}" oninput="S.email=this.value"></div>
 </div><div class="err" id="err"></div>
-${C?`<p style="margin-top:6px"><button class="link" onclick="wzGo('intro')">I don't know the owner's name or email yet</button></p>`:""}
+${C?`<p style="margin-top:6px"><button class="link" onclick="wzGo('intro')">I don't have a contact's name or email yet</button></p>`:""}
 <div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;save()">This is a demo, show me results</button><button class="btn" onclick="S.demo=false;save()">Show ${who2}'s results →</button></div></div>`},
 
 next(){const n=esc(who());return`
@@ -378,7 +383,7 @@ next(){const n=esc(who());return`
 
 calc(){const n=esc(who());return`<div class="eyebrow">Cash Recovery Analysis</div>
 <div class="q">${em()}Let's put real numbers behind it</div><p class="sub">${n}'s record is saved, so we already have a head start.</p>
-<div class="known"><span>${esc(S.company)}</span><span>${esc(ind())}</span>${S.value!=null?`<span>${esc(VALUES[S.value].t)}</span>`:""}${S.emp!=null?`<span>${esc(EMPS[S.emp].t)} employees</span>`:""}</div>
+<div class="known"><span>${esc(S.company)}</span><span>${esc(ind())}</span>${S.value!=null?`<span>${esc(VALUES[S.value].t)}</span>`:""}${S.emp!=null?`<span>${esc(EMPS[S.emp].t)}${EMPS[S.emp].lo>0?" employees":""}</span>`:""}</div>
 ${S.next==="with"?`<div class="msg"><div class="mh"><b>With ${n} right now? Say this</b></div><pre>"${S.first||"Hi"}, I want to show you something. Your building might qualify for tax savings that could put real money back into the business. Let's answer a few questions together and see what the numbers look like."</pre></div>`:""}
 
 <div class="nav"><button class="btn ghost" onclick="wzGo('next')">← Back</button><button class="btn" onclick="openUpdater()">Open ${n}'s Cash Recovery Analysis →</button></div>`},
@@ -393,7 +398,7 @@ kit(){const n=esc(who());const m=messages();return`
 
 intro(){const b=esc(S.company);const m=`Hi, I know we haven't had a chance to connect yet, but I wanted to reach out. I help business owners find tax savings they've overlooked, especially owners of commercial property. I thought ${S.company} might be worth a look. Would you be open to a quick conversation?`;
 return`<div class="eyebrow">Your first move</div><div class="q">${em()}Here's a simple way to open the door with ${b}</div>
-<p class="sub">Once you have the owner's name and email, come back and we'll save them to your clients and build their analysis.</p>
+<p class="sub">Once you have a contact's name and email, come back and we'll save them to your clients and build their analysis.</p>
 <div class="msg"><div class="mh"><b>Introduction</b><button class="btn sec copy" onclick="copy('t3')">Copy</button></div><pre id="t3">${esc(m)}</pre></div>
 <div class="nav"><button class="btn ghost" onclick="wzGo('details')">← Back</button><button class="btn" onclick="wzReset()">Find another opportunity →</button></div>${nextUpHTML()}`}
 };
@@ -423,7 +428,7 @@ const empTag=e=>e==null?null:["Profile Employees 1 None","Profile Employees 2 1-
 
 
 const VSHORT=["Under $500K","$500K–$1M","$1M–$3M","Over $3M","No idea"];
-const ESHORT=["Just the owner","1–10","11–25","26–50","51–100","100+","Not sure"];
+const ESHORT=["No employees","1–10","11–25","26–50","51–100","100+","Not sure"];
 function named(){return S.list.map((e,i)=>i).filter(i=>S.list[i].n.trim())}
 function lhead(q,sub){return`<div class="q">${q}</div><p class="sub">${sub}</p>`}
 function lrow(i,inner){const e=S.list[i];return`<div class="lrow"><div class="lname"><span class="gi">${icon(e.t)}</span><b>${esc(e.n)}</b></div><div>${inner}</div></div>`}
@@ -436,7 +441,7 @@ function facts(e){const a=[e.t==="Something else"?"Business":e.t];
 function saveList(){const L=named();let bad=null;
   L.forEach(i=>{const e=S.list[i];if(e.later)return;const p=(e.full||"").trim().split(/\s+/).filter(Boolean);
     if(p.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((e.email||"").trim()))bad=bad||e.n});
-  if(bad){qs("#err").textContent=`Add the owner's first and last name and email for ${bad}, or tap "I'll get this later."`;return}
+  if(bad){qs("#err").textContent=`Add a contact's first and last name and email for ${bad}, or tap "I'll get this later."`;return}
   L.forEach(i=>{const e=S.list[i];if(e.later){e.saved=false;return}const p=e.full.trim().split(/\s+/);e.first=p[0];e.last=p.slice(1).join(" ");e.email=e.email.trim();if(!LIVE())e.saved=true});
   if(!LIVE()){wzNext();return}
   saveListLive(L)}
@@ -457,7 +462,7 @@ function resultCard(i){const e=S.list[i],s=wzSavingsFor(e),m=withE(e,messages);
   ${s.parts.length?`<div class="rows" style="margin:12px 0">${s.parts.map(p=>`<div><span>${p.label}</span><b>${rangeTxt(p.lo,p.hi,p.hi==null)}</b></div>`).join("")}</div>`:""}
   <div class="msg" style="margin-top:12px"><div class="mh"><b>Text to ${esc(e.first)}</b><button class="btn sec copy" onclick="copy('m${i}')">Copy</button></div><pre id="m${i}">${esc(m.text)}</pre></div></div>`}
 function laterCard(i){const e=S.list[i];const t=`Hi, I know we haven't had a chance to connect yet, but I wanted to reach out. I help business owners find tax savings they've overlooked, especially owners of commercial property. I thought ${e.n} might be worth a look. Would you be open to a quick conversation?`;
-  return`<div class="rcard"><div class="rh"><div class="lname"><span class="gi">${icon(e.t)}</span><div><b>${esc(e.n)}</b><div style="font-size:13px;color:var(--muted)">Get the owner's info, then come back to unlock</div></div></div><div class="ramt" style="color:var(--muted)">🔒</div></div>
+  return`<div class="rcard"><div class="rh"><div class="lname"><span class="gi">${icon(e.t)}</span><div><b>${esc(e.n)}</b><div style="font-size:13px;color:var(--muted)">Get a contact's info, then come back to unlock</div></div></div><div class="ramt" style="color:var(--muted)">🔒</div></div>
   <div class="msg" style="margin-top:12px"><div class="mh"><b>Intro message</b><button class="btn sec copy" onclick="copy('l${i}')">Copy</button></div><pre id="l${i}">${esc(t)}</pre></div></div>`}
 function listMeterHTML(){const L=named(),sv=L.filter(i=>S.list[i].saved);let lo=0,hi=0,open=false;sv.forEach(i=>{const s=wzSavingsFor(S.list[i]);lo+=s.lo;if(s.open)open=true;else hi+=s.hi});
   return`<aside class="meter"><div class="top"><div class="eyebrow">Your list</div><div class="who">${L.length} ${L.length===1?"business":"businesses"}</div></div>
