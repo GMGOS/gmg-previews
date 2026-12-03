@@ -345,7 +345,7 @@ emp(){const n=esc(who());const e=S.emp!=null?EMPS[S.emp]:null;let B=[];
 if(e&&e.unk)B=["No problem!","GMG can look at employee-based credits once there's more information."];
 else if(e&&e.lo===0)B=["Good to know.","We'll focus on the property."];
 else if(e)B=["Even better. There may be more than one way to help!","Businesses with employees can qualify for employee-based tax credits on top of the building."];
-return`<div class="q">${em()}About how many employees does ${n} have?</div><p class="sub">Your best guess is fine.</p>
+return`<div class="q">${em()}About how many employees does the business have?</div><p class="sub">Your best guess is fine.</p>
 ${opts("emp",EMPS.map((x,i)=>[i,x.t]))}${boost(B[0],B[1])}${navHTML(S.emp!=null)}`},
 
 preview(){const n=esc(who()),s=wzSavings();const v=S.value!=null?VALUES[S.value]:null,e=S.emp!=null?EMPS[S.emp]:null;
