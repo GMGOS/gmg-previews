@@ -302,7 +302,7 @@ cteaser(){const L=named();return`<div class="q">🎉 You spotted opportunities a
 <div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><button class="btn" onclick="wzNext()">Unlock my results →</button></div>`},
 
 ccontact(){const L=named();return`<div class="q">Let's customize your results</div>
-<p class="sub">Who owns each one? Just a name and email. We won't contact them. You stay in control. Don't know someone yet? Tap "I'll get this later."</p>
+<p class="sub">Who's your contact at each one? Just a name and email. We won't contact them. You stay in control. Don't know someone yet? Tap "I'll get this later."</p>
 ${L.map(i=>{const e=S.list[i];return`<div class="crow ${e.later?"later":""}"><div class="lname"><span class="gi">${icon(e.t)}</span><b>${esc(e.n)}</b></div>${e.later?`<div class="laterNote">No problem. We'll give you an intro message for this one. <button class="link" onclick="S.list[${i}].later=false;wzRender()">Undo</button></div>`:`<div class="cf"><input type="text" placeholder="Contact's first and last name" value="${esc(e.full||"")}" oninput="S.list[${i}].full=this.value"><input type="email" placeholder="Contact's email" value="${esc(e.email||"")}" oninput="S.list[${i}].email=this.value"></div><button class="link" style="font-size:13px" onclick="S.list[${i}].later=true;wzRender()">I'll get this later</button>`}</div>`}).join("")}
 <div class="err" id="err"></div>
 <div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;saveList()">This is a demo, show me results</button><button class="btn" onclick="S.demo=false;saveList()">Show my results →</button></div></div>`},
