@@ -200,9 +200,9 @@ function startHTML(){return`
 <h1>Let's uncover your next opportunity</h1>
 <p class="lead">You could be the reason a business owner discovers hundreds of thousands in hidden tax savings. Let's find them. Choose your path below.</p>
 <div class="g">
-<button class="goal" onclick="S.path='A';wzGo('name')"><div class="hd"><span class="gi">🔍</span><h4>I have someone in mind.</h4></div><p>See what they qualify for.</p></button>
-<button class="goal" onclick="S.path='B';wzGo('name')"><div class="hd"><span class="gi">🤝</span><h4>I know someone, but I'm not sure where to start.</h4></div><p>Show me how to approach them.</p></button>
-<button class="goal" onclick="S.path='C';wzGo('multi')"><div class="hd"><span class="gi">💡</span><h4>I can't think of someone yet.</h4></div><p>Help me find business owners I already know.</p></button>
+<button class="goal" onclick="S.path='A';wzGo('name')"><div class="hd"><span class="gi">🔍</span><h4>I have someone in mind. What might they qualify for?</h4></div><p>Help me discover their potential tax savings.</p></button>
+<button class="goal" onclick="S.path='B';wzGo('name')"><div class="hd"><span class="gi">🤝</span><h4>I know someone, but I don't know where to start.</h4></div><p>Walk me through how to approach them.</p></button>
+<button class="goal" onclick="S.path='C';wzGo('multi')"><div class="hd"><span class="gi">💡</span><h4>I can't think of anyone. Help me find someone.</h4></div><p>Walk me through finding someone I could help.</p></button>
 </div>`}
 
 function meterHTML(){
@@ -246,7 +246,7 @@ ${boost(r.B[0],r.B[1])}${navHTML(has&&!!S.rel)}`},
 rel(){const n=esc(who());const r=relBlock();
 return`<div class="q">${em()}How do you know ${n}?</div><p class="sub">This helps us shape the right approach for you.</p>${r.html}${boost(r.B[0],r.B[1])}${navHTML(!!S.rel)}`},
 
-industry(){const C=S.path==="C";const q=C?"Do you know anyone who owns one of these?":`What kind of business is ${esc(who())} connected to?`;
+industry(){const C=S.path==="C";const q=C?"Know anyone at these types of businesses?":`What kind of business is ${esc(who())} connected to?`;
 const sub=C?"A client, a friend, a business you visit, or someone you've met. Tap the first one that brings someone to mind.":"Pick the closest match.";
 const B=S.industry?(C?["Great place to start looking!",`Think of a ${esc(ind().toLowerCase())} you visit, an owner you've met, or someone who could introduce you.`]:
  isMfg()?["Manufacturers are some of our best fits.","They often qualify for more than one incentive, from the building to the people they employ."]:
@@ -266,7 +266,7 @@ ${boost(B[0],B[1])}
 ${navHTML(ok)}`},
 
 multi(){const tile=(ic,t,h,label)=>{const on=S.picks.includes(t);return`<div class="tile ${on?"on":""}" onclick="togglePick('${t}')"><span class="ck">${on?"✓":""}</span><div class="ic">${ic}</div><h4>${esc(label||t)}</h4>${h?`<p>${h}</p>`:""}</div>`};
-return`<div class="q">Who do you know that owns one of these?</div>
+return`<div class="q">Know anyone at these types of businesses?</div>
 <p class="sub">Think about your area: the hotel down the street, the restaurant you love, your dentist, the dealership you buy from. These are the businesses that win biggest with Cost Seg. Tap every one you know, even a little.</p>
 <div class="tiles">${TOP_HOOKS.map(([ic,t,h,l])=>tile(ic,t,h,l)).join("")}<div class="tile ${S.showMore?"on":""}" onclick="S.showMore=!S.showMore;wzRender()"><span class="ck">${S.showMore?"✓":""}</span><div class="ic">➕</div><h4>Another business</h4><p>${S.showMore?"More types are below.":"See more types of businesses you might know."}</p></div></div>
 ${S.picks.length?boost(S.picks.length===1?"Great start! Know any others?":"You're on a roll! Keep going.","Tap every business you can think of. Each one is another opportunity."):""}
@@ -282,7 +282,7 @@ ${groups}
 <div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><span style="display:flex;gap:14px;align-items:center"><span class="counter" id="ccnt"></span><button class="btn" id="nx" onclick="wzNext()">Continue →</button></span></div>`},
 
 crel(){const L=named();const ok=L.length&&L.every(i=>S.list[i].rel);
-return`${lhead("How do you know each of them?","One tap each. This helps us write the right approach for every business.")}
+return`${lhead("How do you know them?","One tap each. This helps us write the right approach for every business.")}
 ${L.map(i=>lrow(i,chips(i,"rel",[["client","My client"],["friend","Know someone there"],["biz","Networking"],["know","Just know the business"]]))).join("")}
 ${listBoost(ok?["Nice work!","That was the hardest part. Two more quick taps per business."]:null)}${navHTML(ok)}`},
 
@@ -305,7 +305,7 @@ ccontact(){const L=named();return`<div class="q">Let's customize your results</d
 <p class="sub">Who's your contact at each one? Just a name and email. We won't contact them. You stay in control. Don't know someone yet? Tap "I'll get this later."</p>
 ${L.map(i=>{const e=S.list[i];return`<div class="crow ${e.later?"later":""}"><div class="lname"><span class="gi">${icon(e.t)}</span><b>${esc(e.n)}</b></div>${e.later?`<div class="laterNote">No problem. We'll give you an intro message for this one. <button class="link" onclick="S.list[${i}].later=false;wzRender()">Undo</button></div>`:`<div class="cf"><input type="text" placeholder="Contact's first and last name" value="${esc(e.full||"")}" oninput="S.list[${i}].full=this.value"><input type="email" placeholder="Contact's email" value="${esc(e.email||"")}" oninput="S.list[${i}].email=this.value"></div><button class="link" style="font-size:13px" onclick="S.list[${i}].later=true;wzRender()">I'll get this later</button>`}</div>`}).join("")}
 <div class="err" id="err"></div>
-<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;saveList()">This is a demo, show me results</button><button class="btn" onclick="S.demo=false;saveList()">Show my results →</button></div></div>`},
+<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;saveList()">This is a demo</button><button class="btn" onclick="S.demo=false;saveList()">Show my results →</button></div></div>`},
 
 cresults(){const L=named(),done=L.filter(i=>S.list[i].saved),later=L.filter(i=>!S.list[i].saved);
 let lo=0,hi=0,open=false;done.forEach(i=>{const s=wzSavingsFor(S.list[i]);lo+=s.lo;if(s.open)open=true;else hi+=s.hi});
@@ -371,20 +371,20 @@ ${C?`<div><label class="f">Contact's first name</label><input type="text" id="d1
 <div class="full"><label class="f">${C?"Contact's":n+"'s"} email</label><input type="email" id="d4" value="${esc(S.email)}" oninput="S.email=this.value"></div>
 </div><div class="err" id="err"></div>
 ${C?`<p style="margin-top:6px"><button class="link" onclick="wzGo('intro')">I don't have a contact's name or email yet</button></p>`:""}
-<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;save()">This is a demo, show me results</button><button class="btn" onclick="S.demo=false;save()">Show ${who2}'s results →</button></div></div>`},
+<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;save()">This is a demo</button><button class="btn" onclick="S.demo=false;save()">Show ${who2}'s results →</button></div></div>`},
 
 next(){const n=esc(who());return`
 <div class="q">${em()}What would you like to do next?</div><p class="sub">Three ways to turn ${n}'s potential into a real opportunity.</p>
 <div class="choice three">
-<button class="goal" onclick="S.next='with';wzGo('calc')"><div class="hd"><span class="gi">👥</span><h4>I'm with ${n}, or on the phone with ${n}</h4></div><p>Let's build ${n}'s Cash Recovery Analysis together, right now.</p></button>
-<button class="goal" onclick="S.next='info';wzGo('calc')"><div class="hd"><span class="gi">📋</span><h4>I have ${n}'s info. Let's build the report.</h4></div><p>I'll enter what I know and build ${n}'s Cash Recovery Analysis.</p></button>
-<button class="goal" onclick="S.next='approach';wzGo('kit')"><div class="hd"><span class="gi">💬</span><h4>Help me approach ${n}</h4></div><p>Give me the words to start the conversation.</p></button>
+<button class="goal" onclick="S.next='with';wzGo('calc')"><div class="hd"><span class="gi">👥</span><h4>I'm with them right now.</h4></div><p>In person or on the phone? Let's build their Cash Recovery Analysis together.</p></button>
+<button class="goal" onclick="S.next='info';wzGo('calc')"><div class="hd"><span class="gi">📋</span><h4>I have their info.</h4></div><p>I'll enter what I know and build the Cash Recovery Analysis myself.</p></button>
+<button class="goal" onclick="S.next='approach';wzGo('kit')"><div class="hd"><span class="gi">💬</span><h4>Help me approach them.</h4></div><p>Give me the words to start the conversation.</p></button>
 </div>`},
 
 calc(){const n=esc(who());return`<div class="eyebrow">Cash Recovery Analysis</div>
 <div class="q">${em()}Let's put real numbers behind it</div><p class="sub">${n}'s record is saved, so we already have a head start.</p>
 <div class="known"><span>${esc(S.company)}</span><span>${esc(ind())}</span>${S.value!=null?`<span>${esc(VALUES[S.value].t)}</span>`:""}${S.emp!=null?`<span>${esc(EMPS[S.emp].t)}${EMPS[S.emp].lo>0?" employees":""}</span>`:""}</div>
-${S.next==="with"?`<div class="msg"><div class="mh"><b>With ${n} right now? Say this</b></div><pre>"${S.first||"Hi"}, I want to show you something. Your building might qualify for tax savings that could put real money back into the business. Let's answer a few questions together and see what the numbers look like."</pre></div>`:""}
+${S.next==="with"?`<div class="msg"><div class="mh"><b>With ${n} right now? Say this</b></div><pre>"${S.first||"Hi"}, I want to show you something. A lot of businesses like yours have cash sitting on the table that nobody's ever checked for. Let's answer a few quick questions together and see what it looks like."</pre></div>`:""}
 
 <div class="nav"><button class="btn ghost" onclick="wzGo('next')">← Back</button><button class="btn" onclick="openUpdater()">Open ${n}'s Cash Recovery Analysis →</button></div>`},
 
@@ -396,7 +396,7 @@ kit(){const n=esc(who());const m=messages();return`
 <div class="msg"><div class="mh"><b>If ${n} says yes</b></div><pre>${esc(m.yes)}</pre></div>
 <div class="nav"><button class="btn ghost" onclick="wzGo('next')">← Back</button><button class="btn" onclick="wzGo('calc')">Build ${n}'s Cash Recovery Analysis →</button></div>${nextUpHTML()}`},
 
-intro(){const b=esc(S.company);const m=`Hi, I know we haven't had a chance to connect yet, but I wanted to reach out. I help business owners find tax savings they've overlooked, especially owners of commercial property. I thought ${S.company} might be worth a look. Would you be open to a quick conversation?`;
+intro(){const b=esc(S.company);const m=`Hi, we haven't connected yet, but I help businesses find cash that's been sitting on the table, money nobody's ever checked for. I thought ${S.company} might be worth a look. Point me to the right person and let's take a look.`;
 return`<div class="eyebrow">Your first move</div><div class="q">${em()}Here's a simple way to open the door with ${b}</div>
 <p class="sub">Once you have a contact's name and email, come back and we'll save them to your clients and build their analysis.</p>
 <div class="msg"><div class="mh"><b>Introduction</b><button class="btn sec copy" onclick="copy('t3')">Copy</button></div><pre id="t3">${esc(m)}</pre></div>
@@ -406,16 +406,21 @@ return`<div class="eyebrow">Your first move</div><div class="q">${em()}Here's a 
 function savedHTML(){return`<div class="saved"><span class="ck">✓</span><div><b>${esc(S.first)} ${esc(S.last)} at ${esc(S.company)} is saved to your clients.</b><br><span style="color:var(--muted);font-size:14px">You're one step closer to helping ${esc(who())} uncover hidden tax savings.</span></div></div>`}
 
 function messages(){
-  const n=S.first||"there",biz=ind().toLowerCase(),own=hasProp();
-  const ask=own?"":` Quick question: do you own the building, or lease it?`;
-  const open={client:`Hi ${n}, I came across something I thought of you for right away.`,
-    friend:`Hey ${n}, random question for you.`,
-    biz:`Hi ${n}, hope business is going well. Something came up that made me think of you.`,
-    know:`Hi ${n}, we haven't connected yet, but I wanted to reach out.`}[S.rel]||`Hi ${n},`;
-  const text=`${open} I've been helping business owners find tax savings they didn't know they had, and your ${biz} looks like a good fit.${ask} Happy to have a free analysis run for you. No cost to look.`;
-  const email=`Subject: ${n}, worth a quick look\n\n${open}\n\nI've been working with GMG to help business owners uncover tax savings that usually get missed${own?", especially owners of their own buildings":""}. Businesses like yours often find real money here.\n\nI can have a free Cash Recovery Analysis put together for ${S.company||"you"}. It just takes a few details and shows exactly what's there.\n\nWant me to set it up?\n\n[Your name]`;
-  const yes=`"Great. I'll get your free Cash Recovery Analysis started. It shows what your ${own?"building and ":""}business could qualify for, and there's no cost to see it."`;
-  return{text,email,yes}
+  // Placeholder messages (Kendra's message components will replace these). Rules: never assume the contact owns
+  // the business/building; no yes/no "want me to...?" questions; lead with "Let's..." (Ryan, Dec 3, 2026)
+  const n=S.first||"there",co=S.company||"your business",own=hasProp();
+  const cash=`A lot of businesses like ${co} have cash sitting on the table that nobody's ever checked for.`;
+  const text={client:`Hi ${n}, something came up I thought of you for right away. ${cash} Let's run a free check and see what it looks like.`,
+    friend:`Hey ${n}, random one for you. ${cash} Let's take a look. No cost.`,
+    biz:`Hi ${n}, hope business is going well. ${cash} Let's run a free check and see what's there.`,
+    know:`Hi ${n}, we haven't connected yet, but I help businesses find cash that's been sitting on the table, money nobody's ever checked for. ${co} looks like a good fit. Let's run a free check.`}[S.rel]||`Hi ${n}, ${cash} Let's run a free check.`;
+  const open={client:`Hi ${n}, something came up I thought of you for right away.`,friend:`Hey ${n}, random one for you.`,
+    biz:`Hi ${n}, hope business is going well.`,know:`Hi ${n}, we haven't connected yet, but I wanted to reach out.`}[S.rel]||`Hi ${n},`;
+  const email=`Subject: ${n}, cash nobody's checked for\n\n${open}\n\n${cash.replace("checked for.","checked for, from the building to the people they employ.")}\n\nLet's put together a free Cash Recovery Analysis. It takes a few details and shows exactly what's there.\n\n[Your name]`;
+  const yes=`"Great. Let's get the free Cash Recovery Analysis started. It shows what's sitting on the table for ${co}, and there's no cost to see it."`;
+  // Link to the client's cra-start page (client calculator updater), using the client card the wizard just saved (Ryan, Dec 3, 2026)
+  const link=`https://gmg.me/pages/client/cra-start/${S.clientId||"[client ID]"}`;
+  return{text:text+` Start here: ${link}`,email,yes,link}
 }
 
 // Relationship tags (Ryan, Dec 2, 2026): one per card
@@ -455,13 +460,13 @@ async function saveListLive(L){if(S.saving)return;S.saving=true;const err=qs("#e
   S.saving=false;
   if(failed.length){err.textContent=`We couldn't save ${failed.join(", ")}. Tap the button again to retry (saved ones won't be saved twice).`;return}
   wzNext()}
-function withE(e,fn){const keep={first:S.first,company:S.company,industry:S.industry,rel:S.rel,owns:S.owns,otherProp:S.otherProp};
-  Object.assign(S,{first:e.first||"",company:e.n,industry:e.t,rel:e.rel,owns:e.owns,otherProp:null});const r=fn();Object.assign(S,keep);return r}
+function withE(e,fn){const keep={first:S.first,company:S.company,industry:S.industry,rel:S.rel,owns:S.owns,otherProp:S.otherProp,clientId:S.clientId};
+  Object.assign(S,{first:e.first||"",company:e.n,industry:e.t,rel:e.rel,owns:e.owns,otherProp:null,clientId:e.clientId||""});const r=fn();Object.assign(S,keep);return r}
 function resultCard(i){const e=S.list[i],s=wzSavingsFor(e),m=withE(e,messages);
   return`<div class="rcard"><div class="rh"><div class="lname"><span class="gi">${icon(e.t)}</span><div><b>${esc(e.n)}</b><div style="font-size:13px;color:var(--muted)">${esc(e.first)} ${esc(e.last)} · saved to your clients ✓</div></div></div><div class="ramt">${s.parts.length?rangeTxt(s.lo,s.hi,s.open):"Worth a look"}</div></div>
   ${s.parts.length?`<div class="rows" style="margin:12px 0">${s.parts.map(p=>`<div><span>${p.label}</span><b>${rangeTxt(p.lo,p.hi,p.hi==null)}</b></div>`).join("")}</div>`:""}
   <div class="msg" style="margin-top:12px"><div class="mh"><b>Text to ${esc(e.first)}</b><button class="btn sec copy" onclick="copy('m${i}')">Copy</button></div><pre id="m${i}">${esc(m.text)}</pre></div></div>`}
-function laterCard(i){const e=S.list[i];const t=`Hi, I know we haven't had a chance to connect yet, but I wanted to reach out. I help business owners find tax savings they've overlooked, especially owners of commercial property. I thought ${e.n} might be worth a look. Would you be open to a quick conversation?`;
+function laterCard(i){const e=S.list[i];const t=`Hi, we haven't connected yet, but I help businesses find cash that's been sitting on the table, money nobody's ever checked for. I thought ${e.n} might be worth a look. Point me to the right person and let's take a look.`;
   return`<div class="rcard"><div class="rh"><div class="lname"><span class="gi">${icon(e.t)}</span><div><b>${esc(e.n)}</b><div style="font-size:13px;color:var(--muted)">Get a contact's info, then come back to unlock</div></div></div><div class="ramt" style="color:var(--muted)">🔒</div></div>
   <div class="msg" style="margin-top:12px"><div class="mh"><b>Intro message</b><button class="btn sec copy" onclick="copy('l${i}')">Copy</button></div><pre id="l${i}">${esc(t)}</pre></div></div>`}
 function listMeterHTML(){const L=named(),sv=L.filter(i=>S.list[i].saved);let lo=0,hi=0,open=false;sv.forEach(i=>{const s=wzSavingsFor(S.list[i]);lo+=s.lo;if(s.open)open=true;else hi+=s.hi});
