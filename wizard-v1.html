@@ -313,7 +313,7 @@ let lo=0,hi=0,open=false;done.forEach(i=>{const s=wzSavingsFor(S.list[i]);lo+=s.
 const total=done.length?`<div class="big"><div><small>Across ${done.length} ${done.length===1?"business":"businesses"}, you could help uncover</small><div class="n">${(lo||hi)?rangeTxt(lo,hi,open):"Let's find out"}</div></div></div>`:"";
 const crm=done.length?`<div class="saved"><span class="ck">✓</span><div><b>${done.length===1?"This business is":`These ${done.length} businesses are`} now ${done.length===1?"a client":"clients"} in your CRM.</b><br><span style="color:var(--muted);font-size:14px">We'll also email you a new client action plan.</span></div></div>`:"";
 return`${crm}<div class="q">Here's what you found</div>
-<p class="sub">${done.length?`${done.length} saved to your clients. `:""}An illustration based on typical results. Real numbers come from each business's Cash Recovery Analysis.</p>${total}
+${done.length?`<p class="sub">${done.length} saved to your clients.</p>`:""}${total}
 ${done.map(i=>resultCard(i)).join("")}${later.map(i=>laterCard(i)).join("")}
 <p style="margin-top:6px;font-size:16px;color:var(--ink)"><b>You bring the relationship. GMG brings the expertise.</b></p>
 <div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><button class="btn" onclick="window.open(location.href.split('#')[0],'_blank')">Find more opportunities →</button></div>`},
@@ -355,8 +355,7 @@ const head=s.parts.length?`<div class="big"><div><small>Businesses like ${n}'s t
 <div class="rows">${s.parts.map(p=>`<div><span>${p.label}</span><b>${rangeTxt(p.lo,p.hi,p.hi==null)}</b></div>`).join("")}${S.owns==="unsure"||S.otherProp==="unsure"?`<div><span>Cost Segregation, if they own the building</span><b>Worth asking</b></div>`:""}</div>`
 :`<div class="big"><div><small>The opportunity</small><div class="n" style="font-size:30px">Let's find out together</div></div></div><p>We don't have enough yet for an estimate, and that's fine. ${n}'s free Cash Recovery Analysis will show the real numbers.</p>`;
 return`${savedHTML()}<div class="q">${em()}Here's what you could do for ${n}</div><p class="sub">Based on ${desc.join(", ")}.</p>${head}
-<p class="fine">An illustration based on typical results for businesses like this. Not a calculated estimate or guarantee. ${n}'s actual savings come from their Cash Recovery Analysis.</p>
-<p style="margin-top:18px;font-size:16px;color:var(--ink)"><b>You bring the relationship. GMG brings the expertise.</b> You don't have to know the tax rules or run the numbers.</p>
+<p style="margin-top:18px;font-size:16px;color:var(--ink)"><b>You bring the relationship. GMG brings the expertise.</b></p>
 <div class="nav"><button class="btn ghost" onclick="wzGo('details')">← Back</button><button class="btn" onclick="wzNext()">What's next →</button></div>`},
 
 details(){const C=S.path==="C";const n=esc(who());
