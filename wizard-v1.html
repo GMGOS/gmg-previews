@@ -182,7 +182,11 @@ function wzSteps(){
   if(S.path==="C")return["multi","cands","crel","cown","cemp","cteaser","ccontact","cresults"];
   return["name","industry","owns","emp","details","preview","next"];
 }
-function wzGo(n){step=n;wzRender();window.scrollTo({top:0,behavior:"smooth"})}
+// Scroll to the top of the wizard (not the page) and only when it's off screen, so it works when the wizard sits
+// below other content, e.g. on the Toolbox home and Blueprint pages (Ryan, Dec 7, 2026)
+function wzTop(y){var a=qs("#wz-app");if(y==null){if(!a)return;var r=a.getBoundingClientRect();if(r.top>=0&&r.top<window.innerHeight)return;y=window.scrollY+r.top}
+  window.scrollTo({top:Math.max(0,y-16),behavior:"smooth"})}
+function wzGo(n){step=n;wzRender();wzTop()}
 function wzNext(){const L=wzSteps();let i=L.indexOf(step)+1;if(L[i]==="value"&&!hasProp())i++;wzGo(L[i])}
 function wzPrev(){const L=wzSteps();let i=L.indexOf(step)-1;if(L[i]==="value"&&!hasProp())i--;wzGo(i<0?"start":L[i])}
 
@@ -306,7 +310,7 @@ ccontact(){const L=named();return`<div class="q">Let's customize your results</d
 <p class="sub">Who's your contact at each one? Just a name and email. We won't contact them. You stay in control. Don't know someone yet? Tap "I'll get this later."</p>
 ${L.map(i=>{const e=S.list[i];return`<div class="crow ${e.later?"later":""}"><div class="lname"><span class="gi">${icon(e.t)}</span><b>${esc(e.n)}</b></div>${e.later?`<div class="laterNote">No problem. We'll give you an intro message for this one. <button class="link" onclick="S.list[${i}].later=false;wzRender()">Undo</button></div>`:`<div class="cf"><input type="text" placeholder="Contact's first and last name" value="${esc(e.full||"")}" oninput="S.list[${i}].full=this.value"><input type="email" placeholder="Contact's email" value="${esc(e.email||"")}" oninput="S.list[${i}].email=this.value"></div><button class="link" style="font-size:13px" onclick="S.list[${i}].later=true;wzRender()">I'll get this later</button>`}</div>`}).join("")}
 <div class="err" id="err"></div>
-<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;saveList()">This is a demo</button><button class="btn" onclick="S.demo=false;saveList()">Show my results →</button></div></div>`},
+<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;saveList()">Demo, Show Me Results</button><button class="btn" onclick="S.demo=false;saveList()">Show my results →</button></div></div>`},
 
 cresults(){const L=named(),done=L.filter(i=>S.list[i].saved),later=L.filter(i=>!S.list[i].saved);
 let lo=0,hi=0,open=false;done.forEach(i=>{const s=wzSavingsFor(S.list[i]);lo+=s.lo;if(s.open)open=true;else hi+=s.hi});
@@ -371,7 +375,7 @@ ${C?`<div><label class="f">Contact's first name</label><input type="text" id="d1
 <div class="full"><label class="f">${C?"Contact's":n+"'s"} email</label><input type="email" id="d4" value="${esc(S.email)}" oninput="S.email=this.value"></div>
 </div><div class="err" id="err"></div>
 ${C?`<p style="margin-top:6px"><button class="link" onclick="wzGo('intro')">I don't have a contact's name or email yet</button></p>`:""}
-<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;save()">This is a demo</button><button class="btn" onclick="S.demo=false;save()">Show ${who2}'s results →</button></div></div>`},
+<div class="nav"><button class="btn ghost" onclick="wzPrev()">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sec" onclick="S.demo=true;save()">Demo, Show Me Results</button><button class="btn" onclick="S.demo=false;save()">Show ${who2}'s results →</button></div></div>`},
 
 next(){const n=esc(who());return`
 <div class="q">${em()}What would you like to do next?</div><p class="sub">Three ways to turn ${n}'s potential into a real opportunity.</p>
@@ -515,7 +519,7 @@ function tagsFor(o){return[S.demo?"Demo":null,relTag(o.rel),propTag(o.owns,o.oth
 // Load the calculator updater in place: set $store.clientId first (the updater reads it when it loads)
 function openUpdater(){if(!LIVE()){wzToast("In the live version, this opens the calculator updater with "+who()+"'s saved record.");return}
   const G=window.GMG;G.store.clientId=S.clientId;G.store.wizardUpdater=S.next==="with"?"client":"advisor";
-  qs("#wz-app").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
+  var a=qs("#wz-app"),r=a.getBoundingClientRect(),y=window.scrollY+r.top;a.style.display="none";if(r.top<0)wzTop(y)}
 function save(){const e=qs("#err");
   if(!S.first.trim()||!S.last.trim()||!S.company.trim()){e.textContent="Please fill in first name, last name and business name.";return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim())){e.textContent="Please enter their email address.";return}
