@@ -195,7 +195,7 @@ var root = document.getElementById("lf-wizard");
 var $ = function(s){ return root.querySelector(s); };
 var esc = function(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&#38;","<":"&#60;",">":"&#62;",'"':"&#34;"}[c]; }); };
 var C = function(id){ var el = root.querySelector("#lf-c-"+id); return el ? el.textContent.replace(/[ \t]+\n/g,"\n").trim() : ""; };
-var README = "https://drive.google.com/drive/folders/1fpQGNeaa47wIM2LCVANPMmRmkaypLDge";
+var README = "https://docs.google.com/document/d/1QOlwDmRFOW3ahJev9pDiAny7Eo11wwv-piijsYNW-Xo/edit";
 
 var BOTS = ["Claude","ChatGPT","Grok","Gemini","Other"];
 var BOT_URL = {"Claude":"https://claude.ai/new","ChatGPT":"https://chatgpt.com","Grok":"https://grok.com","Gemini":"https://gemini.google.com/app"};
@@ -323,16 +323,17 @@ done: function(){ return S.path==="B" ?
 /* ---------- the message ---------- */
 function buildPrompt(){
   var b = botName(), L = [];
-  L.push("Set up my Lead Finder from AI for Sales Professionals. Do the steps in order, one at a time. Only ask me about things that are missing.");
+  L.push("Set up my Lead Finder from AI for Sales Professionals. Do the steps in order, one at a time. Only ask me about things that are missing. Never ask for my passwords.");
   L.push("");
   L.push("ABOUT ME");
   L.push("Chatbot: "+b+". My files: "+pick("files")+". I send email through my "+pick("email")+" connector. My calendar: "+pick("cal")+".");
-  L.push("The rules for my daily routine live in the Lead Finder README, in this folder: "+README+". Read it whenever you run my routine.");
+  L.push("The rules for my daily routine live in the Lead Finder README: "+README+" . Read it every time you run my routine.");
   L.push("");
   L.push("STEP 1: MY LEAD TRACKER");
   L.push("Look in my "+pick("files")+" for a spreadsheet named \"Lead Finder Tracker\". If it exists, use it. If not, create it with two tabs.");
   L.push("Leads tab columns: Company, Contact name, Title, Email, Phone, Website, LinkedIn, Industry, City, State, Source, Date added, Status, Stage, Email check, Next email, Email 1 to Email 7, Month 2 to Month 7, Advisor notes, Last reply, Bot log.");
-  L.push("My settings tab, in three titled sections: About me, My business, Settings. Make both tabs look polished, not like a plain spreadsheet.");
+  L.push("My settings tab, in three titled sections. About me: First name, Last name, Company name, Title, Phone, Email, GMG Advisor ID, Calendar link, Cold outreach tone, Warm outreach tone. My business: What I do, Industries I know best, Words I like or avoid, Where I work. Settings: Draft approval, Sample approved, Emails per day, Notes for the bot, Weekly low-leads email. Add a note at the top: Changed your details? Update them here too.");
+  L.push("Make both tabs look polished, not like a plain spreadsheet: a title banner, a colored header band for each section or column group, dropdowns for Status, Stage, Email check, Draft approval and on/off settings, and frozen header rows.");
   L.push("");
   L.push("STEP 2: MY SETTINGS");
   L.push("Check whether my merge-fields and business-profile skills are installed. If they are, copy my details from them. If not, ask me only for what's missing.");
