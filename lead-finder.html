@@ -314,7 +314,7 @@ done: function(){ return S.path==="B" ?
   '<div class="lf-party"><div class="lf-party-badge">Autopilot: ON</div><h2>Your lead machine is running!</h2>'+
   '<p class="gw-lead">You just put your prospecting on autopilot. While you\'re out meeting people, '+esc(botName())+' is finding leads and reaching out for you, every single day.</p></div>'+
   '<ul class="gw-steps"><li><div><b>Every morning</b> your chatbot checks for replies, then emails the leads who are due, about 10 a day.</div></li>'+
-  '<li><div><b>Every email is logged</b> on your Lead Finder Tracker, so you can see who got what and who wrote back.</div></li>'+
+  '<li><div><b>Every email is logged</b> on your AI4S Lead Finder Tracker, so you can see who got what and who wrote back.</div></li>'+
   (S.weekly?'<li><div><b>Running low?</b> Once a week you\'ll get a heads-up with a link back here to find more.</div></li>':'')+
   '<li><div><b>You just reply.</b> When a lead writes back, it\'s your turn to do what you do best.</div></li>'+
   '</ul><div class="gw-callout gw-tip">Want to change something? Edit the Settings tab in your tracker, or just tell your chatbot.</div>'; }
@@ -330,10 +330,10 @@ function buildPrompt(){
   L.push("The rules for my daily routine live in the Lead Finder README: "+README+" . Read it every time you run my routine.");
   L.push("");
   L.push("STEP 1: MY LEAD TRACKER");
-  L.push("Look in my "+pick("files")+" for a spreadsheet named \"Lead Finder Tracker\". If it exists, use it. If not, create it with two tabs.");
+  L.push("Look in my "+pick("files")+" for a spreadsheet named \"AI4S Lead Finder Tracker\". If it exists, use it. If not, create it with two tabs.");
   L.push("Leads tab columns: Company, Contact name, Title, Email, Phone, Website, LinkedIn, Industry, City, State, Source, Date added, Status, Stage, Email check, Next email, Email 1 to Email 7, Month 2 to Month 7, Advisor notes, Last reply, Bot log.");
   L.push("My settings tab, in three titled sections. About me: First name, Last name, Company name, Title, Phone, Email, GMG Advisor ID, Calendar link, Cold outreach tone, Warm outreach tone. My business: What I do, Industries I know best, Words I like or avoid, Where I work. Settings: Draft approval, Sample approved, Emails per day, Notes for the bot, Weekly low-leads email. Add a note at the top: Changed your details? Update them here too.");
-  L.push("Make both tabs look polished, not like a plain spreadsheet: a title banner, a colored header band for each section or column group, dropdowns for Status, Stage, Email check, Draft approval and on/off settings, and frozen header rows.");
+  L.push("Make both tabs look polished, not like a plain spreadsheet, in AI for Sales Professionals colors (blue #1b74c8 and teal #13a2a6, not red): a title banner, a colored header band for each section or column group, dropdowns for Status, Stage, Email check, Draft approval and on/off settings, and frozen header rows.");
   L.push("");
   L.push("STEP 2: MY SETTINGS");
   L.push("Check whether my merge-fields and business-profile skills are installed. If they are, copy my details from them. If not, ask me only for what's missing.");
@@ -349,7 +349,7 @@ function buildPrompt(){
     if(S.verify==="yes"){ L.push(""); L.push("STEP 3B: VERIFY MY EMAILS"); L.push(C("vf-prompt")); }
     L.push("");
     L.push("STEP 4: MY DAILY ROUTINE (needs a paid plan)");
-    L.push("Create these scheduled tasks. Each one starts by reading the Lead Finder README, then follows it using my Lead Finder Tracker:");
+    L.push("Create these scheduled tasks. Each one starts by reading the Lead Finder README, then follows it using my AI4S Lead Finder Tracker:");
     L.push("- Every day at 6 AM: check for replies and bounces and update my tracker.");
     L.push("- Every day at 7:30 AM: email the leads who are due, through my "+pick("email")+" connector.");
     if(S.weekly) L.push("- Every Monday at 8 AM: if I'm running low on leads, email me a link back to Lead Finder.");
