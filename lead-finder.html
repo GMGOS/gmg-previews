@@ -183,6 +183,7 @@ Ask me first which email provider I use (Google Workspace or Microsoft 365), sin
 We're finished when all of these are true: my Apollo account is set up on a paid plan; my mailbox is connected to Apollo; my email domain settings (SPF, DKIM and DMARC) pass Apollo's check; Apollo is connected to you; a test search works; and a test email from Apollo reaches me.
 Then build two sequences in Apollo from the routine in the Lead Finder README: "Intro" (7 emails on days 0, 3, 7, 11, 16, 22 and 28, each with its own purpose and subject line) and "Monthly" (6 check-ins about 30 days apart). Write the email templates using my Email Assistant skill and my business profile if I have them.
 If I need to stop at any point, tell me how to pick up later: I'll say "continue my Apollo setup" and you'll start at the last step we finished. If I say this is more than I want right now, tell me to go back to Lead Finder and pick "Send from my own email" instead.</div>
+  <div id="lf-c-ap-price">A paid Apollo plan, $49 to $59/mo</div>
 </div>
 
 <div class="gw-toast" id="lf-toast"></div>
@@ -242,7 +243,7 @@ path: function(){ return '<h2>How will you send your emails?</h2>'+
 bfacts: function(){ return '<h2>Before you start</h2>'+
   '<p class="gw-lead">This path uses Apollo, a sales platform that finds leads and sends your emails from its own server. Here\'s what\'s involved, so there are no surprises.</p>'+
   '<ul class="gw-steps"><li><div><b>About 1 to 2 hours</b> of guided setup. Your chatbot walks you through every click.</div></li>'+
-  '<li><div><b>A paid Apollo plan.</b> Your chatbot will show you the options.</div></li>'+
+  '<li><div><b>'+esc(C("ap-price"))+'.</b> Your chatbot will show you the options.</div></li>'+
   '<li><div><b>Access to your email settings.</b> You\'ll add a few records to your email domain (called DKIM) so your emails land in inboxes, not spam.</div></li>'+
   '<li><div><b>Your leads and stats live in Apollo.</b> Apollo runs the email schedule for you. You\'ll still get a lead tracker sheet for leads you find other ways.</div></li></ul>'+
   '<div class="gw-callout gw-tip">If any of this sounds like more than you want right now, that\'s fine. <button type="button" class="lf-link" data-path="A">Take me to the easy setup instead</button></div>'; },
