@@ -136,6 +136,9 @@
 #lf-wizard .lf-list{margin:8px 0 0;padding-left:22px}
 #lf-wizard .lf-list li{margin:4px 0}
 #lf-wizard .lf-link{background:none;border:0;color:var(--blue);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+#lf-wizard .lf-party{text-align:center;padding:10px 0 4px}
+#lf-wizard .lf-party-badge{display:inline-block;font-family:Oswald,"Arial Narrow",sans-serif;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:6px 18px;border-radius:999px;background:linear-gradient(90deg,var(--g1),var(--g2));margin-top:10px}
+#lf-wizard .lf-party h2{font-size:clamp(32px,6vw,48px);background:linear-gradient(90deg,var(--g1),var(--purple),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 
 <div id="lf-wizard">
@@ -167,6 +170,7 @@
 </div>
 
 <div id="lf-templates" hidden="">
+  <div id="lf-prefill"><span data-pf="id">[agent_id]</span><span data-pf="first">[advisor_first_name]</span><span data-pf="last">[advisor_last_name]</span><span data-pf="email">[agent_email]</span></div>
   <div id="lf-c-of-prompt">Use my Opportunity Finder skill to find 100 businesses that match my settings (where I want leads and my industries). Only keep leads that have an email address. For each lead, add a row to the Leads tab: Company, Contact name, Title, Email, Phone, Website, LinkedIn, Industry, City, State, Source = "Internet search", Date added = today, Status = Active, Stage = Intro, Email check = Not checked. Skip anyone who is already on my tracker. Then tell me how many leads you added.</div>
   <div id="lf-c-lp-prompt">[PLACEHOLDER: the list provider is picked before Monday.] I want to get leads from a paid list provider. I'm new to this. Walk me through signing up and connecting it to you one step at a time, and wait for me to say "done" before the next step. Never ask for my password. When it's connected, pull 100 leads that match my settings and add each one to the Leads tab the same way (Source = "List provider", Date added = today, Status = Active, Stage = Intro). Skip anyone already on my tracker.</div>
   <div id="lf-c-lp-price">$30 to $70 per month</div>
@@ -199,7 +203,7 @@ var EMAIL = ["Gmail / Google Workspace","Outlook / Microsoft 365","Other"];
 var CAL = ["Google Calendar","Outlook Calendar","Other","I don't use one"];
 var INDUSTRIES = ["Manufacturing","Restaurants","Hotels","Medical","Auto dealerships","Commercial contractors","Staffing companies","Software / IT","Salons and spas","Grocery stores","Funeral homes","Architecture and engineering"];
 
-var S = {step:0, path:"", bot:"", files:"", email:"", cal:"", other:{}, zip:"", miles:"", anywhere:false, ind:[], gmgPick:false, source:"of", verify:"", approval:"sample", weekly:true, copied:false, err:""};
+var S = {step:0, path:"", bot:"", files:"", email:"", cal:"", other:{}, zip:"", miles:"", anywhere:false, ind:[], gmgPick:false, source:"of", verify:"no", indOther:"", approval:"sample", weekly:true, copied:false, err:""};
 
 /* Screens per path. Each: [key, part label, next button text] */
 var FLOW = {
@@ -217,6 +221,8 @@ function opts(key, list, cls){
 }
 function err(){ return S.err ? '<div class="gw-err-msg" role="alert">'+esc(S.err)+'</div>' : ''; }
 function botName(){ return (S.bot && S.bot!=="Other") ? S.bot : "your chatbot"; }
+function inds(){ return S.ind.map(function(n){ return n==="Other" ? (S.indOther||"Other") : n; }).join(", "); }
+function planNote(){ return (S.bot && S.bot!=="Other") ? ('Your daily routine runs as a scheduled task, which needs a paid plan in '+S.bot+'.') : 'Your daily routine runs as a scheduled task. Make sure your chatbot can run scheduled tasks; most need a paid plan.'; }
 function pick(key){ return S[key]==="Other" ? (S.other[key]||"Other") : S[key]; }
 
 /* ---------- screens ---------- */
@@ -229,7 +235,7 @@ welcome: function(){ return '<h2>Let\'s find you leads</h2>'+
 path: function(){ return '<h2>How will you send your emails?</h2>'+
   '<p class="gw-lead">Pick the one that fits you. You can come back and change paths anytime.</p>'+
   '<div class="lf-paths">'+
-  '<button type="button" class="lf-path '+(S.path==="A"?'gw-on':'')+'" data-path="A"><span class="lf-tag">Easy setup</span><h3>Send from my own email</h3><p>Help me find leads. I\'ll send them through my own email box.</p><dl class="lf-facts"><dt>Setup</dt><dd>About 10 minutes, more if you add a list provider or verification</dd><dt>Cost</dt><dd>Free to start</dd></dl></button>'+
+  '<button type="button" class="lf-path '+(S.path==="A"?'gw-on':'')+'" data-path="A"><span class="lf-tag">Easy setup</span><h3>Send from my own email</h3><p>Help me find leads. I\'ll send them through my own email box.</p><dl class="lf-facts"><dt>Setup</dt><dd>About 10 minutes, more if you add a list provider or verification</dd><dt>Cost</dt><dd>Free. Add-ons available</dd></dl></button>'+
   '<button type="button" class="lf-path '+(S.path==="B"?'gw-on':'')+'" data-path="B"><span class="lf-tag lf-adv">Advanced setup</span><h3>Send from a corporate email server</h3><p>Help me find leads. I need to use a corporate email server.</p><dl class="lf-facts"><dt>Setup</dt><dd>About 1 to 2 hours, including email settings (DKIM)</dd><dt>Cost</dt><dd>Paid plan</dd></dl></button>'+
   '</div>'+err(); },
 
@@ -244,7 +250,7 @@ bfacts: function(){ return '<h2>Before you start</h2>'+
 bot: function(){ return '<h2>Which chatbot do you use?</h2>'+
   '<p class="gw-lead">Tap one. We\'ll write your message for that chatbot.</p>'+
   '<div class="gw-opts gw-chatbots">'+BOTS.map(function(n){ return '<button type="button" class="gw-opt '+(S.bot===n?'gw-on':'')+'" data-set="bot" data-v="'+n+'">'+n+'</button>'; }).join("")+'</div>'+
-  '<p class="gw-small">Not sure? Pick the one you open most often. Your daily routine needs a paid plan in that chatbot.</p>'+err(); },
+  '<p class="gw-small">Not sure? Pick the one you open most often.</p>'+(S.bot?'<div class="gw-callout gw-warn">'+esc(planNote())+'</div>':'')+err(); },
 
 tools: function(){ return '<h2>Your tools</h2>'+
   '<p class="gw-lead">Pick one of each. Your chatbot needs to know where to build your tracker and which email to use.</p>'+
@@ -259,19 +265,20 @@ where: function(){ return '<h2>Who should we look for?</h2>'+
   '<div class="gw-opts"><button type="button" class="gw-opt '+(S.anywhere?'gw-on':'')+'" data-toggle="anywhere">I don\'t mind. Anywhere in the US</button></div>'+
   '<div class="gw-group-title">Which industries?</div><p class="gw-small" style="margin:0 0 8px">Tap a few, or let us choose.</p>'+
   '<div class="gw-opts"><button type="button" class="gw-opt '+(S.gmgPick?'gw-on':'')+'" data-toggle="gmgPick">Let GMG choose for me</button></div>'+
-  '<div class="gw-opts" style="margin-top:8px;'+(S.gmgPick?'opacity:.4;pointer-events:none':'')+'">'+INDUSTRIES.map(function(n){ return '<button type="button" class="gw-opt '+(S.ind.indexOf(n)>-1?'gw-on':'')+'" data-ind="'+esc(n)+'">'+esc(n)+'</button>'; }).join("")+'</div>'+err(); },
+  '<div class="gw-opts" style="margin-top:8px;'+(S.gmgPick?'opacity:.4;pointer-events:none':'')+'">'+INDUSTRIES.concat(["Other"]).map(function(n){ return '<button type="button" class="gw-opt '+(S.ind.indexOf(n)>-1?'gw-on':'')+'" data-ind="'+esc(n)+'">'+esc(n)+'</button>'; }).join("")+'</div>'+
+  (S.ind.indexOf("Other")>-1 && !S.gmgPick ? '<div class="gw-q"><label class="gw-hint" for="lf-ind-other">Which other industries? Put a comma between them.</label><input type="text" id="lf-ind-other" data-f="indOther" value="'+esc(S.indOther)+'"></div>' : '')+err(); },
 
 source: function(){ return '<h2>How do you want us to find leads?</h2>'+
   '<div class="lf-choices">'+
-  '<button type="button" class="lf-choice '+(S.source==="of"?'gw-on':'')+'" data-set="source" data-v="of"><b>Use Opportunity Finder to search the internet<span class="lf-pill">Recommended</span></b><span>Finds local businesses from publicly available information.</span><span class="lf-meta"><span>Cost: <b>Free</b></span><span>Setup: <b>None</b></span></span></button>'+
+  '<button type="button" class="lf-choice '+(S.source==="of"?'gw-on':'')+'" data-set="source" data-v="of"><b>Use Opportunity Finder to search the internet</b><span>Finds local businesses from publicly available information.</span><span class="lf-meta"><span>Cost: <b>Free</b></span><span>Setup: <b>Easy</b></span></span></button>'+
   '<button type="button" class="lf-choice '+(S.source==="lp"?'gw-on':'')+'" data-set="source" data-v="lp"><b>Use a paid list provider</b><span>A service that sells business contact lists.</span><span class="lf-meta"><span>Cost: <b>'+esc(C("lp-price"))+'</b></span><span>Setup: <b>'+esc(C("lp-time"))+'</b></span></span></button>'+
   '</div>'; },
 
 verify: function(){ return '<h2>Do you want to verify your emails?</h2>'+
-  '<p class="gw-lead">No lead source can guarantee every email address is good. A verification service checks each address before it goes on your tracker, so fewer of your emails bounce.</p>'+
+  '<p class="gw-lead">No lead source can guarantee every email address is good. A verification service checks each address as it goes on your tracker, so fewer of your emails bounce.</p>'+
   '<div class="lf-choices">'+
+  '<button type="button" class="lf-choice '+(S.verify==="no"?'gw-on':'')+'" data-set="verify" data-v="no"><b>Trust the emails for now</b><span>Try it this way. If I start getting bounces, I\'ll add a verification service later.</span><span class="lf-meta"><span>Cost: <b>Free</b></span><span>Setup: <b>Easy</b></span></span></button>'+
   '<button type="button" class="lf-choice '+(S.verify==="yes"?'gw-on':'')+'" data-set="verify" data-v="yes"><b>Verify my emails</b><span>Each new lead is checked as it\'s added to your tracker.</span><span class="lf-meta"><span>Cost: <b>'+esc(C("vf-price"))+'</b></span><span>Setup: <b>'+esc(C("vf-time"))+'</b></span></span></button>'+
-  '<button type="button" class="lf-choice '+(S.verify==="no"?'gw-on':'')+'" data-set="verify" data-v="no"><b>Trust the emails for now</b><span>Try it this way. If I start getting bounces, I\'ll add a verification service later.</span><span class="lf-meta"><span>Cost: <b>Free</b></span><span>Setup: <b>None</b></span></span></button>'+
   '</div>'+err(); },
 
 emails: function(){ return '<h2>Your emails</h2>'+
@@ -286,12 +293,12 @@ emails: function(){ return '<h2>Your emails</h2>'+
 
 review: function(){
   var where = S.anywhere ? "Anywhere in the US" : (S.zip ? (S.zip + (S.miles?(", "+S.miles+" miles out"):"")) : "Not set");
-  var ind = S.gmgPick ? "GMG chooses" : (S.ind.length ? S.ind.join(", ") : "Any");
+  var ind = S.gmgPick ? "GMG chooses" : (S.ind.length ? inds() : "Any");
   var rows = [["Chatbot",botName()],["Files",pick("files")],["Email",pick("email")],["Calendar",pick("cal")],["Where",where],["Industries",ind],["Lead source",S.source==="lp"?"Paid list provider":"Opportunity Finder (free)"],["Verify emails",S.verify==="yes"?"Yes":"Not now"],["Sending",S.approval==="every"?"I approve every email":"One sample, then automatic"],["Weekly low-leads email",S.weekly?"On":"Off"]];
   return '<h2>Here\'s your setup</h2><p class="gw-lead">Check it over. Tap Back to change anything.</p>'+
   '<dl class="lf-facts" style="font-size:18px;gap:6px 18px">'+rows.map(function(r){ return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'; }).join("")+'</dl>'+
   '<div class="gw-callout">Your leads come from searches of publicly available information. Emails are sent 10 a day to start. You can change that later in your tracker\'s Settings.</div>'+
-  '<div class="gw-callout gw-warn">Your daily routine runs as a scheduled task, which needs a paid plan in '+esc(botName())+'.</div>'; },
+  '<div class="gw-callout gw-warn">'+esc(planNote())+'</div>'; },
 
 copy: function(){ var b = botName(); return '<h2>Your message is ready</h2>'+
   '<p class="gw-lead">Copy it and paste it into a new chat in '+esc(b)+'. '+(S.path==="B"?'It will build your lead tracker, then walk you through Apollo one step at a time.':'It will build your lead tracker, find your first leads and set up your daily routine.')+'</p>'+
@@ -303,11 +310,13 @@ copy: function(){ var b = botName(); return '<h2>Your message is ready</h2>'+
 done: function(){ return S.path==="B" ?
   '<h2>You\'re on your way</h2><p class="gw-lead">Keep going with your chatbot until your Apollo setup is finished. If you need to stop, tell it. Next time, say <b>"continue my Apollo setup"</b> and it picks up where you left off.</p>'+
   '<div class="gw-callout">Your leads and stats live in Apollo. Your lead tracker sheet is there for leads you find other ways.</div>' :
-  '<h2>You\'re all set</h2><p class="gw-lead">Here\'s what happens next.</p>'+
+  '<div class="lf-party"><div class="lf-party-badge">Autopilot: ON</div><h2>Your lead machine is running!</h2>'+
+  '<p class="gw-lead">You just put your prospecting on autopilot. While you\'re out meeting people, '+esc(botName())+' is finding leads and reaching out for you, every single day.</p></div>'+
   '<ul class="gw-steps"><li><div><b>Every morning</b> your chatbot checks for replies, then emails the leads who are due, about 10 a day.</div></li>'+
-  '<li><div><b>Every email is logged</b> on your tracker, so you can see who got what and who replied.</div></li>'+
-  (S.weekly?'<li><div><b>Once a week</b>, if you\'re running low, you\'ll get an email with a link back here to find more.</div></li>':'')+
-  '</ul><div class="gw-callout gw-tip">Want to change something? Edit the Settings in your tracker, or tell your chatbot.</div>'; }
+  '<li><div><b>Every email is logged</b> on your Lead Finder Tracker, so you can see who got what and who wrote back.</div></li>'+
+  (S.weekly?'<li><div><b>Running low?</b> Once a week you\'ll get a heads-up with a link back here to find more.</div></li>':'')+
+  '<li><div><b>You just reply.</b> When a lead writes back, it\'s your turn to do what you do best.</div></li>'+
+  '</ul><div class="gw-callout gw-tip">Want to change something? Edit the Settings tab in your tracker, or just tell your chatbot.</div>'; }
 };
 
 /* ---------- the message ---------- */
@@ -327,7 +336,7 @@ function buildPrompt(){
   L.push("STEP 2: MY SETTINGS");
   L.push("Check whether my merge-fields and business-profile skills are installed. If they are, copy my details from them. If not, ask me only for what's missing.");
   L.push("Settings: Draft approval = "+(S.approval==="every"?"approve every email":"one sample, then automatic")+". Emails per day = 10. Weekly low-leads email = "+(S.weekly?"on":"off")+".");
-  L.push("Where I want leads: "+(S.anywhere?"anywhere in the US":(S.zip?(S.zip+(S.miles?(", "+S.miles+" miles out"):"")):"ask me"))+". Industries: "+(S.gmgPick?"use GMG Pro's default high-qualifier industries":(S.ind.length?S.ind.join(", "):"any"))+".");
+  L.push("Where I want leads: "+(S.anywhere?"anywhere in the US":(S.zip?(S.zip+(S.miles?(", "+S.miles+" miles out"):"")):"ask me"))+". Industries: "+(S.gmgPick?"use GMG Pro's default high-qualifier industries":(S.ind.length?inds():"any"))+".");
   L.push("");
   if(S.path==="B"){
     L.push("STEP 3: APOLLO");
@@ -347,6 +356,28 @@ function buildPrompt(){
   L.push("WHEN YOU'RE DONE");
   L.push("Tell me in plain words what you built and what happens next.");
   return L.join("\n");
+}
+
+/* ---------- advisor action report (Make) ---------- */
+var ACTION_HOOK = "https://hook.us2.make.com/hm5fpnpjq66zjvupwtwtvl1p4jil9a6q";
+function pf(n){ var el = root.querySelector('#lf-prefill [data-pf="'+n+'"]'); return el ? el.textContent.replace(/\s+/g," ").trim() : ""; }
+function sendAction(){
+  var f = {"Advisor ID":pf("id"),"Advisor First Name":pf("first"),"Advisor Last Name":pf("last"),"Advisor Email":pf("email"),"Action":"Advisor Click","Link Click":"lead-finder"};
+  for(var k in f){ if(!f[k] || f[k].charAt(0)==="[") return; }   /* not filled in (e.g. the preview): send nothing */
+  try{ var b = new URLSearchParams(); for(var k2 in f) b.append(k2, f[k2]); if(navigator.sendBeacon && navigator.sendBeacon(ACTION_HOOK, b)) return; fetch(ACTION_HOOK, {method:"POST", mode:"no-cors", body:b, keepalive:true}).catch(function(){}); }catch(e){}
+}
+
+/* ---------- confetti ---------- */
+function confetti(){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.createElement("canvas"); c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30";
+  document.body.appendChild(c); var x = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight;
+  var cols = ["#1b74c8","#3cc2c4","#7d57e3","#13a2a6","#f2b632","#c8323b"], P = [];
+  for(var i=0;i<160;i++) P.push({x:W/2+(Math.random()-.5)*W*.4, y:H*.35, vx:(Math.random()-.5)*14, vy:-Math.random()*14-4, r:Math.random()*6+4, c:cols[i%cols.length], a:Math.random()*6, s:(Math.random()-.5)*.3});
+  var t0 = Date.now();
+  (function tick(){ var t = Date.now()-t0; x.clearRect(0,0,W,H);
+    P.forEach(function(p){ p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.s; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.globalAlpha = Math.max(0, 1-t/3200); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/3,p.r,p.r*.66); x.restore(); });
+    if(t < 3200) requestAnimationFrame(tick); else c.remove(); })();
 }
 
 /* ---------- render ---------- */
@@ -370,7 +401,7 @@ function validate(){
   if(k==="tools" && (!S.files || !S.email || !S.cal)) return "Please pick one in each group.";
   if(k==="where" && !S.anywhere && !/^\d{5}$/.test(S.zip.trim())) return "Please enter a 5-digit zip code, or tap \"Anywhere in the US\".";
   if(k==="where" && !S.gmgPick && !S.ind.length) return "Please tap at least one industry, or \"Let GMG choose for me\".";
-  if(k==="verify" && !S.verify) return "Please pick one.";
+  if(k==="where" && !S.gmgPick && S.ind.indexOf("Other")>-1 && !S.indOther.trim()) return "Please type the other industries, or untap Other.";
   return "";
 }
 function copyText(text){
@@ -392,7 +423,10 @@ root.addEventListener("click", function(e){
   if(t.dataset.ind){ var i = S.ind.indexOf(t.dataset.ind); if(i>-1) S.ind.splice(i,1); else S.ind.push(t.dataset.ind); S.err = ""; render(); return; }
   if(t.dataset.copy){ copyText(buildPrompt()); return; }
 });
-$("#lf-next").addEventListener("click", function(){ var m = validate(); if(m){ S.err = m; render(); return; } go(S.step+1); });
+$("#lf-next").addEventListener("click", function(){ var m = validate(); if(m){ S.err = m; render(); return; }
+  if(cur()[0]==="review" && !S.sentAction){ S.sentAction = true; sendAction(); }
+  go(S.step+1);
+  if(cur()[0]==="done" && S.path==="A") confetti(); });
 $("#lf-back").addEventListener("click", function(){ go(S.step-1); });
 $("#lf-stuck").addEventListener("click", function(){ $("#lf-help-modal").hidden = false; });
 $("#lf-help-close").addEventListener("click", function(){ $("#lf-help-modal").hidden = true; });
