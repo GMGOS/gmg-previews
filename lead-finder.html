@@ -172,10 +172,10 @@
 <div id="lf-templates" hidden="">
   <div id="lf-prefill"><span data-pf="id">[agent_id]</span><span data-pf="first">[advisor_first_name]</span><span data-pf="last">[advisor_last_name]</span><span data-pf="email">[agent_email]</span></div>
   <div id="lf-c-of-prompt">Use my Opportunity Finder skill to find 100 businesses that match my settings (where I want leads and my industries). Only keep leads that have an email address. For each lead, add a row to the Leads tab: Company, Contact name, Title, Email, Phone, Website, LinkedIn, Industry, City, State, Source = "Internet search", Date added = today, Status = Active, Stage = Intro, Email check = Not checked. Skip anyone who is already on my tracker. Then tell me how many leads you added.</div>
-  <div id="lf-c-lp-prompt">[PLACEHOLDER: the list provider is picked before Monday.] I want to get leads from a paid list provider. I'm new to this. Walk me through signing up and connecting it to you one step at a time, and wait for me to say "done" before the next step. Never ask for my password. When it's connected, pull 100 leads that match my settings and add each one to the Leads tab the same way (Source = "List provider", Date added = today, Status = Active, Stage = Intro). Skip anyone already on my tracker.</div>
+  <div id="lf-c-lp-prompt">(PLACEHOLDER: the list provider is picked before Monday.) I want to get leads from a paid list provider. I'm new to this. Walk me through signing up and connecting it to you one step at a time, and wait for me to say "done" before the next step. Never ask for my password. When it's connected, pull 100 leads that match my settings and add each one to the Leads tab the same way (Source = "List provider", Date added = today, Status = Active, Stage = Intro). Skip anyone already on my tracker.</div>
   <div id="lf-c-lp-price">$30 to $70 per month</div>
   <div id="lf-c-lp-time">About 45 minutes</div>
-  <div id="lf-c-vf-prompt">[PLACEHOLDER: the verification service is picked before Monday.] I want my lead emails checked. Walk me through setting up the verification service and connecting it to you, one step at a time, waiting for me to say "done" before the next step. Never ask for my password. From now on, check each new lead's email as you add it to my tracker (not before each send). Write the result in the Email check column: Verified, Failed or Not checked. Add every lead to the tracker even if its email fails. My daily routine skips leads marked Failed.</div>
+  <div id="lf-c-vf-prompt">(PLACEHOLDER: the verification service is picked before Monday.) I want my lead emails checked. Walk me through setting up the verification service and connecting it to you, one step at a time, waiting for me to say "done" before the next step. Never ask for my password. From now on, check each new lead's email as you add it to my tracker (not before each send). Write the result in the Email check column: Verified, Failed or Not checked. Add every lead to the tracker even if its email fails. My daily routine skips leads marked Failed.</div>
   <div id="lf-c-vf-price">About $10 to $20 per month</div>
   <div id="lf-c-vf-time">About 15 minutes</div>
   <div id="lf-c-ap-prompt">I want to send my outreach through Apollo. Be my coach and walk me through the setup one step at a time. Explain each step in plain words and why it matters. Wait for me to say "done" before the next step. If my screen doesn't match what you expect, ask me for a screenshot or to describe what I see. Never ask for my password.
@@ -363,8 +363,15 @@ function buildPrompt(){
 /* ---------- advisor action report (Make) ---------- */
 var ACTION_HOOK = "https://hook.us2.make.com/hm5fpnpjq66zjvupwtwtvl1p4jil9a6q";
 function pf(n){ var el = root.querySelector('#lf-prefill [data-pf="'+n+'"]'); return el ? el.textContent.replace(/\s+/g," ").trim() : ""; }
+/* Column G reads like tags: lead-finder, then verification (if picked), then the lead source. */
+function linkTag(){
+  var t = ["lead-finder"];
+  if(S.path==="B"){ t.push("apollo"); }
+  else { if(S.verify==="yes") t.push("verification"); t.push(S.source==="lp" ? "listprovider" : "opportunityfinder"); }
+  return t.join("-");
+}
 function sendAction(){
-  var f = {"Advisor ID":pf("id"),"Advisor First Name":pf("first"),"Advisor Last Name":pf("last"),"Advisor Email":pf("email"),"Action":"Advisor Click","Link Click":"lead-finder"};
+  var f = {"Advisor ID":pf("id"),"Advisor First Name":pf("first"),"Advisor Last Name":pf("last"),"Advisor Email":pf("email"),"Action":"Advisor Click","Link Click":linkTag()};
   for(var k in f){ if(!f[k] || f[k].charAt(0)==="[") return; }   /* not filled in (e.g. the preview): send nothing */
   try{ var b = new URLSearchParams(); for(var k2 in f) b.append(k2, f[k2]); if(navigator.sendBeacon && navigator.sendBeacon(ACTION_HOOK, b)) return; fetch(ACTION_HOOK, {method:"POST", mode:"no-cors", body:b, keepalive:true}).catch(function(){}); }catch(e){}
 }
@@ -426,8 +433,8 @@ root.addEventListener("click", function(e){
   if(t.dataset.copy){ copyText(buildPrompt()); return; }
 });
 $("#lf-next").addEventListener("click", function(){ var m = validate(); if(m){ S.err = m; render(); return; }
-  if(cur()[0]==="review" && !S.sentAction){ S.sentAction = true; sendAction(); }
   go(S.step+1);
+  if(cur()[0]==="copy" && !S.sentAction){ S.sentAction = true; sendAction(); }   /* both paths log once, on reaching the copy screen */
   if(cur()[0]==="done" && S.path==="A") confetti(); });
 $("#lf-back").addEventListener("click", function(){ go(S.step-1); });
 $("#lf-stuck").addEventListener("click", function(){ $("#lf-help-modal").hidden = false; });
