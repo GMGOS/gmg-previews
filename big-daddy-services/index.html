@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dump Daddy Services | Main Services (full-motion preview)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F03A8D'/%3E%3Ctext x='16' y='23' font-family='Impact,sans-serif' font-size='18' text-anchor='middle' fill='%23111'%3EDD%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#F03A8D; --pink2:#FF5FA8; --hot:#FF2D95; --pink-dk:#C2185B;
+  --ink:#111; --char:#1b1b1b; --white:#fff; --off:#FFF4F9; --grey:#6b6b6b; --ph:#FFE45C;
+  --pad:clamp(22px,5vw,96px);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip;max-width:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:'Barlow',Inter,system-ui,sans-serif;color:var(--ink);background:#0b0b0b;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1420px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(80px,9vw,136px) 0;position:relative;overflow:hidden}
+.disp{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.5px;font-weight:400}
+.eyebrow{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;letter-spacing:3px;font-size:16px}
+.bg-pink{background:var(--pink)} .bg-black{background:var(--ink);color:#fff} .bg-white{background:#fff} .bg-off{background:var(--off)}
+
+/* fit-to-width headlines */
+.hl{display:block}
+.fit{display:block;white-space:nowrap;font-size:80px;line-height:.92;overflow:hidden;padding:.04em 0 .02em}
+.fit-in{display:inline-block;will-change:transform}
+
+/* placeholders (from mockup) */
+.ph{background:var(--ph);color:#111;border:2px dashed #b8960a;border-radius:6px;padding:2px 8px;font-weight:700;font-size:.85em;display:inline-block;line-height:1.35}
+.disc{font-size:14px;opacity:.9}
+
+/* buttons */
+.pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:20px;padding:18px 36px;border-radius:999px;text-decoration:none;border:3px solid transparent;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.pill:hover{transform:translateY(-3px)}
+.pill .arr{display:inline-block;transition:transform .35s var(--ease)}
+.pill:hover .arr{transform:translateX(6px)}
+.pill.fill-black{background:var(--ink);color:#fff;box-shadow:0 10px 0 -2px rgba(240,58,141,.0)}
+.pill.fill-black:hover{box-shadow:6px 6px 0 var(--pink)}
+.pill.fill-pink{background:var(--pink);color:#111;box-shadow:0 0 0 rgba(240,58,141,0)}
+.pill.fill-pink:hover{box-shadow:0 12px 36px -6px rgba(240,58,141,.75)}
+.pill.shine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 3.6s var(--ease) infinite 1.2s}
+@keyframes shine{0%{left:-60%}38%,100%{left:130%}}
+.txtlink{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:18px;color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/100% 3px no-repeat;padding-bottom:4px;transition:background-size .45s var(--ease)}
+.txtlink:hover{background-size:0 3px;background-position:right bottom}
+.txtlink .arr{display:inline-block;transition:transform .35s var(--ease)}
+.txtlink:hover .arr{transform:translateX(6px)}
+
+/* draft bar + header */
+.draftbar{position:relative;z-index:60;background:var(--ph);color:#111;font:700 13px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;text-align:center;padding:7px 10px;border-bottom:2px dashed #b8960a}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--pink);transform-origin:0 50%;transform:scaleX(0);z-index:80;box-shadow:0 0 12px var(--pink)}
+header.top{position:fixed;left:0;right:0;top:var(--hdrTop,32px);z-index:50;color:#fff;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+header.top.solid{background:rgba(10,10,10,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:92px;max-width:1720px;margin:0 auto;padding:0 var(--pad);transition:height .4s var(--ease)}
+header.top.solid .nav{height:72px}
+.nav .logo img{height:58px;width:auto;transition:height .4s var(--ease)}
+header.top.solid .nav .logo img{height:46px}
+.nav ul{display:flex;gap:34px;list-style:none;align-items:center}
+.nav ul a{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:17px;text-decoration:none;position:relative}
+.nav ul a:not(.quote)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;background:var(--pink);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav ul a:not(.quote):hover::after{transform:scaleX(1);transform-origin:left}
+.nav a.quote{border:3px solid currentColor;border-radius:999px;padding:9px 20px;font-weight:800;transition:border-color .3s,color .3s,box-shadow .3s}
+.nav a.quote:hover{border-color:var(--pink);color:var(--pink);box-shadow:0 0 24px -4px rgba(240,58,141,.8)}
+.nav .mq{display:none;border:3px solid currentColor;border-radius:999px;padding:7px 14px;font:800 14px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+.burger{display:none;width:34px;height:24px;flex-direction:column;justify-content:space-between;background:none;border:0;cursor:pointer;color:#fff}
+.burger i{display:block;height:4px;background:currentColor;border-radius:2px;transition:transform .4s var(--ease),opacity .3s}
+body.menu-open .burger i:nth-child(1){transform:translateY(10px) rotate(45deg)}
+body.menu-open .burger i:nth-child(2){opacity:0}
+body.menu-open .burger i:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:45;background:#0b0b0b;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:100px 28px 40px;gap:6px;clip-path:circle(0 at calc(100% - 40px) 60px);transition:clip-path .7s var(--ease);pointer-events:none}
+body.menu-open .mmenu{clip-path:circle(150% at calc(100% - 40px) 60px);pointer-events:auto}
+.mmenu a{font-family:'Anton';font-size:52px;text-transform:uppercase;text-decoration:none;line-height:1.1}
+.mmenu a:hover{color:var(--pink)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:max(100svh,780px);background:#06070b;color:#fff;padding:0;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;overflow:hidden;z-index:0}
+.stage{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 60%;will-change:transform}
+.lyr{position:absolute;inset:0;will-change:transform}
+.lyr-in{position:absolute;inset:0;will-change:transform}
+.lyr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;transform:translate(-50%,-50%)}
+.glow.porch{left:70.6%;top:35.6%;width:11%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,206,130,.85) 0,rgba(255,170,80,.35) 22%,rgba(255,150,60,0) 62%)}
+.glow.garage{left:88.2%;top:25.7%;width:8%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,214,150,.7) 0,rgba(255,180,90,.25) 26%,rgba(255,160,70,0) 62%)}
+.glow.spill{left:76%;top:70%;width:46%;aspect-ratio:2.2;border-radius:50%;background:radial-gradient(ellipse,rgba(255,60,150,.22),rgba(255,60,150,0) 65%)}
+.dump{position:absolute;left:var(--dx,30%);top:var(--dy,52%);width:var(--dw,42%);aspect-ratio:1800/983}
+.dump img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(.9) contrast(1.12) saturate(1.06)}
+.dump-tint{position:absolute;inset:0;background:linear-gradient(90deg,#ff2d95 0%,#ff2d95 55%,#ff1f8a 100%);mix-blend-mode:hue;opacity:.66;-webkit-mask:url(assets/hero-dumpster-960.webp) center/100% 100% no-repeat;mask:url(assets/hero-dumpster-960.webp) center/100% 100% no-repeat;pointer-events:none}
+.dump-tint2{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,45,149,0) 35%,rgba(255,45,149,.55) 100%);mix-blend-mode:color;opacity:.3;-webkit-mask:url(assets/hero-dumpster-960.webp) center/100% 100% no-repeat;mask:url(assets/hero-dumpster-960.webp) center/100% 100% no-repeat;pointer-events:none}
+.cshadow{position:absolute;left:2%;width:96%;top:62%;height:40%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,0,0,.92),rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 72%);filter:blur(14px);transform:rotate(11.5deg) skewX(-8deg);transform-origin:50% 50%;pointer-events:none}
+.cshadow.tight{left:10%;width:82%;top:80%;height:18%;filter:blur(6px);background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,0,0,.95),rgba(0,0,0,.6) 50%,rgba(0,0,0,0) 75%);transform:rotate(12.5deg)}
+.pinkbounce{position:absolute;left:0%;width:110%;top:80%;height:34%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,45,149,.16),rgba(255,45,149,0) 70%);filter:blur(18px);mix-blend-mode:screen;transform:rotate(11deg);pointer-events:none}
+canvas.haze{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.hero-shade{position:absolute;inset:0;z-index:4;pointer-events:none;background:
+  linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 26%,rgba(0,0,0,.35) 48%,rgba(0,0,0,0) 64%),
+  linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%),
+  linear-gradient(0deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 18%)}
+.hero .tag-ai{z-index:6;top:auto;bottom:18px;right:18px}
+.hero-content{position:relative;z-index:5;max-width:1720px;margin:0 auto;padding:calc(var(--hdrTop,32px) + 132px) var(--pad) 64px;display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:56px;align-items:start;min-height:max(100svh,780px)}
+.hero-copy{max-width:min(46vw,860px)}
+.hero-hl .fit{overflow:visible;padding:0}
+.hero-hl .w{display:inline-block;will-change:transform,opacity,filter}
+.hero-hl .l1,.hero-hl .l2{color:#fff}
+.hero-hl .l3{color:var(--pink);margin-top:.12em}
+.hero-hl .l3 .fit-in{background:linear-gradient(90deg,var(--pink),var(--pink2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(18px,1.35vw,22px);font-weight:600;color:#fff;margin-top:28px;max-width:560px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero-area{margin-top:12px;color:#eee;max-width:560px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.qcard{position:relative;background:#fff;color:#111;border:4px solid #111;border-radius:26px;padding:30px 30px 32px;box-shadow:12px 12px 0 var(--pink),0 0 0 rgba(240,58,141,0);margin-top:6px}
+.qcard::before{content:"";position:absolute;inset:-4px;border-radius:26px;box-shadow:0 0 70px 6px rgba(240,58,141,.55);opacity:var(--glow,.0);pointer-events:none;transition:opacity .6s}
+.qcard .eyebrow{color:var(--pink-dk)}
+.qcard .qt{font-size:22px;font-weight:800;margin:6px 0 16px}
+
+/* chips (working checkboxes) */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chips.c2{grid-template-columns:1fr 1fr}
+.chips.chips4{grid-template-columns:repeat(4,1fr)}
+.chip{position:relative;display:block;border:2.5px solid var(--ink);border-radius:14px;padding:13px 12px 13px 46px;font-weight:700;font-size:16px;background:#fff;line-height:1.2;color:#111;cursor:pointer;user-select:none;transition:background .25s,box-shadow .3s,transform .3s var(--ease)}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip .bx{position:absolute;left:13px;top:12px;width:22px;height:22px;border:2.5px solid var(--ink);border-radius:6px;background:#fff;transition:background .2s}
+.chip .bx svg{position:absolute;inset:1px;width:16px;height:16px;stroke:var(--pink);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s var(--ease) .05s}
+.chip:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+.chip.on{background:var(--pink)}
+.chip.on .bx{background:var(--ink)}
+.chip.on .bx svg{stroke-dashoffset:0}
+.chip:has(input:focus-visible){outline:3px solid var(--pink-dk);outline-offset:3px}
+.qcard .chip{font-size:15px;padding:12px 10px 12px 44px}
+
+/* ---------- RIBBON ---------- */
+.ribbon-wrap{position:relative;z-index:6;margin-top:-36px;margin-bottom:-30px;pointer-events:none}
+.ribbon{white-space:nowrap;overflow:hidden;font-family:'Anton';text-transform:uppercase;letter-spacing:2px;font-size:clamp(28px,3vw,46px);padding:18px 0;background:var(--pink);color:#111;border-top:6px solid #111;border-bottom:6px solid #111;transform:rotate(-2.2deg);margin:0 -60px;box-shadow:0 14px 0 rgba(0,0,0,.18)}
+.ribbon-track{display:inline-flex;will-change:transform}
+.ribbon-track > div{display:inline-flex;transform-origin:50% 50%}
+.ribbon span{display:inline-block;padding-right:28px}
+.ribbon .star{color:#fff;display:inline-block}
+
+/* ---------- RENTALS ---------- */
+#dumpsters{padding-top:clamp(120px,11vw,170px)}
+.gsplit{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,5vw,72px);align-items:center}
+.gsplit>*,.g2>*,.g3>*,.g4>*,.area-grid>*,.hero-content>*{min-width:0}
+.eyebrow.pk{color:var(--pink-dk)}
+.big-q{font-size:clamp(20px,1.7vw,26px);font-weight:800;line-height:1.25}
+.sticker{display:inline-block;font-family:'Bangers',cursive;font-size:22px;letter-spacing:1.5px;padding:9px 18px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:#111;box-shadow:5px 5px 0 var(--ink);margin:0 12px 12px 0;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.sticker:hover{transform:rotate(0deg) translateY(-3px) scale(1.04)!important;box-shadow:7px 7px 0 var(--pink)}
+.field label,.form label.lb{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:14px;display:block;margin-bottom:6px}
+.fake{width:100%;height:56px;border:2.5px solid var(--ink);border-radius:12px;padding:0 16px;font:500 17px Barlow;background:#fff;display:flex;align-items:center;justify-content:space-between;color:#777}
+.fake .caret{font-size:20px;color:#111}
+.photo{position:relative;border-radius:30px;overflow:hidden;background:#222}
+.photo img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.tag-ai{position:absolute;top:14px;right:14px;z-index:3;background:rgba(0,0,0,.65);color:#fff;font:700 11px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;padding:4px 8px;border-radius:4px;pointer-events:none}
+.tag-real{background:var(--pink);color:#111}
+.charpos{position:absolute;right:-30px;bottom:-40px;background:#fff;border-radius:50%;padding:10px;z-index:4;box-shadow:0 20px 40px -18px rgba(0,0,0,.4)}
+.charph{width:190px;height:190px;border:3px dashed #111;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;color:#111}
+.charph svg{width:62%;height:auto}
+.charph .lbl{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px}
+
+/* ---------- HEAVY DUTY ---------- */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,32px);perspective:1400px}
+.tile{position:relative;height:clamp(480px,38vw,620px);border-radius:26px;transform-style:preserve-3d;will-change:transform}
+.tile-in{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:#222;box-shadow:0 0 0 2px rgba(240,58,141,0),0 30px 60px -30px rgba(0,0,0,.8);transition:box-shadow .5s var(--ease)}
+.tile:hover .tile-in{box-shadow:0 0 0 3px var(--pink),0 0 60px -6px rgba(240,58,141,.65),0 40px 80px -30px rgba(0,0,0,.9)}
+.tile-img{position:absolute;inset:-6% 0;overflow:hidden}
+.tile-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.1s var(--ease)}
+.tile:hover .tile-img img{transform:scale(1.1)}
+.tile-shade{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.92))}
+.tile-cap{position:absolute;left:28px;right:28px;bottom:28px;color:#fff;transform:translateZ(40px)}
+.badge{display:inline-block;font:800 13px 'Barlow Condensed';letter-spacing:2px;background:var(--pink);color:#111;padding:5px 10px;border-radius:6px}
+.tile-cap .disp{font-size:clamp(34px,3vw,46px);margin:14px 0 8px}
+.pinklink{color:var(--pink)}
+.glare{position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.18),rgba(255,255,255,0) 45%);opacity:0;transition:opacity .4s}
+.tile:hover .glare{opacity:1}
+
+/* ---------- ADD-ONS ---------- */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.addon{position:relative;background:#111;color:#fff;border-radius:26px;padding:clamp(30px,3.2vw,48px);border:4px solid #111;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.addon:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--pink)}
+.addon .ico{position:absolute;right:-30px;top:-30px;width:190px;height:190px;opacity:.12;color:var(--pink)}
+.addon p{margin:16px 0 26px;font-size:19px}
+
+/* ---------- PINK BAND ---------- */
+.band{background:transparent;color:#111}
+.band-bg{position:absolute;inset:0;background:var(--pink);z-index:0}
+.band-stripes{position:absolute;inset:0;z-index:0;opacity:.13;background:repeating-linear-gradient(-45deg,#111 0 2px,transparent 2px 26px)}
+.band .wrap{position:relative;z-index:1}
+.band .fit{overflow:visible}
+.band p.lead{font-size:clamp(19px,1.5vw,22px);margin:24px 0 10px;font-weight:500}
+
+/* ---------- QUOTE FORM ---------- */
+.form{display:grid;gap:22px;color:#111}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.inp{width:100%;height:56px;border:2.5px solid var(--ink);border-radius:12px;padding:0 16px;font:500 17px Barlow;background:#fff;color:#111;outline:none;transition:border-color .25s,box-shadow .35s}
+textarea.inp{height:120px;padding-top:14px;resize:vertical}
+.inp:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(240,58,141,.22),0 0 28px -4px rgba(240,58,141,.6)}
+.inp::-webkit-calendar-picker-indicator{cursor:pointer}
+.quote-head p.steps{font-size:clamp(20px,1.6vw,24px);font-weight:700;line-height:1.3}
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,200%);visibility:hidden;background:#111;color:#fff;border:3px solid var(--pink);border-radius:16px;padding:16px 22px;font-weight:600;box-shadow:0 20px 50px -10px rgba(240,58,141,.6);display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);transition:transform .6s var(--ease)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast b{color:var(--pink);font-family:'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase}
+
+/* ---------- AREA ---------- */
+.area-grid{display:grid;grid-template-columns:1fr minmax(320px,520px);gap:clamp(30px,5vw,80px);align-items:center}
+.cmap{position:relative;width:100%;aspect-ratio:1.18}
+.cmap svg{width:100%;height:100%;overflow:visible}
+.cty rect{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.35);stroke-width:2}
+.cty text{font-family:'Anton';fill:#fff;font-size:30px;letter-spacing:.5px;text-transform:uppercase}
+.cty text.sm{font-family:'Barlow Condensed';font-weight:800;font-size:13px;letter-spacing:3px;fill:var(--pink)}
+.pin-ring{fill:none;stroke:var(--pink);stroke-width:2}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,24px);margin-top:44px}
+.county{border:3px solid rgba(255,255,255,.9);border-radius:16px;padding:22px 18px;text-align:center;transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
+.county .disp{font-size:clamp(26px,2.4vw,34px)}
+.county .eyebrow{font-size:13px;margin-top:4px;color:var(--pink);transition:color .35s}
+.county.lit{background:var(--pink);color:#111;border-color:var(--pink);box-shadow:0 0 50px -6px rgba(240,58,141,.8)}
+.county.lit .eyebrow{color:#111}
+
+/* ---------- ACCORDION ---------- */
+.acc{display:flex;gap:12px;height:clamp(440px,36vw,560px)}
+.acc .p{flex:1;border-radius:22px;overflow:hidden;position:relative;background:#333;cursor:pointer;transition:flex .85s var(--ease)}
+.acc .p img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.2s var(--ease)}
+.acc .p.open{flex:4.2}
+.acc .p.open img{transform:scale(1)}
+.acc .p .cap{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
+.acc .p .cap .disp{font-size:34px;white-space:nowrap}
+.acc .p .cap p{margin-top:6px;font-size:18px;opacity:0;transform:translateY(10px);transition:opacity .5s .25s,transform .6s var(--ease) .25s}
+.acc .p.open .cap p{opacity:1;transform:none}
+.acc .p:not(.open) .cap{top:0;right:auto;padding:22px 16px;background:linear-gradient(90deg,rgba(0,0,0,.7),transparent);writing-mode:vertical-rl;transform:rotate(180deg)}
+.acc .p:not(.open) .cap .disp{font-size:26px}
+.acc .p:not(.open) .cap p{display:none}
+.acc .p:not(.open) .tag-ai{display:none}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:#fff;padding:88px 0 40px;position:relative;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:56px;align-items:start}
+footer h4{font-family:'Barlow Condensed';text-transform:uppercase;letter-spacing:2px;font-size:15px;color:var(--pink);margin-bottom:14px}
+footer li{list-style:none;margin-bottom:8px;font-size:16px}
+footer li a{text-decoration:none}
+footer li a:hover{color:var(--pink)}
+footer .legal{border-top:1px solid #333;margin-top:56px;padding-top:24px;font-size:13px;color:#aaa;display:flex;justify-content:space-between}
+
+/* initial states for JS motion (no-JS shows everything) */
+.js .hero-hl .w,.js .hero-hl .l3 .fit-in,.js .hero-sub,.js .hero-area,.js .qcard{opacity:0}
+.js .stage{opacity:0}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1500px){ .dump{--dx:25%} }
+@media (max-width:1180px){
+  .hero-content{grid-template-columns:minmax(0,1fr) 400px;gap:36px}
+}
+@media (max-width:1024px){
+  .hero{min-height:0}
+  .hero-media{bottom:auto;height:62svh;min-height:420px}
+  .hero-media::after{content:"";position:absolute;inset:auto 0 0 0;height:26%;background:linear-gradient(0deg,#06070b,rgba(6,7,11,0));z-index:5}
+  .hero-shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 30%),linear-gradient(0deg,rgba(6,7,11,.85) 0,rgba(6,7,11,0) 40%)}
+  .hero .tag-ai{bottom:auto;top:calc(var(--hdrTop,32px) + 84px);right:14px}
+  .hero-content{display:block;min-height:0;padding-top:calc(max(62svh,420px) - 56px);padding-bottom:84px}
+  .hero-copy{max-width:none}
+  .qcard{margin-top:36px;max-width:620px}
+  .gsplit,.area-grid{grid-template-columns:1fr}
+  .g3{grid-template-columns:1fr 1fr}
+  .g3 .tile:last-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .nav ul{display:none}.burger{display:flex}.nav .mq{display:inline-block}
+  .nav{height:72px}.nav .logo img{height:40px}
+  header.top.solid .nav .logo img{height:36px}
+  .row2,.row3,.chips{grid-template-columns:1fr}
+  .chips.chips4{grid-template-columns:1fr 1fr}
+  .chips.c2{grid-template-columns:1fr 1fr}
+  .g2,.g3,.g4{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr}
+  .g3 .tile:last-child{grid-column:auto}
+  .tile{height:440px}
+  .acc{flex-direction:column;height:auto}
+  .acc .p{flex:none;height:76px;transition:height .7s var(--ease)}
+  .acc .p.open{height:320px}
+  .acc .p:not(.open) .cap{writing-mode:horizontal-tb;transform:none;top:auto;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+  .acc .p:not(.open) .cap .disp{font-size:22px}
+  .fgrid{grid-template-columns:1fr;gap:36px}
+  footer .legal{flex-direction:column;gap:8px}
+}
+@media (max-width:600px){
+  .dump{--dw:35%;--dx:29.5%;--dy:57%}
+  body{font-size:16px}
+  .g2,.g4{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .hero-content{padding-top:calc(max(62svh,420px) - 44px)}
+  .qcard{padding:24px 20px 26px;box-shadow:8px 8px 0 var(--pink)}
+  .qcard .chip{font-size:14px}
+  .chips.c2{grid-template-columns:1fr}
+  .pill{font-size:18px;padding:16px 28px}
+  .charpos{right:-6px;bottom:-30px}
+  .charph{width:130px;height:130px}
+  .charph .lbl{white-space:normal;width:170px;font-size:11px;bottom:-28px}
+  .ribbon{padding:12px 0}
+  .ribbon-wrap{margin-top:-22px}
+  .county{padding:16px 10px}
+  .cty text{font-size:26px}
+  .txtlink{font-size:16px}
+  .draftbar{font-size:11px;letter-spacing:1px}
+  .acc .p .cap .disp{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="draftbar">Draft mockup v1 · not live · copy: Luna v1.0 draft (pending Kendra) · yellow = placeholder · grey = [COPY – LUNA] · AI images are mocks</div>
+
+<header class="top" id="hdr">
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="Dump Daddy Services home"><img src="assets/logo.webp" alt="Dump Daddy Services logo" width="640" height="172"></a>
+    <ul>
+      <li><a href="#dumpsters">Dumpsters</a></li><li><a href="#heavy">Snow</a></li><li><a href="#heavy">Lawn</a></li><li><a href="#heavy">Renovations</a></li><li><a href="#addons">Add-Ons</a></li><li><a class="quote" href="#quote">Get a Quote</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:18px"><a class="mq" href="#quote">Get a Quote</a><button class="burger" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </div>
+</header>
+<nav class="mmenu" aria-label="Mobile menu">
+  <a href="#dumpsters">Dumpsters</a><a href="#heavy">Snow</a><a href="#heavy">Lawn</a><a href="#heavy">Renovations</a><a href="#addons">Add-Ons</a><a href="#quote">Get a Quote</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-media" id="heroMedia">
+    <div class="stage" id="stage">
+      <div class="lyr lyr-bg"><div class="lyr-in">
+        <img src="assets/hero-bg-2400.webp" srcset="assets/hero-bg-1280.webp 1280w, assets/hero-bg-2400.webp 2400w" sizes="(max-width:1024px) 200vw, 110vw" alt="" fetchpriority="high">
+        <span class="glow porch"></span><span class="glow garage"></span><span class="glow spill"></span>
+      </div></div>
+      <div class="lyr lyr-dump"><div class="lyr-in">
+        <div class="dump" id="dump">
+          <span class="cshadow"></span><span class="cshadow tight"></span><span class="pinkbounce"></span>
+          <img src="assets/hero-dumpster-1800.webp" srcset="assets/hero-dumpster-960.webp 960w, assets/hero-dumpster-1800.webp 1800w" sizes="(max-width:1024px) 100vw, 55vw" alt="Pink Dump Daddy roll-off dumpster on a driveway at dusk">
+          <span class="dump-tint"></span><span class="dump-tint2"></span>
+        </div>
+      </div></div>
+      <div class="lyr lyr-fg"><div class="lyr-in">
+        <img src="assets/hero-fg-2400.webp" srcset="assets/hero-fg-1280.webp 1280w, assets/hero-fg-2400.webp 2400w" sizes="(max-width:1024px) 200vw, 110vw" alt="">
+      </div></div>
+    </div>
+    <canvas class="haze" id="haze"></canvas>
+    <div class="hero-shade"></div>
+    <span class="tag-ai">AI mock image</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-copy">
+      <h1 class="hl hero-hl" aria-label="Debris. Snow. Lawns. Remodels. One name for all of it.">
+        <span class="disp fit l1" data-max="190"><span class="fit-in"><span class="w">DEBRIS.</span> <span class="w">SNOW.</span></span></span>
+        <span class="disp fit l2" data-max="190"><span class="fit-in"><span class="w">LAWNS.</span> <span class="w">REMODELS.</span></span></span>
+        <span class="disp fit l3" data-max="120"><span class="fit-in">ONE NAME FOR ALL OF IT.</span></span>
+      </h1>
+      <p class="hero-sub">Dump Daddy Services. Dumpsters for everyone. Snow, lawn and renovations for commercial and HOA properties.</p>
+      <p class="hero-area">Serving Genesee, Livingston, Lapeer and Shiawassee counties.</p>
+    </div>
+    <div class="qcard" id="qcard">
+      <span class="eyebrow">Get a Quote</span>
+      <p class="qt">Pick your service.</p>
+      <div class="chips c2" id="heroChips">
+        <label class="chip on" data-svc="dumpster"><input type="checkbox" checked><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Dumpster rental</label>
+        <label class="chip" data-svc="snow"><input type="checkbox"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Snow removal (commercial and HOA)</label>
+        <label class="chip" data-svc="lawn"><input type="checkbox"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Lawn care (commercial and HOA)</label>
+        <label class="chip" data-svc="reno"><input type="checkbox"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Renovations (commercial and HOA)</label>
+        <label class="chip" data-svc="vendor"><input type="checkbox"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Roofing, concrete or cleanout</label>
+        <label class="chip" data-svc="else"><input type="checkbox"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Something else</label>
+      </div>
+      <div style="margin-top:22px"><a class="pill fill-pink shine" href="#quote" id="startQuote">Start Your Quote <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RIBBON ============ -->
+<div class="ribbon-wrap" aria-hidden="true">
+  <div class="ribbon"><div class="ribbon-track" id="ribbonTrack"><div class="rb-set"><span>DEBRIS</span><span class="star">✦</span><span>SNOW</span><span class="star">✦</span><span>LAWNS</span><span class="star">✦</span><span>REMODELS</span><span class="star">✦</span><span>GAS</span><span class="star">✦</span><span>ROADSIDE</span><span class="star">✦</span><span>GET A QUOTE</span><span class="star">✦</span></div></div></div>
+</div>
+
+<!-- ============ DUMPSTER RENTALS ============ -->
+<section class="bg-white" id="dumpsters">
+  <div class="wrap"><div class="gsplit">
+    <div>
+      <span class="eyebrow pk" data-reveal>DUMPSTER RENTALS · FOR EVERYONE</span>
+      <div class="hl" style="margin:16px 0 28px"><span class="disp fit" data-max="200"><span class="fit-in">BIG PINK DUMPSTERS.</span></span><span class="disp fit" data-max="200" style="color:var(--pink)"><span class="fit-in">BIGGER PLANS.</span></span></div>
+      <p class="big-q" data-reveal>Remodeling? Cleaning out? Flipping a house?</p>
+      <p style="margin-top:12px;color:#222" data-reveal>Dump Daddy dumpsters are for homeowners, contractors, flippers and property managers.</p>
+      <p style="margin-top:8px;font-weight:700" data-reveal>Residential welcome. Always.</p>
+      <p style="margin-top:8px;color:#222" data-reveal>Pick your dumpster. Book online. Pay online with Square.</p>
+      <div style="margin:28px 0 8px" class="stickers"><span class="sticker">For homes and job sites</span><span class="sticker">Book and pay online</span><span class="sticker">Pink. Easy to spot.</span></div>
+      <div class="field" style="max-width:520px;margin:10px 0 22px" data-reveal><label>Size</label><div class="fake" aria-disabled="true"><span class="ph">[DUMPSTER SIZES]</span><span class="caret">▾</span></div></div>
+      <p class="disc" style="margin-bottom:28px;opacity:1" data-reveal>Need it fast? Same-day delivery may be possible. It depends on location and availability.</p>
+      <div data-reveal style="display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px"><a class="pill fill-black" href="#">Book a Dumpster <span class="arr">→</span></a><a class="txtlink" href="#">See how rentals work <span class="arr">→</span></a></div>
+    </div>
+    <div style="position:relative">
+      <div class="photo" id="rentPhoto" style="height:clamp(420px,46vw,660px)">
+        <img src="assets/real-dumpster.webp" alt="Real photo: pink Dump Daddy roll-off" style="object-position:30% 50%"><span class="tag-ai tag-real">Real photo</span>
+      </div>
+      <div class="charpos" id="charph"><div class="charph"><svg viewBox="0 0 200 200"><path d="M40 92 Q40 30 100 28 Q160 30 160 92 L160 100 L40 100Z" fill="currentColor"/><rect x="30" y="88" width="140" height="18" rx="6" fill="currentColor"/><circle cx="100" cy="112" r="46" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="82" cy="108" r="6" fill="currentColor"/><circle cx="118" cy="108" r="6" fill="currentColor"/><path d="M52 120 Q56 190 100 192 Q144 190 148 120 Q130 140 100 138 Q70 140 52 120Z" fill="currentColor"/><path d="M80 146 Q100 136 120 146" stroke="#F03A8D" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="lbl ph">[BEARDED CHARACTER LOGO — FILE NEEDED FROM RON]</span></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ HEAVY-DUTY SIDE ============ -->
+<section class="bg-black" id="heavy">
+  <div class="wrap">
+    <div class="hl"><span class="disp fit" data-max="230"><span class="fit-in">THE HEAVY-DUTY SIDE.</span></span></div>
+    <p style="font-size:clamp(18px,1.5vw,21px);margin:18px 0 52px" data-reveal>Snow, lawns and renovations for commercial and HOA properties.</p>
+    <div class="g3">
+      <div class="tile"><div class="tile-in"><div class="tile-img"><img src="assets/tile-snow.webp" alt="AI mock: commercial plow truck clearing a parking lot" loading="lazy"></div><span class="tag-ai">AI mock image</span><div class="tile-shade"></div><div class="glare"></div>
+        <div class="tile-cap"><span class="badge">COMMERCIAL &amp; HOA ONLY</span><div class="disp">SNOW REMOVAL</div><p>Parking lots and property entrances. Big snow, handled for businesses and HOAs.</p><p style="margin-top:16px"><a class="txtlink pinklink" href="#quote">Request Snow Service <span class="arr">→</span></a></p></div></div></div>
+      <div class="tile"><div class="tile-in"><div class="tile-img"><img src="assets/tile-lawn.webp" alt="AI mock: striped HOA common lawn" loading="lazy"></div><span class="tag-ai">AI mock image</span><div class="tile-shade"></div><div class="glare"></div>
+        <div class="tile-cap"><span class="badge">COMMERCIAL &amp; HOA ONLY</span><div class="disp">LAWN CARE</div><p>Sharp, clean grounds for business properties and HOA communities.</p><p style="margin-top:16px"><a class="txtlink pinklink" href="#quote">Request Lawn Care <span class="arr">→</span></a></p></div></div></div>
+      <div class="tile"><div class="tile-in"><div class="tile-img"><img src="assets/tile-reno.webp" alt="AI mock: commercial interior renovation in progress" loading="lazy"></div><span class="tag-ai">AI mock image</span><div class="tile-shade"></div><div class="glare"></div>
+        <div class="tile-cap"><span class="badge">COMMERCIAL &amp; HOA ONLY</span><div class="disp">RENOVATIONS</div><p>Updates and repairs for commercial and HOA properties.</p><p style="margin-top:16px"><a class="txtlink pinklink" href="#quote">Request a Renovation Quote <span class="arr">→</span></a></p></div></div></div>
+    </div>
+    <p style="margin-top:44px;font-weight:600" data-reveal>Looking for a dumpster at home? Dumpster rentals are open to everyone.</p>
+  </div>
+</section>
+
+<!-- ============ ADD-ONS ============ -->
+<section class="bg-off" id="addons">
+  <div class="wrap">
+    <div data-reveal><span class="eyebrow">ADD-ONS · THE EXECUTIVE PACKAGE</span> <span class="ph" style="margin-left:10px">COMING SOON [CONFIRM STATUS]</span></div>
+    <div class="g2" style="margin-top:34px">
+      <div class="addon" data-side="-1">
+        <svg class="ico" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><rect x="18" y="14" width="44" height="74" rx="6"/><rect x="26" y="24" width="28" height="18" rx="2"/><path d="M62 34h10l8 10v34a6 6 0 0 1-12 0V58h-6"/></svg>
+        <div class="hl"><span class="disp fit" data-max="110"><span class="fit-in">SKIP THE GAS STATION.</span></span></div>
+        <p>Fuel for your vehicle, delivered to your home or office.</p><a class="txtlink pinklink" href="#quote">Ask About Gas Delivery <span class="arr">→</span></a>
+      </div>
+      <div class="addon" data-side="1">
+        <svg class="ico" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><path d="M50 10 90 84H10Z"/><path d="M50 38v22M50 70v4"/></svg>
+        <div class="hl"><span class="disp fit" data-max="110"><span class="fit-in">STUCK? RAN DRY?</span></span></div>
+        <p>Roadside help when your day goes sideways. Ask us how it works.</p><a class="txtlink pinklink" href="#quote">Ask About Roadside Help <span class="arr">→</span></a>
+      </div>
+    </div>
+    <p style="margin-top:28px;font-weight:600" data-reveal>Availability and details by inquiry.</p>
+  </div>
+</section>
+
+<!-- ============ PINK BAND ============ -->
+<section class="band" id="band">
+  <div class="band-bg" id="bandBg"><div class="band-stripes"></div></div>
+  <div class="wrap">
+    <div class="hl band-hl"><span class="disp fit" data-max="220"><span class="fit-in">NEED A ROOFER?</span></span><span class="disp fit" data-max="220"><span class="fit-in">CONCRETE? A CLEANOUT?</span></span></div>
+    <p class="lead band-r">Ask us. Roofing, concrete and cleanout services are available by inquiry.</p>
+    <p class="disc band-r">Provided by independent partner companies. <span class="ph">[CONFIRM WORDING]</span></p>
+    <p style="margin-top:26px" class="band-r"><a class="txtlink" href="#quote">Tell us what you need <span class="arr">→</span></a></p>
+  </div>
+</section>
+
+<!-- ============ QUOTE FORM ============ -->
+<section class="bg-white" id="quote">
+  <div class="wrap">
+    <div class="hl" style="margin-bottom:22px"><span class="disp fit" data-max="220"><span class="fit-in">TELL US WHAT YOU NEED.</span></span></div>
+    <div class="quote-head" data-reveal><p class="steps">Pick your service.<br>Share a few details.<br>Hit send.</p><p style="margin:10px 0 36px">Not sure which service fits? Choose "Something else" and tell us about the job.</p></div>
+    <form class="form" id="quoteForm" novalidate>
+      <div class="row3" data-reveal>
+        <div><label class="lb" for="f-name">Your name</label><input class="inp" id="f-name" name="name" autocomplete="name"></div>
+        <div><label class="lb" for="f-phone">Phone number</label><input class="inp" id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label class="lb" for="f-email">Email address</label><input class="inp" id="f-email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <div data-reveal><span class="lb" style="font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:14px;display:block;margin-bottom:6px">What do you need? (pick one or more)</span>
+        <div class="chips" id="formChips">
+          <label class="chip on" data-svc="dumpster"><input type="checkbox" name="svc" value="Dumpster rental" checked><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Dumpster rental</label>
+          <label class="chip" data-svc="snow"><input type="checkbox" name="svc" value="Snow removal"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Snow removal (commercial and HOA)</label>
+          <label class="chip" data-svc="lawn"><input type="checkbox" name="svc" value="Lawn care"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Lawn care (commercial and HOA)</label>
+          <label class="chip" data-svc="reno"><input type="checkbox" name="svc" value="Renovations"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Renovations (commercial and HOA)</label>
+          <label class="chip" data-svc="gas"><input type="checkbox" name="svc" value="Gas delivery"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Gas delivery</label>
+          <label class="chip" data-svc="roadside"><input type="checkbox" name="svc" value="Roadside help"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Roadside help</label>
+          <label class="chip on" data-svc="vendor"><input type="checkbox" name="svc" value="Roofing, concrete or cleanout" checked><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Roofing, concrete or cleanout</label>
+          <label class="chip" data-svc="else"><input type="checkbox" name="svc" value="Something else"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Something else</label>
+        </div></div>
+      <div data-reveal><span class="lb" style="font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:14px;display:block;margin-bottom:6px">I am a…</span>
+        <div class="chips chips4" data-single>
+          <label class="chip on"><input type="radio" name="who" value="Homeowner" checked><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Homeowner</label>
+          <label class="chip"><input type="radio" name="who" value="Contractor or flipper"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Contractor or flipper</label>
+          <label class="chip"><input type="radio" name="who" value="Business"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Business</label>
+          <label class="chip"><input type="radio" name="who" value="HOA or property manager"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>HOA or property manager</label>
+        </div></div>
+      <div class="row2" data-reveal>
+        <div><label class="lb" for="f-addr">Job address or city and ZIP</label><input class="inp" id="f-addr" name="address" autocomplete="street-address"></div>
+        <div><label class="lb" for="f-date">Preferred date</label><input class="inp" id="f-date" name="date" type="date"></div>
+      </div>
+      <div class="row2" data-reveal>
+        <div class="field"><label>Dumpster size</label><div class="fake" aria-disabled="true"><span class="ph">[DUMPSTER SIZES]</span><span class="caret">▾</span></div></div>
+        <div class="field"><label>What's going in the dumpster?</label><div class="fake" aria-disabled="true"><span class="ph">[ACCEPTED / BANNED ITEMS]</span><span class="caret">▾</span></div></div>
+      </div>
+      <div data-reveal><label class="lb" for="f-job">Tell us about the job</label><textarea class="inp" id="f-job" name="job"></textarea></div>
+      <div data-reveal><span class="lb" style="font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:14px;display:block;margin-bottom:6px">Best way to reach you</span>
+        <div class="chips chips4" data-single>
+          <label class="chip on"><input type="radio" name="reach" value="Call" checked><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Call</label>
+          <label class="chip"><input type="radio" name="reach" value="Email"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Email</label>
+        </div></div>
+      <div style="margin-top:8px" data-reveal><button type="submit" class="pill fill-pink shine">Send My Quote Request <span class="arr">→</span></button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREA ============ -->
+<section class="bg-black" id="area">
+  <div class="wrap">
+    <div class="area-grid">
+      <div>
+        <div class="hl"><span class="disp fit" data-max="200"><span class="fit-in">SERVING YOUR AREA.</span></span></div>
+        <p style="font-size:clamp(19px,1.6vw,22px);margin:18px 0 10px" data-reveal>Genesee, Livingston, Lapeer and Shiawassee counties. About 30–40 minutes around Flint.</p>
+        <p data-reveal><span class="ph">[PJ TO CONFIRM AREA]</span></p>
+      </div>
+      <div class="cmap" aria-hidden="true">
+        <svg viewBox="0 0 590 500">
+          <g class="cty" data-i="0"><rect x="200" y="20" width="180" height="210" rx="18"/><text x="290" y="128" text-anchor="middle">Genesee</text><text class="sm" x="290" y="152" text-anchor="middle">COUNTY</text></g>
+          <g class="cty" data-i="1"><rect x="110" y="250" width="270" height="200" rx="18"/><text x="245" y="352" text-anchor="middle">Livingston</text><text class="sm" x="245" y="376" text-anchor="middle">COUNTY</text></g>
+          <g class="cty" data-i="2"><rect x="400" y="20" width="170" height="210" rx="18"/><text x="485" y="128" text-anchor="middle">Lapeer</text><text class="sm" x="485" y="152" text-anchor="middle">COUNTY</text></g>
+          <g class="cty" data-i="3"><rect x="20" y="20" width="160" height="210" rx="18"/><text x="100" y="128" text-anchor="middle" style="font-size:26px">Shiawassee</text><text class="sm" x="100" y="152" text-anchor="middle">COUNTY</text></g>
+          <g id="pin" transform="translate(318 70)"><circle class="pin-ring r1" r="10"/><circle class="pin-ring r2" r="10"/><circle r="8" fill="#F03A8D"/><circle r="3" fill="#111"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="g4" id="counties">
+      <div class="county"><div class="disp">Genesee</div><div class="eyebrow">County</div></div>
+      <div class="county"><div class="disp">Livingston</div><div class="eyebrow">County</div></div>
+      <div class="county"><div class="disp">Lapeer</div><div class="eyebrow">County</div></div>
+      <div class="county"><div class="disp">Shiawassee</div><div class="eyebrow">County</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE ACCORDION ============ -->
+<section class="bg-off" id="gallery">
+  <div class="wrap"><div class="acc" id="acc">
+    <div class="p open"><img src="assets/real-dumpster.webp" alt="DUMPSTERS: Pink, clean and ready to fill." loading="lazy"><span class="tag-ai tag-real">Real photo</span><div class="cap"><div class="disp">DUMPSTERS</div><p>Pink, clean and ready to fill.</p></div></div>
+    <div class="p"><img src="assets/gal-snow.webp" alt="SNOW REMOVAL: Big lots. Big snow. Commercial and HOA only." loading="lazy"><span class="tag-ai">AI mock image</span><div class="cap"><div class="disp">SNOW REMOVAL</div><p>Big lots. Big snow. Commercial and HOA only.</p></div></div>
+    <div class="p"><img src="assets/gal-lawn.webp" alt="LAWN CARE: Sharp grounds for business and HOA properties." loading="lazy"><span class="tag-ai">AI mock image</span><div class="cap"><div class="disp">LAWN CARE</div><p>Sharp grounds for business and HOA properties.</p></div></div>
+    <div class="p"><img src="assets/gal-reno.webp" alt="RENOVATIONS: Fresh updates for commercial and HOA properties." loading="lazy"><span class="tag-ai">AI mock image</span><div class="cap"><div class="disp">RENOVATIONS</div><p>Fresh updates for commercial and HOA properties.</p></div></div>
+    <div class="p"><img src="assets/gal-gas.webp" alt="GAS DELIVERY: Fuel comes to you." loading="lazy"><span class="tag-ai">AI mock image</span><div class="cap"><div class="disp">GAS DELIVERY</div><p>Fuel comes to you.</p></div></div>
+    <div class="p"><img src="assets/gal-roadside.webp" alt="ROADSIDE HELP: Help when you're stuck." loading="lazy"><span class="tag-ai">AI mock image</span><div class="cap"><div class="disp">ROADSIDE HELP</div><p>Help when you're stuck.</p></div></div>
+    <div class="p"><img src="assets/gal-vendor.webp" alt="VENDOR SERVICES: Roofing, concrete and cleanouts, by inquiry." loading="lazy"><span class="tag-ai">AI mock image</span><div class="cap"><div class="disp">VENDOR SERVICES</div><p>Roofing, concrete and cleanouts, by inquiry.</p></div></div>
+  </div></div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap"><div class="fgrid">
+    <div data-reveal><img src="assets/logo.webp" alt="Dump Daddy Services logo" style="width:300px" loading="lazy"><p style="margin-top:22px;font-size:18px;font-weight:600">Dump Daddy Services. Pink dumpsters. Heavy-duty hustle.</p><p style="margin-top:8px;color:#ccc">A Big Daddy Services brand. <span class="ph">[CONFIRM LEGAL LINE]</span></p></div>
+    <div data-reveal><h4>Where</h4><p>Serving Genesee, Livingston, Lapeer and Shiawassee counties, about 30–40 minutes around Flint.</p><p style="margin-top:14px;color:#ccc;font-size:15px">Snow removal, lawn care and renovations are for commercial and HOA properties only. Dumpsters are for everyone.</p></div>
+    <div data-reveal><h4>Contact</h4><p style="line-height:2.2"><span class="ph">[PHONE]</span><br><span class="ph">[ADDRESS]</span><br><span class="ph">[DOMAIN]</span></p><h4 style="margin-top:24px">Links</h4><ul><li><a href="#dumpsters">Dumpsters</a></li><li><a href="#quote">Get a Quote</a></li><li><a href="#">Pay with Square</a></li></ul></div>
+  </div><div class="legal"><span>© <span class="ph">[YEAR]</span> Dump Daddy Services.</span><span>Draft mockup</span></div></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><b>Preview only</b><span>This form doesn't send anywhere yet. Nothing was submitted.</span></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var SHOT = Q.has('shot') ? parseInt(Q.get('shot'),10)||0 : null;
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('reduce');
+var MOBILE = matchMedia('(max-width: 1024px)').matches;
+var FINE = matchMedia('(pointer: fine)').matches;
+var HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+if (SHOT !== null && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+/* ---------- fit headlines to their column width ---------- */
+function fitAll(){
+  $$('.fit').forEach(function(el){
+    var inner = el.querySelector('.fit-in') || el;
+    var host = el.parentElement;
+    var cs = getComputedStyle(host);
+    var W = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    el.style.fontSize = '100px';
+    var w = inner.getBoundingClientRect().width / (inner._sx || 1);
+    if (inner.offsetWidth) w = inner.offsetWidth;
+    var max = parseFloat(el.dataset.max || 260);
+    var size = Math.min(max, 100 * (W - 2) / w);
+    el.style.fontSize = Math.floor(size*10)/10 + 'px';
+  });
+}
+
+/* ---------- hero stage: cover + focal point ---------- */
+var media = $('#heroMedia'), stage = $('#stage');
+function layoutStage(){
+  var r = media.getBoundingClientRect(), ar = 2720/1530;
+  var over = 1.06; // overscan for parallax
+  var w = Math.max(r.width, r.height*ar) * over, h = w/ar;
+  var fx = MOBILE ? (r.width < 600 ? 0.47 : 0.5) : 0.5, fy = MOBILE ? 0.8 : 0.55;
+  var left = Math.min(0, Math.max(r.width - w, r.width/2 - w*fx));
+  var top = Math.min(0, Math.max(r.height - h, r.height/2 - h*fy));
+  stage.style.width = w+'px'; stage.style.height = h+'px';
+  stage.style.left = left+'px'; stage.style.top = top+'px';
+  sizeHaze();
+}
+
+/* ---------- header: draft-bar offset + solid on scroll ---------- */
+var hdr = $('#hdr'), draft = $('.draftbar');
+function onScrollHeader(y){
+  var dh = draft.offsetHeight;
+  document.documentElement.style.setProperty('--hdrTop', Math.max(0, dh - y) + 'px');
+  hdr.classList.toggle('solid', y > 40);
+}
+
+/* ---------- haze / dust particles ---------- */
+var cv = $('#haze'), ctx = cv.getContext('2d'), parts = [], DPR = Math.min(2, window.devicePixelRatio||1), hazeOn = true, hazeRun = !REDUCE;
+function sizeHaze(){
+  var r = media.getBoundingClientRect();
+  cv.width = Math.round(r.width*DPR); cv.height = Math.round(r.height*DPR);
+}
+function mkPart(init){
+  var W = cv.width, H = cv.height, big = Math.random() < 0.16;
+  return {
+    x: Math.random()*W, y: init ? (0.35 + Math.random()*0.65)*H : H*(0.75+Math.random()*0.3),
+    r: big ? (60+Math.random()*160)*DPR : (0.6+Math.random()*2.2)*DPR,
+    vx: (Math.random()*0.25+0.05)*DPR*(big?0.6:1), vy: -(Math.random()*0.22+0.04)*DPR,
+    a: big ? 0.012+Math.random()*0.025 : 0.25+Math.random()*0.5,
+    big: big, ph: Math.random()*Math.PI*2,
+    c: (!big && Math.random() < 0.3) ? '255,70,160' : '255,214,170'
+  };
+}
+function initHaze(){ parts = []; var n = MOBILE ? 34 : 80; for (var i=0;i<n;i++) parts.push(mkPart(true)); }
+function drawHaze(t){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.globalCompositeOperation = 'lighter';
+  for (var i=0;i<parts.length;i++){
+    var p = parts[i];
+    p.x += p.vx + Math.sin(t*0.0004 + p.ph)*0.12*DPR; p.y += p.vy;
+    if (p.y < -p.r || p.x > cv.width + p.r) { parts[i] = mkPart(false); parts[i].x = Math.random()*cv.width*0.9; continue; }
+    var tw = p.big ? 1 : (0.6 + 0.4*Math.sin(t*0.002 + p.ph));
+    var g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+    g.addColorStop(0,'rgba('+p.c+','+(p.a*tw)+')'); g.addColorStop(1,'rgba('+p.c+',0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  }
+}
+
+/* ---------- chips (checkbox / radio) ---------- */
+function syncChip(lab){ lab.classList.toggle('on', lab.querySelector('input').checked); }
+$$('.chip').forEach(function(lab){
+  var inp = lab.querySelector('input');
+  inp.addEventListener('change', function(){
+    var grp = lab.parentElement;
+    if (grp.hasAttribute('data-single')) $$('.chip', grp).forEach(syncChip); else syncChip(lab);
+    if (HAS_GSAP && !REDUCE) gsap.fromTo(lab, {scale:.92}, {scale:1, duration:.55, ease:'back.out(3)'});
+  });
+});
+$('#startQuote').addEventListener('click', function(e){
+  e.preventDefault();
+  $$('#heroChips .chip').forEach(function(h){
+    var f = $('#formChips .chip[data-svc="'+h.dataset.svc+'"]');
+    if (f && h.querySelector("input").checked) { f.querySelector("input").checked = true; syncChip(f); }
+  });
+  go('#quote');
+});
+
+/* ---------- toast ---------- */
+var toastT;
+$('#quoteForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var t = $('#toast'); t.classList.add('show'); clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.classList.remove('show'); }, 4200);
+});
+
+/* ---------- accordion ---------- */
+var acc = $('#acc'), accTimer = null, accUser = false;
+function openPanel(p){ $$('.p', acc).forEach(function(x){ x.classList.toggle('open', x===p); }); }
+$$('.p', acc).forEach(function(p){
+  p.addEventListener('click', function(){ accUser = true; openPanel(p); });
+  if (FINE) p.addEventListener('mouseenter', function(){ accUser = true; openPanel(p); });
+});
+
+/* ---------- mobile menu ---------- */
+$('.burger').addEventListener('click', function(){ document.body.classList.toggle('menu-open'); });
+$$('.mmenu a').forEach(function(a){ a.addEventListener('click', function(){ document.body.classList.remove('menu-open'); }); });
+
+/* ---------- smooth anchor nav ---------- */
+var lenis = null;
+function go(sel){
+  var el = $(sel); if (!el) return;
+  if (lenis) lenis.scrollTo(el, {offset: -70, duration: 1.4}); else el.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth'});
+}
+$$('a[href^="#"]').forEach(function(a){
+  if (a.id === 'startQuote') return;
+  a.addEventListener('click', function(e){ var h = a.getAttribute('href'); if (h.length > 1) { e.preventDefault(); go(h); } });
+});
+
+/* ======================================================= */
+function showAllStatic(){
+  $$('.hero-hl .w, .hero-hl .l3 .fit-in, .hero-sub, .hero-area, .qcard, .stage').forEach(function(el){ el.style.opacity = 1; });
+}
+
+function boot(){
+  fitAll(); layoutStage(); initHaze();
+  onScrollHeader(window.scrollY);
+  window.addEventListener('scroll', function(){ if (!lenis) onScrollHeader(window.scrollY); }, {passive:true});
+
+  if (!HAS_GSAP || REDUCE){
+    showAllStatic();
+    $$('.county').forEach(function(c){ c.classList.add('lit'); });
+    $$('.cty rect').forEach(function(r){ r.style.stroke = '#F03A8D'; });
+    if (!REDUCE) { (function loop(t){ if (hazeOn) drawHaze(t); requestAnimationFrame(loop); })(0); }
+    else drawHaze(0);
+    if (SHOT) window.scrollTo(0, SHOT);
+    window.addEventListener('resize', function(){ fitAll(); layoutStage(); });
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Lenis smooth scroll (desktop) */
+  if (window.Lenis && FINE && SHOT === null){
+    lenis = new Lenis({duration: 1.15, smoothWheel: true});
+    lenis.on('scroll', function(e){ ScrollTrigger.update(); onScrollHeader(e.scroll); });
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* progress bar */
+  gsap.to('.progress', {scaleX:1, ease:'none', scrollTrigger:{start:0, end:'max', scrub:.3}});
+
+  /* ---- HERO INTRO ---- */
+  var words = $$('.hero-hl .w');
+  var tl = gsap.timeline({defaults:{ease:'expo.out'}, delay:.15});
+  tl.fromTo('.stage', {opacity:0}, {opacity:1, duration:1.6, ease:'power2.out'}, 0)
+    .fromTo('.lyr-bg .lyr-in', {scale:1.0}, {scale:1.05, duration:9, ease:'power1.out'}, 0)
+    .fromTo('.lyr-dump .lyr-in', {scale:.98, yPercent:3}, {scale:1.035, yPercent:0, duration:9, ease:'power1.out'}, 0)
+    .fromTo('.lyr-fg .lyr-in', {scale:1.0, yPercent:4}, {scale:1.13, yPercent:0, duration:9, ease:'power1.out'}, 0)
+    .fromTo(words, {opacity:0, scale:2.4, filter:'blur(12px)', y:-20},
+      {opacity:1, scale:1, filter:'blur(0px)', y:0, duration:.75, stagger:.16, ease:'expo.out',
+       onStart:function(){}}, .45)
+    .fromTo('.hero-hl', {y:0}, {y:4, duration:.06, repeat:7, yoyo:true, ease:'none'}, .55)
+    .fromTo('.hero-hl .l3 .fit-in', {opacity:0, clipPath:'inset(0 100% 0 0)'}, {opacity:1, clipPath:'inset(0 0% 0 0)', duration:1.1, ease:'power4.inOut'}, 1.25)
+    .fromTo(['.hero-sub','.hero-area'], {opacity:0, y:24}, {opacity:1, y:0, duration:1, stagger:.12}, 1.7)
+    .fromTo('#qcard', {opacity:0, y:90, rotate:2}, {opacity:1, y:0, rotate:0, duration:1.3}, 1.5)
+    .fromTo('#qcard', {'--glow':0}, {'--glow':1, duration:.6, ease:'power2.out'}, 2.3)
+    .to('#qcard', {'--glow':.35, duration:1.4, ease:'power2.inOut'}, 2.9)
+    .fromTo('#heroChips .chip', {opacity:0, y:16}, {opacity:1, y:0, duration:.6, stagger:.05}, 1.9);
+  gsap.to('#qcard', {'--glow':.75, duration:2.2, ease:'sine.inOut', yoyo:true, repeat:-1, delay:4.4});
+
+  /* porch-light flicker */
+  (function flick(){
+    var g = gsap.timeline({repeat:-1, repeatDelay:2.5});
+    g.to('.glow.porch', {opacity:.55, duration:.06}).to('.glow.porch', {opacity:1, duration:.08})
+     .to('.glow.porch', {opacity:.75, duration:.05}).to('.glow.porch', {opacity:1, duration:.4})
+     .to('.glow.porch', {opacity:.88, duration:1.6, ease:'sine.inOut'}).to('.glow.porch', {opacity:1, duration:1.4, ease:'sine.inOut'});
+    gsap.to('.glow.garage', {opacity:.8, duration:2.8, yoyo:true, repeat:-1, ease:'sine.inOut'});
+    gsap.to('.glow.spill', {opacity:.6, duration:3.2, yoyo:true, repeat:-1, ease:'sine.inOut'});
+  })();
+
+  /* scroll parallax (scrubbed) */
+  var heroST = {trigger:'.hero', start:'top top', end:'bottom top', scrub:true};
+  gsap.to('.lyr-bg', {yPercent:12, ease:'none', scrollTrigger:heroST});
+  gsap.to('.lyr-dump', {yPercent:5, ease:'none', scrollTrigger:heroST});
+  gsap.to('.lyr-fg', {yPercent:-7, scale:1.06, ease:'none', scrollTrigger:heroST});
+  if (!MOBILE) gsap.to('.hero-copy', {y:-140, opacity:.15, ease:'none', scrollTrigger:heroST});
+  gsap.to('.hero-shade', {opacity:.55, ease:'none', scrollTrigger:heroST});
+
+  /* mouse parallax */
+  if (FINE && !MOBILE){
+    var depth = [['.lyr-bg .lyr-in',10],['.lyr-dump .lyr-in',24],['.lyr-fg .lyr-in',46]];
+    var qs = depth.map(function(d){ var el = $(d[0]); return [gsap.quickTo(el,'x',{duration:1.2,ease:'power3'}), gsap.quickTo(el,'y',{duration:1.2,ease:'power3'}), d[1]]; });
+    $('.hero').addEventListener('mousemove', function(e){
+      var nx = e.clientX/innerWidth - .5, ny = e.clientY/innerHeight - .5;
+      qs.forEach(function(q){ q[0](-nx*q[2]); q[1](-ny*q[2]*.6); });
+    });
+  }
+
+  /* haze loop, paused off-screen */
+  new IntersectionObserver(function(en){ hazeOn = en[0].isIntersecting; }, {threshold:0}).observe(media);
+  gsap.ticker.add(function(){ if (hazeOn) drawHaze(performance.now()); });
+
+  /* ---- RIBBON: velocity marquee ---- */
+  var track = $('#ribbonTrack'), set = track.firstElementChild;
+  for (var i=0;i<3;i++) track.appendChild(set.cloneNode(true));
+  var setW = set.offsetWidth, rx = 0, skew = 0, dir = 1;
+  var vel = function(){ return lenis ? lenis.velocity*60 : (ScrollTrigger.getAll()[0] ? ScrollTrigger.getAll()[0].getVelocity() : 0); };
+  var lastY = window.scrollY, lastT = performance.now(), nv = 0;
+  gsap.ticker.add(function(time, dt){
+    var y = lenis ? lenis.scroll : window.scrollY, now = performance.now();
+    var v = (y - lastY) / Math.max(1, now - lastT) * 1000; lastY = y; lastT = now;
+    nv += (v - nv) * .12;
+    if (Math.abs(nv) > 20) dir = nv > 0 ? 1 : -1;
+    var speed = 70 + Math.min(1400, Math.abs(nv) * .9);
+    rx -= dir * speed * dt/1000;
+    if (rx <= -setW) rx += setW; if (rx > 0) rx -= setW;
+    skew += ((gsap.utils.clamp(-12, 12, -nv * .006)) - skew) * .15;
+    track.style.transform = 'translate3d(' + rx + 'px,0,0)';
+    $$('.rb-set', track).forEach(function(s){ s.style.transform = 'skewX(' + skew.toFixed(2) + 'deg)'; });
+  });
+  gsap.to('.ribbon .star', {rotate:360, duration:6, repeat:-1, ease:'none'});
+  gsap.fromTo('.ribbon', {rotate:-4, xPercent:-3}, {rotate:-1, xPercent:3, ease:'none', scrollTrigger:{trigger:'.ribbon-wrap', start:'top bottom', end:'bottom top', scrub:true}});
+
+  /* ---- generic headline reveals ---- */
+  $$('.hl').forEach(function(hl){
+    if (hl.classList.contains('hero-hl') || hl.classList.contains('band-hl')) return;
+    gsap.fromTo($$('.fit-in', hl), {yPercent:112, rotate:3, transformOrigin:'0% 100%'},
+      {yPercent:0, rotate:0, duration:1.15, ease:'expo.out', stagger:.1, scrollTrigger:{trigger:hl, start:'top 88%'}});
+  });
+  /* big headline gentle drift while scrolling */
+  /* body copy reveals */
+  $$('[data-reveal]').forEach(function(el){
+    gsap.fromTo(el, {y:40, opacity:0}, {y:0, opacity:1, duration:1, ease:'expo.out', scrollTrigger:{trigger:el, start:'top 92%'}});
+  });
+
+  /* ---- RENTALS ---- */
+  gsap.fromTo('#rentPhoto', {clipPath:'inset(100% 0% 0% 0% round 30px)'}, {clipPath:'inset(0% 0% 0% 0% round 30px)', duration:1.5, ease:'expo.inOut', scrollTrigger:{trigger:'#rentPhoto', start:'top 82%'}});
+  gsap.fromTo('#rentPhoto img', {scale:1.25, yPercent:-6}, {scale:1.05, yPercent:6, ease:'none', scrollTrigger:{trigger:'#rentPhoto', start:'top bottom', end:'bottom top', scrub:true}});
+  gsap.fromTo('#charph', {scale:0, rotate:-160}, {scale:1, rotate:0, duration:1.3, ease:'back.out(1.6)', scrollTrigger:{trigger:'#rentPhoto', start:'top 50%'}});
+  gsap.to('#charph', {y:-12, duration:2.4, yoyo:true, repeat:-1, ease:'sine.inOut'});
+  var rots = [-3, 2, -1.5];
+  gsap.fromTo('.sticker', {scale:0, rotate:function(i){return rots[i]*6}}, {scale:1, rotate:function(i){return rots[i]}, duration:.8, ease:'back.out(2.2)', stagger:.12, scrollTrigger:{trigger:'.stickers', start:'top 90%'}});
+
+  /* ---- TILES ---- */
+  gsap.fromTo('.tile', {y:140, rotateX:14, opacity:0}, {y:0, rotateX:0, opacity:1, duration:1.4, ease:'expo.out', stagger:.14, scrollTrigger:{trigger:'.g3', start:'top 85%'}});
+  $$('.tile-img').forEach(function(t){
+    gsap.fromTo(t, {yPercent:-5}, {yPercent:5, ease:'none', scrollTrigger:{trigger:t.parentElement, start:'top bottom', end:'bottom top', scrub:true}});
+  });
+  if (FINE){
+    $$('.tile').forEach(function(tile){
+      var rx = gsap.quickTo(tile, 'rotationX', {duration:.5, ease:'power3'}), ry = gsap.quickTo(tile, 'rotationY', {duration:.5, ease:'power3'});
+      tile.addEventListener('pointermove', function(e){
+        var r = tile.getBoundingClientRect(), x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height;
+        ry((x - .5) * 14); rx((.5 - y) * 10);
+        tile.style.setProperty('--gx', (x*100)+'%'); tile.style.setProperty('--gy', (y*100)+'%');
+      });
+      tile.addEventListener('pointerleave', function(){ rx(0); ry(0); });
+    });
+  }
+
+  /* ---- ADD-ONS ---- */
+  $$('.addon').forEach(function(a){
+    var s = parseFloat(a.dataset.side);
+    gsap.fromTo(a, {x: s*120, opacity:0, rotate: s*2}, {x:0, opacity:1, rotate:0, duration:1.3, ease:'expo.out', scrollTrigger:{trigger:a, start:'top 88%'}});
+    gsap.fromTo(a.querySelector('.ico'), {rotate:-20, scale:.6}, {rotate:8, scale:1.1, ease:'none', scrollTrigger:{trigger:a, start:'top bottom', end:'bottom top', scrub:true}});
+  });
+
+  /* ---- PINK BAND ---- */
+  var band = gsap.timeline({scrollTrigger:{trigger:'#band', start:'top 75%'}});
+  band.fromTo('#bandBg', {clipPath:'polygon(0 0,0 0,0 100%,0 100%)'}, {clipPath:'polygon(0 0,115% 0,100% 100%,0 100%)', duration:1.1, ease:'expo.inOut'})
+      .fromTo('.band-hl .fit-in', {scale:1.7, opacity:0, filter:'blur(10px)', transformOrigin:'0% 50%'}, {scale:1, opacity:1, filter:'blur(0px)', duration:.7, ease:'expo.out', stagger:.15}, .55)
+      .fromTo('.band-hl', {x:0}, {x:5, duration:.05, repeat:5, yoyo:true, ease:'none'}, .65)
+      .fromTo('.band-r', {y:30, opacity:0}, {y:0, opacity:1, duration:.9, ease:'expo.out', stagger:.1}, 1.0);
+  gsap.fromTo('.band-stripes', {backgroundPositionX:'0px'}, {backgroundPositionX:'300px', ease:'none', scrollTrigger:{trigger:'#band', start:'top bottom', end:'bottom top', scrub:true}});
+
+  /* ---- FORM chips cascade ---- */
+  gsap.fromTo('#formChips .chip', {scale:.85, opacity:0}, {scale:1, opacity:1, duration:.6, ease:'back.out(2)', stagger:.05, scrollTrigger:{trigger:'#formChips', start:'top 90%'}});
+
+  /* ---- COUNTIES light-up ---- */
+  var ctys = $$('.cty'), pills = $$('.county');
+  var ctl = gsap.timeline({repeat:-1, repeatDelay:1.6, paused:true});
+  ctys.forEach(function(g, i){
+    var rect = g.querySelector('rect');
+    ctl.to(rect, {fill:'#F03A8D', stroke:'#F03A8D', duration:.35, ease:'power2.out'}, i*.55)
+       .to(g.querySelectorAll('text'), {fill:'#111', duration:.25}, i*.55)
+       .call(function(){ pills[i].classList.add('lit'); }, null, i*.55)
+       .to(rect, {fill:'rgba(240,58,141,.12)', duration:.8, ease:'power2.inOut'}, i*.55 + .9)
+       .to(g.querySelectorAll('text'), {fill:function(k){return k===0?'#fff':'#F03A8D'}, duration:.4}, i*.55 + .9)
+       .call(function(){ pills[i].classList.remove('lit'); }, null, i*.55 + 1.1);
+  });
+  ctl.to({}, {duration:.6});
+  ScrollTrigger.create({trigger:'#area', start:'top 70%', end:'bottom top', onToggle:function(s){ s.isActive ? ctl.play() : ctl.pause(); }});
+  gsap.fromTo('.cty', {opacity:0, y:40, scale:.9, transformOrigin:'50% 50%'}, {opacity:1, y:0, scale:1, duration:1, ease:'expo.out', stagger:.08, scrollTrigger:{trigger:'.cmap', start:'top 85%'}});
+  gsap.fromTo('.pin-ring', {attr:{r:10}, opacity:1}, {attr:{r:120}, opacity:0, duration:2.6, ease:'power2.out', repeat:-1, stagger:1.3});
+  gsap.fromTo('.county', {y:40, opacity:0}, {y:0, opacity:1, duration:.9, ease:'expo.out', stagger:.08, scrollTrigger:{trigger:'#counties', start:'top 92%'}});
+
+  /* ---- ACCORDION auto-advance ---- */
+  gsap.fromTo('#acc .p', {y:80, opacity:0}, {y:0, opacity:1, duration:1.1, ease:'expo.out', stagger:.06, scrollTrigger:{trigger:'#acc', start:'top 85%'}});
+  ScrollTrigger.create({trigger:'#acc', start:'top 80%', end:'bottom 20%', onToggle:function(s){
+    clearInterval(accTimer);
+    if (s.isActive) accTimer = setInterval(function(){
+      if (accUser) return clearInterval(accTimer);
+      var ps = $$('.p', acc), i = ps.findIndex(function(p){return p.classList.contains('open')});
+      openPanel(ps[(i+1)%ps.length]);
+    }, 3800);
+  }});
+
+  /* ---- footer logo ---- */
+  gsap.fromTo('footer .legal', {opacity:0}, {opacity:1, duration:1, scrollTrigger:{trigger:'footer .legal', start:'top 98%'}});
+
+  /* resize */
+  var rT; window.addEventListener('resize', function(){ clearTimeout(rT); rT = setTimeout(function(){ fitAll(); layoutStage(); setW = set.offsetWidth; ScrollTrigger.refresh(); }, 150); });
+
+  /* screenshot / review helper: ?shot=Y jumps to Y and fast-forwards */
+  if (SHOT !== null){
+    tl.progress(1);
+    if (lenis) lenis.scrollTo(SHOT, {immediate:true, force:true}); else window.scrollTo(0, SHOT);
+    onScrollHeader(SHOT);
+    ScrollTrigger.refresh();
+    setTimeout(function(){ ScrollTrigger.update(); ScrollTrigger.getAll().forEach(function(st){ if (st.animation && !st.vars.scrub && st.progress === 1 || (st.isActive && st.animation && !st.vars.scrub)) st.animation.progress(1); }); }, 60);
+  }
+}
+
+var started = false;
+function start(){ if (started) return; started = true; boot(); }
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(start); setTimeout(start, 2500); } else start();
+})();
+</script>
+</body>
+</html>

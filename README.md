@@ -10,3 +10,4 @@ Pages:
 - Wizard v1: https://gmgos.github.io/gmg-previews/wizard-v1.html (copy of gmg-marketing-toolbox/wizard/Wizard-v1.html)
 - Wizard v1 motion graphic: https://gmgos.github.io/gmg-previews/wizard-v1-motion.html (copy of gmg-marketing-toolbox/wizard/Wizard-v1-motion.html)
 - Stryde recruiting motion graphic: https://gmgos.github.io/gmg-previews/stryde-recruiting-motion.html (copy of stryde-recruiting/motion-graphic/stryde-recruiting.html)
+- Big Daddy Services full-motion page (draft for Ryan, Dec 2026): https://gmgos.github.io/gmg-previews/big-daddy-services/ (copy of agency-work/newton/big-daddy-services)
