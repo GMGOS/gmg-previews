@@ -171,7 +171,12 @@
 
 <div id="lf-templates" hidden="">
   <div id="lf-prefill"><span data-pf="id">[agent_id]</span><span data-pf="first">[advisor_first_name]</span><span data-pf="last">[advisor_last_name]</span><span data-pf="email">[agent_email]</span></div>
-  <div id="lf-c-of-prompt">Use my Opportunity Finder skill to find 100 businesses that match my settings (where I want leads and my industries). Only keep leads that have an email address. For each lead, add a row to the Leads tab: Company, Contact name, Title, Email, Phone, Website, LinkedIn, Industry, City, State, Source = "Internet search", Date added = today, Status = Active, Stage = Intro, Email check = Not checked. Skip anyone who is already on my tracker. Then tell me how many leads you added.</div>
+  <div id="lf-c-of-prompt">Use Opportunity Finder (free) for my leads.
+FIND MY LEADS: Use my Opportunity Finder skill if I have it. If I don't, search the internet yourself the same way (business directories, map listings, chamber of commerce lists and company websites). Find up to 100 NEW businesses in my industries, located where I want leads, that are not already on my tracker.
+For each business, find the best decision-maker. Best: owners, presidents, CEOs and CFOs. Also good: any other C-level or executive (COO, VP), controllers and comptrollers, general managers and plant managers. One best person per business. Only keep leads with an email address at the business's own website domain (skip personal Gmail, Yahoo and similar). If you can't find a named person's email, a general inbox like info@ is OK; say so in Advisor notes.
+For each one, add a row to the Leads tab: Company, Contact name, Title, Email, Phone, Website, LinkedIn, Industry, City, State, Source = "Internet search", Date added = today, Status = Active, Stage = Intro, Email check = Not checked. Skip anyone already on my tracker. Don't send any emails in this step.
+Then show me the people you added in a table, and how many you added.
+If you found fewer leads than I asked for, tell me in one or two plain sentences why: usually my search is too tight (a small area, a narrow industry, or too few job titles). Suggest the one or two changes that would get me more leads, for example "widen your area from 25 to 50 miles" or "add related industries like construction or wholesale", and remind me I can change these anytime on the My settings tab of my tracker.</div>
   <div id="lf-c-lp-prompt">Use DataForB2B for my leads.
 CONNECT IT: Check whether you can use DataForB2B. If you can, skip to FIND MY LEADS. If not, show me the steps below exactly like this, with the heading big and bold so I can't miss it, then wait for me to say "done":
 {{ChatGPT}}
