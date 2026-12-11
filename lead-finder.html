@@ -172,11 +172,70 @@
 <div id="lf-templates" hidden="">
   <div id="lf-prefill"><span data-pf="id">[agent_id]</span><span data-pf="first">[advisor_first_name]</span><span data-pf="last">[advisor_last_name]</span><span data-pf="email">[agent_email]</span></div>
   <div id="lf-c-of-prompt">Use my Opportunity Finder skill to find 100 businesses that match my settings (where I want leads and my industries). Only keep leads that have an email address. For each lead, add a row to the Leads tab: Company, Contact name, Title, Email, Phone, Website, LinkedIn, Industry, City, State, Source = "Internet search", Date added = today, Status = Active, Stage = Intro, Email check = Not checked. Skip anyone who is already on my tracker. Then tell me how many leads you added.</div>
-  <div id="lf-c-lp-prompt">(PLACEHOLDER: the list provider is picked before Monday.) I want to get leads from a paid list provider. I'm new to this. Walk me through signing up and connecting it to you one step at a time, and wait for me to say "done" before the next step. Never ask for my password. When it's connected, pull 100 leads that match my settings and add each one to the Leads tab the same way (Source = "List provider", Date added = today, Status = Active, Stage = Intro). Skip anyone already on my tracker.</div>
-  <div id="lf-c-lp-price">$30 to $70 per month</div>
-  <div id="lf-c-lp-time">About 45 minutes</div>
-  <div id="lf-c-vf-prompt">(PLACEHOLDER: the verification service is picked before Monday.) I want my lead emails checked. Walk me through setting up the verification service and connecting it to you, one step at a time, waiting for me to say "done" before the next step. Never ask for my password. From now on, check each new lead's email as you add it to my tracker (not before each send). Write the result in the Email check column: Verified, Failed or Not checked. Add every lead to the tracker even if its email fails. My daily routine skips leads marked Failed.</div>
-  <div id="lf-c-vf-price">About $10 to $20 per month</div>
+  <div id="lf-c-lp-prompt">Use DataForB2B for my leads.
+CONNECT IT: Check whether you can use DataForB2B. If you can, skip to FIND MY LEADS. If not, show me the steps below exactly like this, with the heading big and bold so I can't miss it, then wait for me to say "done":
+{{ChatGPT}}
+# 👉 CLICK HERE TO CONNECT DATAFORB2B
+(Make that heading a clickable link to: https://chatgpt.com/plugins/plugin_asdk_app_69beb572b93081918c8dbd97c7f6ae7e)
+1. On that page, click **Connect**.
+2. Sign up (200 free records, no card needed) or sign in, then approve.
+3. **Do NOT click "Try in chat." Come back to THIS window and type "done" to keep going with your setup.**
+{{/ChatGPT}}
+{{Claude}}
+# 👉 CLICK HERE TO CONNECT DATAFORB2B
+(Make that heading a clickable link to: https://claude.ai/settings/connectors)
+1. Click **Add custom connector**. Name: DataForB2B. Address: https://mcp.dataforb2b.ai/mcp
+2. Click **Add**, then **Connect**. Sign up (200 free records, no card needed) or sign in, then approve.
+3. **Come back to THIS chat, turn DataForB2B on for this chat (in the + or tools menu), and type "done" to keep going with your setup.**
+{{/Claude}}
+{{Grok}}
+# 👉 CLICK HERE TO CONNECT DATAFORB2B
+(Make that heading a clickable link to: https://grok.com/connectors)
+1. Click **Connect apps**, then **Add a custom connector**. Name: DataForB2B. Address: https://mcp.dataforb2b.ai/mcp
+2. Sign up (200 free records, no card needed) or sign in, then approve.
+3. **Come back to THIS chat and type "done" to keep going with your setup.**
+{{/Grok}}
+{{Other}}
+Tell me how to add a custom connector (also called an MCP server) in this chatbot, one step at a time. Name: DataForB2B. Address: https://mcp.dataforb2b.ai/mcp . Then I sign up (200 free records, no card needed) or sign in, approve, come back to THIS chat and type "done".
+{{/Other}}
+When I say "done", go straight on to FIND MY LEADS (don't spend records on a separate test). If it doesn't work, tell me exactly what to check. Once it works, do every remaining step without asking me anything else.
+
+FIND MY LEADS: Using DataForB2B, find up to 10 decision-makers at companies in my industries, located where I want leads. Best: owners, presidents, CEOs and CFOs. Also good: any other C-level or executive (COO, VP), controllers and comptrollers, general managers and plant managers. One best person per company. Use no more than 20 DataForB2B records in total (searches plus email lookups). Only keep people with a verified work email, and only at companies whose location matches.
+For each one, add a row to the Leads tab: Company, Contact name, Title, Email, Website, LinkedIn, Industry, City, State, Source = "DataForB2B", Date added = today, Status = Active, Stage = Intro, Email check = Verified. Skip anyone already on my tracker. Don't send any emails in this step.
+Then show me the people you added in a table, and how many DataForB2B records you used.
+If you found fewer leads than I asked for, tell me in one or two plain sentences why: usually my search is too tight (a small area, a narrow industry, or too few job titles). Suggest the one or two changes that would get me more leads, for example "widen your area from 25 to 50 miles" or "add related industries like construction or wholesale", and remind me I can change these anytime on the My settings tab of my tracker.</div>
+  <div id="lf-c-lp-price">200 free records to start, no card needed, then $99 a month</div>
+  <div id="lf-c-lp-time">About 20 to 30 minutes</div>
+  <div id="lf-c-vf-prompt">Use Easy Email Verification to check my lead emails.
+CONNECT IT: Check whether you can use Easy Email Verification. If you can, skip to CHECK MY EMAILS. If not, show me the steps below exactly like this, with the heading big and bold so I can't miss it, then wait for me to say "done":
+{{ChatGPT}}
+# 👉 CLICK HERE TO CONNECT EASY EMAIL VERIFICATION
+(Make that heading a clickable link to: https://chatgpt.com/plugins/plugin_asdk_app_6ac64ecb227c8191b4b8c97faeead873)
+1. On that page, click **Connect**.
+2. Sign up (200 free checks, no card needed) or sign in, then approve.
+3. **Do NOT click "Try in chat." Come back to THIS window and type "done" to keep going with your setup.**
+{{/ChatGPT}}
+{{Claude}}
+# 👉 CLICK HERE TO CONNECT EASY EMAIL VERIFICATION
+(Make that heading a clickable link to: https://claude.ai/settings/connectors)
+1. Click **Add custom connector**. Name: Easy Email Verification. Address: https://mcp.easyemailverification.com/mcp
+2. Click **Add**, then **Connect**. Sign up (200 free checks, no card needed) or sign in, then approve.
+3. **Come back to THIS chat, turn Easy Email Verification on for this chat (in the + or tools menu), and type "done" to keep going with your setup.**
+{{/Claude}}
+{{Grok}}
+# 👉 CLICK HERE TO CONNECT EASY EMAIL VERIFICATION
+(Make that heading a clickable link to: https://grok.com/connectors)
+1. Click **Connect apps**, then **Add a custom connector**. Name: Easy Email Verification. Address: https://mcp.easyemailverification.com/mcp
+2. Sign up (200 free checks, no card needed) or sign in, then approve.
+3. **Come back to THIS chat and type "done" to keep going with your setup.**
+{{/Grok}}
+{{Other}}
+Tell me how to add a custom connector (also called an MCP server) in this chatbot, one step at a time. Name: Easy Email Verification. Address: https://mcp.easyemailverification.com/mcp . Then I sign up (200 free checks, no card needed) or sign in, approve, come back to THIS chat and type "done".
+{{/Other}}
+When I say "done", go straight on. If it doesn't work, tell me exactly what to check. Once it works, do every remaining step without asking me anything else.
+
+CHECK MY EMAILS: From now on, check the email of every lead you add to my tracker (including leads I add myself) unless it's already marked Verified. Write the result in the Email check column: Verified (valid), Failed (invalid) or Not checked (unknown). Add every lead to the tracker even if its email fails. My daily routine skips leads marked Failed. Tell me how many checks you used.</div>
+  <div id="lf-c-vf-price">200 free checks to start, no card needed, then about $10 to $20 per month</div>
   <div id="lf-c-vf-time">About 15 minutes</div>
   <div id="lf-c-ap-prompt">I want to send my outreach through Apollo. Be my coach and walk me through the setup one step at a time. Explain each step in plain words and why it matters. Wait for me to say "done" before the next step. If my screen doesn't match what you expect, ask me for a screenshot or to describe what I see. Never ask for my password.
 Ask me first which email provider I use (Google Workspace or Microsoft 365), since the email settings steps are different for each.
@@ -194,7 +253,8 @@ If I need to stop at any point, tell me how to pick up later: I'll say "continue
 var root = document.getElementById("lf-wizard");
 var $ = function(s){ return root.querySelector(s); };
 var esc = function(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&#38;","<":"&#60;",">":"&#62;",'"':"&#34;"}[c]; }); };
-var C = function(id){ var el = root.querySelector("#lf-c-"+id); return el ? el.textContent.replace(/[ \t]+\n/g,"\n").trim() : ""; };
+/* Pages sometimes wraps a component in <template b-template>; read inside it too. */
+var C = function(id){ var el = root.querySelector("#lf-c-"+id); if(!el) return ""; var tp = el.querySelector("template"); var t = el.textContent; if(!t.trim() && tp){ t = tp.content ? tp.content.textContent : tp.innerHTML; } return t.replace(/[ \t]+\n/g,"\n").trim(); };
 var README = "https://docs.google.com/document/d/1QOlwDmRFOW3ahJev9pDiAny7Eo11wwv-piijsYNW-Xo/edit";
 
 var BOTS = ["Claude","ChatGPT","Grok","Gemini","Other"];
@@ -212,7 +272,11 @@ var FLOW = {
   "A": [["welcome","Welcome","Let's start"],["path","Pick your path","Next"],["bot","Your tools","Next"],["tools","Your tools","Next"],["where","Your leads","Next"],["source","Your leads","Next"],["verify","Your leads","Next"],["emails","Your emails","Next"],["review","Review","Looks good"],["copy","Copy and paste","I pasted it"],["done","All set",""]],
   "B": [["welcome","Welcome","Let's start"],["path","Pick your path","Next"],["bfacts","Before you start","I'm ready"],["bot","Your tools","Next"],["tools","Your tools","Next"],["copy","Copy and paste","I pasted it"],["done","All set",""]]
 };
-function flow(){ return FLOW[S.path] || FLOW[""]; }
+function flow(){ var f = FLOW[S.path] || FLOW[""]; return (S.path==="A" && S.source==="lp") ? f.filter(function(x){ return x[0]!=="verify"; }) : f; }
+/* The paid list provider (DataForB2B) already returns verified emails, so verification is only offered for other lead sources. */
+function wantVerify(){ return S.path==="A" && S.source!=="lp" && S.verify==="yes"; }
+/* Prompt components hold one block per chatbot: {{ChatGPT}}...{{/ChatGPT}}, {{Claude}}, {{Grok}}, {{Other}}. Keep only the advisor's. */
+function forBot(t){ var k = (S.bot==="ChatGPT"||S.bot==="Claude"||S.bot==="Grok") ? S.bot : "Other"; return t.replace(/\{\{(\w+)\}\}\n?([\s\S]*?)\{\{\/\1\}\}\n?/g, function(m,name,body){ return name===k ? body : ""; }); }
 function cur(){ return flow()[S.step] || flow()[0]; }
 
 function opts(key, list, cls){
@@ -272,7 +336,7 @@ where: function(){ return '<h2>Who should we look for?</h2>'+
 source: function(){ return '<h2>How do you want us to find leads?</h2>'+
   '<div class="lf-choices">'+
   '<button type="button" class="lf-choice '+(S.source==="of"?'gw-on':'')+'" data-set="source" data-v="of"><b>Use Opportunity Finder to search the internet</b><span>Finds local businesses from publicly available information.</span><span class="lf-meta"><span>Cost: <b>Free</b></span><span>Setup: <b>Easy</b></span></span></button>'+
-  '<button type="button" class="lf-choice '+(S.source==="lp"?'gw-on':'')+'" data-set="source" data-v="lp"><b>Use a paid list provider</b><span>A service that sells business contact lists.</span><span class="lf-meta"><span>Cost: <b>'+esc(C("lp-price"))+'</b></span><span>Setup: <b>'+esc(C("lp-time"))+'</b></span></span></button>'+
+  '<button type="button" class="lf-choice '+(S.source==="lp"?'gw-on':'')+'" data-set="source" data-v="lp"><b>Use a paid list provider</b><span>Finds business owners and decision-makers for you, with verified emails included.</span><span class="lf-meta"><span>Cost: <b>'+esc(C("lp-price"))+'</b></span><span>Setup: <b>'+esc(C("lp-time"))+'</b></span></span></button>'+
   '</div>'; },
 
 verify: function(){ return '<h2>Do you want to verify your emails?</h2>'+
@@ -295,7 +359,7 @@ emails: function(){ return '<h2>Your emails</h2>'+
 review: function(){
   var where = S.anywhere ? "Anywhere in the US" : (S.zip ? (S.zip + (S.miles?(", "+S.miles+" miles out"):"")) : "Not set");
   var ind = S.gmgPick ? "GMG chooses" : (S.ind.length ? inds() : "Any");
-  var rows = [["Chatbot",botName()],["Files",pick("files")],["Email",pick("email")],["Calendar",pick("cal")],["Where",where],["Industries",ind],["Lead source",S.source==="lp"?"Paid list provider":"Opportunity Finder (free)"],["Verify emails",S.verify==="yes"?"Yes":"Not now"],["Sending",S.approval==="every"?"I approve every email":"One sample, then automatic"],["Weekly low-leads email",S.weekly?"On":"Off"]];
+  var rows = [["Chatbot",botName()],["Files",pick("files")],["Email",pick("email")],["Calendar",pick("cal")],["Where",where],["Industries",ind],["Lead source",S.source==="lp"?"Paid list provider":"Opportunity Finder (free)"],["Verify emails",S.source==="lp"?"Included with the list provider":(wantVerify()?"Yes":"Not now")],["Sending",S.approval==="every"?"I approve every email":"One sample, then automatic"],["Weekly low-leads email",S.weekly?"On":"Off"]];
   return '<h2>Here\'s your setup</h2><p class="gw-lead">Check it over. Tap Back to change anything.</p>'+
   '<dl class="lf-facts" style="font-size:18px;gap:6px 18px">'+rows.map(function(r){ return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'; }).join("")+'</dl>'+
   '<div class="gw-callout">Your leads come from searches of publicly available information. Emails are sent 10 a day to start. You can change that later in your tracker\'s Settings.</div>'+
@@ -323,7 +387,7 @@ done: function(){ return S.path==="B" ?
 /* ---------- the message ---------- */
 function buildPrompt(){
   var b = botName(), L = [];
-  L.push("Set up my Lead Finder from AI for Sales Professionals. Do the steps in order, one at a time. Only ask me about things that are missing. Never ask for my passwords.");
+  L.push("Set up my Lead Finder from AI for Sales Professionals. Do every step in order and keep going on your own. Only stop when I have to click something myself, and then wait for me to say \"done\". Don't ask me other questions: if a detail is missing, leave it blank. Never ask for my passwords.");
   L.push("");
   L.push("ABOUT ME");
   L.push("Chatbot: "+b+". My files: "+pick("files")+". I send email through my "+pick("email")+" connector. My calendar: "+pick("cal")+".");
@@ -336,23 +400,24 @@ function buildPrompt(){
   L.push("Make both tabs look polished, not like a plain spreadsheet, in AI for Sales Professionals colors (blue #1b74c8 and teal #13a2a6, not red): a title banner, a colored header band for each section or column group, dropdowns for Status, Stage, Email check, Draft approval and on/off settings, and frozen header rows.");
   L.push("");
   L.push("STEP 2: MY SETTINGS");
-  L.push("Check whether my merge-fields and business-profile skills are installed. If they are, copy my details from them. If not, ask me only for what's missing.");
+  var known = [["First name",pf("first")],["Last name",pf("last")],["Email",pf("email")],["GMG Advisor ID",pf("id")]].filter(function(x){ return x[1] && x[1].indexOf("[")<0; }).map(function(x){ return x[0]+" = "+x[1]; });
+  L.push((known.length ? known.join(". ")+". " : "")+"Fill any other About me details you already know about me (for example from my merge-fields or business-profile skills); leave the rest blank.");
   L.push("Settings: Draft approval = "+(S.approval==="every"?"approve every email":"one sample, then automatic")+". Emails per day = 10. Weekly low-leads email = "+(S.weekly?"on":"off")+".");
-  L.push("Where I want leads: "+(S.anywhere?"anywhere in the US":(S.zip?(S.zip+(S.miles?(", "+S.miles+" miles out"):"")):"ask me"))+". Industries: "+(S.gmgPick?"use GMG Pro's default high-qualifier industries":(S.ind.length?inds():"any"))+".");
+  L.push("Where I want leads: "+(S.anywhere?"anywhere in the US":(S.zip?(S.zip+(S.miles?(", "+S.miles+" miles out"):"")):"leave blank"))+". Industries: "+(S.gmgPick?"use GMG Pro's default high-qualifier industries":(S.ind.length?inds():"any"))+".");
   L.push("");
   if(S.path==="B"){
     L.push("STEP 3: APOLLO");
     L.push(C("ap-prompt"));
   } else {
     L.push("STEP 3: GET MY LEADS");
-    L.push(S.source==="lp" ? C("lp-prompt") : C("of-prompt"));
-    if(S.verify==="yes"){ L.push(""); L.push("STEP 3B: VERIFY MY EMAILS"); L.push(C("vf-prompt")); }
+    L.push(S.source==="lp" ? forBot(C("lp-prompt")) : C("of-prompt"));
+    if(wantVerify()){ L.push(""); L.push("STEP 3B: VERIFY MY EMAILS"); L.push(forBot(C("vf-prompt"))); }
     L.push("");
     L.push("STEP 4: MY DAILY ROUTINE (needs a paid plan)");
     L.push("Create these scheduled tasks. Each one starts by reading the Lead Finder README, then follows it using my AI4S Lead Finder Tracker:");
     L.push("- Every day at 6 AM: check for replies and bounces and update my tracker.");
     L.push("- Every day at 7:30 AM: email the leads who are due, through my "+pick("email")+" connector.");
-    if(S.weekly) L.push("- Every Monday at 8 AM: if I'm running low on leads, email me a link back to Lead Finder.");
+    if(S.weekly) L.push("- Every Monday at 8 AM: if I have fewer than 20 Active leads at the Intro stage left, email me a link back to Lead Finder.");
   }
   L.push("");
   L.push("WHEN YOU'RE DONE");
@@ -367,7 +432,7 @@ function pf(n){ var el = root.querySelector('#lf-prefill [data-pf="'+n+'"]'); re
 function linkTag(){
   var t = ["lead-finder"];
   if(S.path==="B"){ t.push("apollo"); }
-  else { if(S.verify==="yes") t.push("verification"); t.push(S.source==="lp" ? "listprovider" : "opportunityfinder"); }
+  else { if(wantVerify()) t.push("verification"); t.push(S.source==="lp" ? "listprovider" : "opportunityfinder"); }
   return t.join("-");
 }
 function sendAction(){
