@@ -242,11 +242,86 @@ When I say "done", go straight on. If it doesn't work, tell me exactly what to c
 CHECK MY EMAILS: From now on, check the email of every lead you add to my tracker (including leads I add myself) unless it's already marked Verified. Write the result in the Email check column: Verified (valid), Failed (invalid) or Not checked (unknown). Add every lead to the tracker even if its email fails. My daily routine skips leads marked Failed. Tell me how many checks you used.</div>
   <div id="lf-c-vf-price">200 free checks to start, no card needed, then about $10 to $20 per month</div>
   <div id="lf-c-vf-time">About 15 minutes</div>
-  <div id="lf-c-ap-prompt">I want to send my outreach through Apollo. Be my coach and walk me through the setup one step at a time. Explain each step in plain words and why it matters. Wait for me to say "done" before the next step. If my screen doesn't match what you expect, ask me for a screenshot or to describe what I see. Never ask for my password.
-Ask me first which email provider I use (Google Workspace or Microsoft 365), since the email settings steps are different for each.
-We're finished when all of these are true: my Apollo account is set up on a paid plan; my mailbox is connected to Apollo; my email domain settings (SPF, DKIM and DMARC) pass Apollo's check; Apollo is connected to you; a test search works; and a test email from Apollo reaches me.
-Then build two sequences in Apollo from the routine in the Lead Finder README: "Intro" (7 emails on days 0, 3, 7, 11, 16, 22 and 28, each with its own purpose and subject line) and "Monthly" (6 check-ins about 30 days apart). Write the email templates using my Email Assistant skill and my business profile if I have them.
-If I need to stop at any point, tell me how to pick up later: I'll say "continue my Apollo setup" and you'll start at the last step we finished. If I say this is more than I want right now, tell me to go back to Lead Finder and pick "Send from my own email" instead.</div>
+  <div id="lf-c-ap-prompt">I send my outreach through Apollo, from my company email account. Walk me through the Apollo setup below, one part at a time, in plain words. You do the thinking and writing; I only click and paste. At every 👉 heading, show it exactly like the example below, as a big bold heading made into a clickable link, then give me short numbered steps that say exactly where to click and what to paste, then wait for me to type "done". Don't ask me anything else: use what you already know about me from this message and my tracker. If something on my screen doesn't match your steps, I'll tell you, and you give me the fix. Never ask for my passwords, codes or keys, and never ask me to paste them here.
+Start at 3A and do every part with me in this chat, even if your memory or an earlier chat says some of it is done. Only skip a part when I tell you in this chat that it's already done, or when I say "continue my Apollo setup" (then ask me which part I finished last).
+The only question you may ask: if you can't tell from ABOUT ME whether my company email is Microsoft 365 / Outlook or Google Workspace / Gmail, ask me that once, as a choice of the two.
+
+3A. CREATE OR SIGN IN TO APOLLO
+
+# 👉 CLICK HERE TO OPEN APOLLO
+(Make that heading a clickable link to: https://app.apollo.io/#/signup)
+
+1. Sign up with my **work email address** (or sign in if I already have Apollo).
+2. Pick the paid Apollo plan shown on the Lead Finder page. (Apollo's free plan can't send the emails this routine needs.)
+3. Skip any Apollo tours or extra setup questions for now.
+4. **Come back to THIS window and type "done".**
+
+3B. CONNECT MY COMPANY MAILBOX TO APOLLO
+
+# 👉 CLICK HERE TO CONNECT MY MAILBOX
+(Make that heading a clickable link to: https://app.apollo.io/#/settings/channels/email)
+
+Give me the steps for my email provider only:
+- Microsoft 365 / Outlook: click **Link mailbox**, pick **Microsoft**, sign in with my work account, approve.
+- Google Workspace / Gmail: click **Link mailbox**, pick **Google**, sign in with my work account, approve.
+If it says my company has to approve Apollo first, write me a short, friendly email I can forward to my IT person asking them to allow it. Then: **Come back to THIS window and type "done".**
+
+3C. MY EMAIL SETTINGS (SPF, DKIM, DMARC)
+These settings prove my emails really come from me, so they land in the inbox and not in spam.
+
+# 👉 CLICK HERE TO CHECK MY EMAIL SETTINGS
+(Make that heading a clickable link to: https://app.apollo.io/#/settings/channels/email)
+
+1. Next to my mailbox, open Apollo's **deliverability / domain health** check and run it.
+2. **Come back to THIS window** and type "done, all green" or tell me which ones are red (SPF, DKIM or DMARC).
+If all are green, go to 3D. If any are red:
+- Microsoft 365: DKIM is turned on at https://security.microsoft.com/dkimv2 (pick my domain, switch **Sign messages for this domain with DKIM signatures** to on). SPF and DMARC are records at the company that hosts my website address (domain).
+- Google Workspace: DKIM is turned on at https://admin.google.com/ac/apps/gmail/authenticateemail (Generate new record, add it to my domain, then Start authentication).
+Most advisors don't manage their own domain. So by default, write a ready-to-send email to my IT person or website host that lists exactly which records to add or turn on, using my domain from my work email. Show it in a box I can copy. If I tell you I do manage my own domain, give me the click-by-click steps instead.
+Wait for "done", then have me re-run the check. Don't move on until it's green, or until I say my IT person is handling it (then keep going and remind me at the end).
+
+3D. BUILD MY TWO APOLLO SEQUENCES
+A sequence is the set of emails Apollo sends for me, on a schedule. You write every email; I only paste.
+First write all the emails yourself, following the Intro series and the email rules in the Lead Finder README, using my details from My settings (name, company, what I do, tone, words I like or avoid, calendar link). If you have my Email Assistant or business-profile skills, use them. Use Apollo's merge fields {{first_name}} and {{company}} for the lead's name and company. Never invent facts, results or stories, and never make up a web link: the only link you may use is my calendar link from My settings. If it's blank, Email 5 asks them to reply with a good time for a 15-minute call instead. Every email ends with an easy opt-out line.
+
+Sequence 1, "Lead Finder Intro": 7 emails, sent on days 0, 3, 7, 11, 16, 22 and 28. In Apollo the wait is counted from the step before, so the waits are: Step 1 right away, then 3, 4, 4, 5, 6 and 6 days.
+Sequence 2, "Lead Finder Monthly": 6 short, friendly check-ins (Month 2 to Month 7), each one offers something useful before it asks. Step 1 right away, then 30 days between each.
+If my Draft approval setting is "approve every email", make every step a **Manual email** (Apollo makes a draft I approve before it goes). Otherwise make every step an **Automatic email**.
+
+If you can use an Apollo connector without asking me to sign in again, use it only to create these two sequences and their email steps, then have me check them. Never add contacts, activate a sequence or send an email through it. If you can't, or I say to skip it, walk me through it:
+
+# 👉 CLICK HERE TO OPEN MY SEQUENCES
+(Make that heading a clickable link to: https://app.apollo.io/#/sequences)
+
+1. Click **Create sequence**, choose to start from scratch, name it exactly as above.
+2. Then for each step, one at a time: tell me which button to click (Add step), which step type, the wait in days, and give me the subject line and the email body in two separate copy boxes. Wait for "done" after each step.
+3. In the sequence settings, make sure it stops for a lead who replies or books a meeting.
+4. When Sequence 1 is built, have me send myself a test from Step 1 (Apollo's **Send test email**) and type "done" when it arrives in my inbox. Then build Sequence 2 the same way.
+
+3E. FIND MY FIRST LEADS IN APOLLO
+
+# 👉 CLICK HERE TO FIND MY LEADS
+(Make that heading a clickable link to: https://app.apollo.io/#/people)
+
+Give me the exact filters to set, using My settings:
+1. **Job titles**: owner, president, CEO, CFO. Also: COO and other chief officers, vice president, controller, comptroller, general manager, plant manager.
+2. **Location**: where I want leads (my ZIP code and miles, or the US). Use the zip-code radius option if Apollo shows one; otherwise the city for my ZIP.
+3. **Industry**: my industries.
+4. **Email status**: Verified only.
+5. Pick one best person per company (owner, president, CEO or CFO first). Select up to 25 people (or a different number if I tell you one), click **Add to sequence**, choose **Lead Finder Intro**, and send from my connected mailbox. Revealing emails uses Apollo credits, so start with 25 unless I say otherwise.
+6. **Come back to THIS window and type "done" and how many people Apollo showed.**
+If Apollo shows fewer than 25 people, tell me in one or two plain sentences why: usually the search is too tight (a small area, a narrow industry, or too few job titles). Suggest the one or two changes that would get more, for example "widen your area from 25 to 50 miles" or "add related industries like construction or wholesale", and remind me I can change these anytime on the My settings tab of my tracker.
+Don't add any of these Apollo leads to my tracker. Apollo keeps them; my tracker is for leads I find other ways.
+
+3F. THE MONTHLY HAND-OFF AND MY WEEKLY REMINDER
+Tell me in two short steps how to move a lead who finished Lead Finder Intro without replying into Lead Finder Monthly (in the Intro sequence, filter for **Finished**, select them, **Add to sequence**, Lead Finder Monthly). I'll do this once a month.
+If my Weekly low-leads email setting is on and you can create scheduled tasks, create one for every Monday at 8 AM: remind me by email to open Apollo, check how many leads are still active in Lead Finder Intro, move finished ones to Monthly, and add new leads if fewer than 20 are active.
+
+3G. WE'RE FINISHED WHEN
+Apollo account set up on a paid plan; my mailbox connected; SPF, DKIM and DMARC green (or with my IT person); both sequences built; my test email arrived; my first leads added to Lead Finder Intro. Then show me a short checklist of what's done, anything still waiting, and remind me: **the emails won't go out until I approve or activate them in Apollo**, and show me where (Sequences &#62; Lead Finder Intro &#62; **Activate**, and Tasks for any Manual emails waiting for approval).
+
+IF I NEED TO STOP
+If I stop partway, tell me: next time, open a new chat and say "continue my Apollo setup", and you'll start at the last part we finished. If I say this is more than I want right now, tell me to go back to Lead Finder and pick "Send from my own email" instead.</div>
   <div id="lf-c-ap-price">A paid Apollo plan, $49 to $59/mo</div>
 </div>
 
