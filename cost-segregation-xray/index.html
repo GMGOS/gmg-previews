@@ -283,7 +283,9 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .cra-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
 .cra-side .lead{margin-top:16px}
 /* real sample report peeking under the checklist */
-.cra-peek{position:relative;margin-top:44px;max-width:400px;perspective:1200px}
+.cra-cta{margin-top:32px}
+.cra-grid{align-items:center}
+.cra-peek{position:relative;width:100%;max-width:460px;justify-self:center;perspective:1200px}
 .cra-peek-in{position:relative;transform:rotate(-4deg) rotateX(8deg);transform-origin:50% 100%;filter:drop-shadow(0 30px 40px rgba(18,18,18,.18)) drop-shadow(0 6px 10px rgba(18,18,18,.08))}
 .cra-peek-in img{width:100%;display:block}
 .cra-peek .report-sample{top:-14px;left:-6px;z-index:2}
@@ -332,7 +334,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 @media (max-width:900px){
   .tiles{grid-template-columns:repeat(2,1fr)}
   .ind-acc{flex-direction:column;height:auto;gap:10px;margin-top:32px}
-  .cra-peek{max-width:300px;margin:36px auto 8px}
+  .cra-peek{max-width:340px;margin:8px auto 0}
   .ind-acc .ip{flex:none;height:64px;transition:height .7s var(--ease)}
   .ind-acc .ip.open{flex:none;height:300px}
   .ind-acc .ip:not(.open) .cap{writing-mode:horizontal-tb;transform:none;top:auto;right:0;bottom:0;padding:0 18px;height:100%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(18,18,18,.78),rgba(18,18,18,.25))}
@@ -501,29 +503,15 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
         <li>Your report builds instantly.</li>
         <li>A GMG Savings team leader walks you through every number.</li>
       </ul>
-      <div class="cra-peek" id="craPeek">
-        <div class="cra-peek-in">
-          <img src="assets/cra-report-still.webp" alt="Sample Cash Recovery Analysis report showing an estimated $412,600 in cash recovery" loading="lazy">
-          <span class="cra-peek-dot" aria-hidden="true"><i></i></span>
-        </div>
-        <span class="report-sample">Sample report</span>
-      </div>
+      <a class="btn cra-cta rv" id="craCta" href="#">Get My Free Cash Recovery Analysis</a>
     </div>
-    <form class="form rv" id="craForm" novalidate>
-      <h3>Tell us about your business</h3>
-      <p class="micro2">Preview of the live calculator. <span class="tag-n" title="On the live page this is the real calculator component">Mock form</span></p>
-      <div class="fgrid">
-        <div class="field full"><label for="f-ind">Industry</label>
-          <select id="f-ind" required><option value="">Select your industry</option><option>Hotel</option><option>Manufacturing</option><option>Restaurant</option><option>Auto Dealership</option><option>Software/IT</option><option>BioTech/BioMed</option><option>Funeral Home</option><option>Accounting/CPA</option><option>Grocery Store</option><option>Architectural/Engineering</option><option>Medical</option><option>Commercial Contractor</option><option>Salon/Spa</option><option>Staffing Company</option><option>Other</option></select></div>
-        <div class="field"><label for="f-emp"># of Employees</label><input id="f-emp" type="number" min="0" inputmode="numeric" placeholder="e.g. 40"></div>
-        <div class="field"><label for="f-bld"># of Buildings</label><input id="f-bld" type="number" min="0" inputmode="numeric" placeholder="e.g. 1"></div>
-        <div class="field full"><span class="lbl" id="own-l">Do you own your building?</span><div class="chips" role="group" aria-labelledby="own-l"><button type="button" class="chip" aria-pressed="false">Yes</button><button type="button" class="chip" aria-pressed="false">No</button></div></div>
-        <div class="field"><label for="f-fn">First name</label><input id="f-fn" type="text" autocomplete="given-name"></div>
-        <div class="field"><label for="f-em">Email</label><input id="f-em" type="email" autocomplete="email"></div>
+    <div class="cra-peek" id="craPeek">
+      <div class="cra-peek-in">
+        <img src="assets/cra-report-still.webp" alt="Sample Cash Recovery Analysis report showing an estimated $412,600 in cash recovery" loading="lazy">
+        <span class="cra-peek-dot" aria-hidden="true"><i></i></span>
       </div>
-      <button class="btn" type="submit">Get My Free Cash Recovery Analysis</button>
-      <p class="prev">This preview doesn't send anything.</p>
-    </form>
+      <span class="report-sample">Sample report</span>
+    </div>
   </div>
 </section>
 
@@ -681,7 +669,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 
 <div class="end-pad" aria-hidden="true"></div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">Preview only — nothing was submitted.</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Preview only. On the live page this button opens the calculator.</div>
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
@@ -721,8 +709,7 @@ openPanel($('.ip.open', indAcc));
 /* toast + form (work without GSAP too) */
 var toast = $('#toast'), tT;
 function showToast(){ toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(function(){ toast.classList.remove('on'); }, 3800); }
-$('#craForm').addEventListener('submit', function(e){ e.preventDefault(); showToast(); });
-$$('.chip').forEach(function(c){ c.addEventListener('click', function(){ $$('.chip').forEach(function(o){ o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); }); }); });
+$('#craCta').addEventListener('click', function(e){ e.preventDefault(); showToast(); });
 
 /* testimonials slider */
 var slides = $$('#slides .slide'), dots = $$('#dots button'), cur = 0, sT;
