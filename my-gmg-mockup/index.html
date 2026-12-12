@@ -88,6 +88,12 @@
 #mg .free-only{display:none}
 #mg .is-free .free-only{display:inline-block}
 #mg .is-prem .have{color:var(--ok)}
+#mg .is-prem .side.mine{display:none}
+#mg .is-prem .vs{grid-template-columns:1fr}
+#mg .is-prem .side.p{border:1px solid var(--line)}
+#mg .is-prem .fr{display:none}
+#mg .pr{display:none}
+#mg .is-prem .pr{display:inline}
 </style>
 </head>
 <body style="margin:0">
@@ -145,7 +151,7 @@
     <section class="card" id="send">
       <div class="eb">Send something</div>
       <h2>Email to a restaurant owner about the tip credit</h2>
-      <p class="sub">Same message, two versions. <span class="free-only">You can send the left one today.</span></p>
+      <p class="sub"><span class="fr">Same message, two versions. You can send the left one today.</span><span class="pr">Personalized with your name and your branded links.</span></p>
       <div class="vs">
         <div class="side mine">
           <div class="lab">Your version <span class="badge free">Free</span></div>
@@ -158,7 +164,7 @@
           <div class="act"><a class="btn ghost" href="#">Copy</a><a class="btn ghost" href="#">Send</a></div>
         </div>
         <div class="side p">
-          <div class="lab">Premium version <span class="badge prem">Premium</span></div>
+          <div class="lab"><span class="fr">Premium version</span><span class="pr">Your email, ready to send</span> <span class="badge prem">Premium</span></div>
           <div class="mail html">
             <div class="hero">Your tips are hiding a tax credit</div>
             <div class="bd"><p>Hi Maria, restaurants like yours often leave this credit on the table. See what yours could be in 60 seconds.</p><span class="cta">See my analysis</span></div>
@@ -179,7 +185,7 @@
           <div class="site basic"><div class="bar"></div><div class="in"><b style="color:var(--ink)">GMG Savings</b><br>Business tax credit calculator<div class="calc">Calculator</div></div></div>
         </div>
         <div class="side p">
-          <div class="lab">Your Premium site, built and waiting <span class="badge prem">Premium</span></div>
+          <div class="lab"><span class="fr">Your Premium site, built and waiting</span><span class="pr">Your site</span> <span class="badge prem">Premium</span></div>
           <div class="site full"><div class="bar"></div><div class="top"><b>Sam Carter · Business Advisor</b>Helping owners find money they're owed</div><div class="tiles"><div>Cost Seg</div><div>R&amp;D</div><div>Tip Credit</div><div>WOTC</div><div>Industries</div><div>About Sam</div></div><div class="book">Book a call with Sam</div></div>
           <div class="ribbon"></div>
         </div>
