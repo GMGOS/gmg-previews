@@ -153,6 +153,7 @@ canvas.haze{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .field label,.form label.lb{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:14px;display:block;margin-bottom:6px}
 .fake{width:100%;height:56px;border:2.5px solid var(--ink);border-radius:12px;padding:0 16px;font:500 17px Barlow;background:#fff;display:flex;align-items:center;justify-content:space-between;color:#777}
 .fake .caret{font-size:20px;color:#111}
+select.fake.sel{appearance:none;-webkit-appearance:none;color:#111;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23111' stroke-width='2.4' fill='none'/%3E%3C/svg%3E") no-repeat right 18px center}
 .photo{position:relative;border-radius:30px;overflow:hidden;background:#222}
 .photo img{width:100%;height:100%;object-fit:cover;will-change:transform}
 .tag-ai{position:absolute;top:14px;right:14px;z-index:3;background:rgba(0,0,0,.65);color:#fff;font:700 11px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;padding:4px 8px;border-radius:4px;pointer-events:none}
@@ -399,7 +400,7 @@ footer .legal{border-top:1px solid #333;margin-top:56px;padding-top:24px;font-si
       <p style="margin-top:8px;font-weight:700" data-reveal>Residential welcome. Always.</p>
       <p style="margin-top:8px;color:#222" data-reveal>Pick your dumpster. Book online. Pay online with Square.</p>
       <div style="margin:28px 0 8px" class="stickers"><span class="sticker">For homes and job sites</span><span class="sticker">Book and pay online</span><span class="sticker">Pink. Easy to spot.</span></div>
-      <div class="field" style="max-width:520px;margin:10px 0 22px" data-reveal><label>Size</label><div class="fake" aria-disabled="true"><span class="ph">[DUMPSTER SIZES]</span><span class="caret">▾</span></div></div>
+      <div class="field" style="max-width:520px;margin:10px 0 22px" data-reveal><label>Size</label><select class="fake sel"><option value="">Choose a size</option><option>15-yard roll-off</option><option>20-yard roll-off</option><option>7-yard dump trailer</option></select></div>
       <p class="disc" style="margin-bottom:28px;opacity:1" data-reveal>Need it fast? Same-day delivery may be possible. It depends on location and availability.</p>
       <div data-reveal style="display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px"><a class="pill fill-black" href="#">Book a Dumpster <span class="arr">→</span></a><a class="txtlink" href="#">See how rentals work <span class="arr">→</span></a></div>
     </div>
@@ -494,7 +495,7 @@ footer .legal{border-top:1px solid #333;margin-top:56px;padding-top:24px;font-si
         <div><label class="lb" for="f-date">Preferred date</label><input class="inp" id="f-date" name="date" type="date"></div>
       </div>
       <div class="row2" data-reveal>
-        <div class="field"><label>Dumpster size</label><div class="fake" aria-disabled="true"><span class="ph">[DUMPSTER SIZES]</span><span class="caret">▾</span></div></div>
+        <div class="field"><label>Dumpster size</label><select class="fake sel"><option value="">Choose a size</option><option>15-yard roll-off</option><option>20-yard roll-off</option><option>7-yard dump trailer</option></select></div>
         <div class="field"><label>What's going in the dumpster?</label><div class="fake" aria-disabled="true"><span class="ph">[ACCEPTED / BANNED ITEMS]</span><span class="caret">▾</span></div></div>
       </div>
       <div data-reveal><label class="lb" for="f-job">Tell us about the job</label><textarea class="inp" id="f-job" name="job"></textarea></div>
@@ -515,7 +516,7 @@ footer .legal{border-top:1px solid #333;margin-top:56px;padding-top:24px;font-si
       <div>
         <div class="hl"><span class="disp fit" data-max="200"><span class="fit-in">SERVING YOUR AREA.</span></span></div>
         <p style="font-size:clamp(19px,1.6vw,22px);margin:18px 0 10px" data-reveal>Genesee, Livingston, Lapeer and Shiawassee counties. About 30–40 minutes around Flint.</p>
-        <p data-reveal><span class="ph">[PJ TO CONFIRM AREA]</span></p>
+        
       </div>
       <div class="cmap" aria-hidden="true">
         <svg viewBox="-20 -20 533 680">
@@ -557,8 +558,8 @@ footer .legal{border-top:1px solid #333;margin-top:56px;padding-top:24px;font-si
   <div class="wrap"><div class="fgrid">
     <div data-reveal><img src="assets/logo.webp" alt="Dump Daddy Services logo" style="width:300px" loading="lazy"><p style="margin-top:22px;font-size:18px;font-weight:600">Dump Daddy Services. Pink dumpsters. Heavy-duty hustle.</p><p style="margin-top:8px;color:#ccc">A Big Daddy Services brand. <span class="ph">[CONFIRM LEGAL LINE]</span></p></div>
     <div data-reveal><h4>Where</h4><p>Serving Genesee, Livingston, Lapeer and Shiawassee counties, about 30–40 minutes around Flint.</p><p style="margin-top:14px;color:#ccc;font-size:15px">Snow removal, lawn care and renovations are for commercial and HOA properties only. Dumpsters are for everyone.</p></div>
-    <div data-reveal><h4>Contact</h4><p style="line-height:2.2"><span class="ph">[PHONE]</span><br><span class="ph">[ADDRESS]</span><br><span class="ph">[DOMAIN]</span></p><h4 style="margin-top:24px">Links</h4><ul><li><a href="#dumpsters">Dumpsters</a></li><li><a href="#quote">Get a Quote</a></li><li><a href="#">Pay with Square</a></li></ul></div>
-  </div><div class="legal"><span>© <span class="ph">[YEAR]</span> Dump Daddy Services.</span><span>Draft mockup</span></div></div>
+    <div data-reveal><h4>Contact</h4><p style="line-height:2.2"><a href="tel:+18102140034">(810) 214-0034</a><br>2370 S Linden Rd, Flint, MI 48532<br><a href="https://bigdaddyserv.com">bigdaddyserv.com</a></p><h4 style="margin-top:24px">Links</h4><ul><li><a href="#dumpsters">Dumpsters</a></li><li><a href="#quote">Get a Quote</a></li><li><a href="#">Pay with Square</a></li></ul></div>
+  </div><div class="legal"><span>© 2026 Dump Daddy Services.</span><span>Draft mockup</span></div></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><b>Preview only</b><span>This form doesn't send anywhere yet. Nothing was submitted.</span></div>
