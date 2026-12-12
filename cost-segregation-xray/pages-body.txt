@@ -1,0 +1,846 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== GMG Pages: everything below is scoped to #csx ===== */
+#csx{display:block;position:relative;text-align:left;-webkit-text-size-adjust:100%}
+#csx *:not(:where(.csx-calc *))::before,#csx *:not(:where(.csx-calc *))::after{box-sizing:border-box}
+#csx h1:not(:where(.csx-calc *)),#csx h2:not(:where(.csx-calc *)),#csx h3:not(:where(.csx-calc *)),#csx h4:not(:where(.csx-calc *)),#csx h5:not(:where(.csx-calc *)),#csx h6:not(:where(.csx-calc *)){font-family:inherit;color:inherit;margin:0}
+#csx p:not(:where(.csx-calc *)),#csx ul:not(:where(.csx-calc *)),#csx ol:not(:where(.csx-calc *)),#csx figure:not(:where(.csx-calc *)),#csx blockquote:not(:where(.csx-calc *)),#csx q:not(:where(.csx-calc *)){margin:0}
+#csx a:hover:not(:where(.csx-calc *)),#csx a:focus:not(:where(.csx-calc *)),#csx a:active:not(:where(.csx-calc *)){text-decoration:none}
+#csx a:focus:not(:where(.csx-calc *)),#csx button:focus:not(:where(.csx-calc *)),#csx summary:focus:not(:where(.csx-calc *)){outline:0}
+#csx .btn:not(:where(.csx-calc *)){white-space:normal;vertical-align:middle;margin-bottom:0;background-image:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;box-shadow:none}
+#csx .btn:hover:not(:where(.csx-calc *)),#csx .btn:focus:not(:where(.csx-calc *)){color:#fff;text-decoration:none}
+#csx .btn:focus:not(:where(.csx-calc *)),#csx .btn:active:focus:not(:where(.csx-calc *)){outline:0;outline-offset:0}
+#csx .btn:active:not(:where(.csx-calc *)){box-shadow:none;background-image:none}
+#csx img:not(:where(.csx-calc *)){vertical-align:middle;border:0}
+#csx svg:not(:where(.csx-calc *)){vertical-align:middle}
+#csx .lead:not(:where(.csx-calc *)){margin-bottom:0}
+#csx{--red:#D43840;--red-h:#A82C32;--ink:#121212;--ink2:#262626;--ink3:#454444;
+  --mute:#5f5f5f;--line:#e7e7e7;--soft:#f6f6f6;--white:#fff;
+  --ease:cubic-bezier(.22,.61,.36,1);--hdr:0px;}
+#csx *:not(:where(.csx-calc *)){box-sizing:border-box;margin:0;padding:0}
+#csx{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#csx img:not(:where(.csx-calc *)){display:block;max-width:100%}
+#csx a:not(:where(.csx-calc *)){color:inherit;text-decoration:none}
+#csx button:not(:where(.csx-calc *)),#csx input:not(:where(.csx-calc *)),#csx select:not(:where(.csx-calc *)){font:inherit;color:inherit}
+#csx .wrap:not(:where(.csx-calc *)){max-width:1200px;margin:0 auto;padding:0 32px}
+#csx .eyebrow:not(:where(.csx-calc *)){font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:10px}
+#csx .eyebrow:not(:where(.csx-calc *))::before{content:"";width:22px;height:2px;background:var(--red);display:inline-block}
+#csx h1:not(:where(.csx-calc *)),#csx h2:not(:where(.csx-calc *)),#csx h3:not(:where(.csx-calc *)){letter-spacing:-.03em;line-height:1.04}
+#csx h2:not(:where(.csx-calc *)){font-size:clamp(32px,4vw,52px);font-weight:900}
+#csx h3:not(:where(.csx-calc *)){font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+#csx .lead:not(:where(.csx-calc *)){font-size:19px;color:var(--ink3);font-weight:400;line-height:1.6}
+#csx .btn:not(:where(.csx-calc *)){display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:16px 26px;border-radius:4px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);text-align:center;line-height:1.2}
+#csx .btn:hover:not(:where(.csx-calc *)){background:var(--red-h);border-color:var(--red-h)}
+#csx .btn:active:not(:where(.csx-calc *)){transform:translateY(1px)}
+#csx .btn.ghost:not(:where(.csx-calc *)){background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+#csx .btn.ghost:hover:not(:where(.csx-calc *)){background:#fff;color:var(--ink);border-color:#fff}
+#csx .btn.ghost-dark:not(:where(.csx-calc *)){background:transparent;color:var(--ink);border-color:var(--ink)}
+#csx .btn.ghost-dark:hover:not(:where(.csx-calc *)){background:var(--ink);color:#fff}
+#csx .btn:focus-visible:not(:where(.csx-calc *)),#csx a:focus-visible:not(:where(.csx-calc *)),#csx summary:focus-visible:not(:where(.csx-calc *)){outline:3px solid #f2b705;outline-offset:2px}
+#csx .tag-n:not(:where(.csx-calc *)){display:inline-block;vertical-align:middle;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#d9d9d9;color:#333;padding:2px 6px;border-radius:3px;line-height:1.4;margin-left:6px;white-space:nowrap}
+#csx .xray:not(:where(.csx-calc *)){position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#141518;color:#fff}
+#csx .xr-par:not(:where(.csx-calc *)),#csx .xr-push:not(:where(.csx-calc *)),#csx .xr-zoom:not(:where(.csx-calc *)){position:absolute;inset:0;will-change:transform}
+#csx .xr-stage:not(:where(.csx-calc *)){position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%)}
+#csx .xr-stage img:not(:where(.csx-calc *)){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#csx .xr-bp:not(:where(.csx-calc *)){clip-path:inset(0 0 0 0)}
+#csx .xray .xr-bp:not(:where(.csx-calc *)),#csx .xray .xr-scan:not(:where(.csx-calc *)){display:none}
+#csx.m-full .xray .xr-bp:not(:where(.csx-calc *)),#csx.m-full .xray .xr-scan:not(:where(.csx-calc *)){display:block}
+#csx .xr-scan:not(:where(.csx-calc *)){position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--red);box-shadow:0 0 18px 2px rgba(212,56,64,.75);opacity:0;pointer-events:none}
+#csx .xr-scan:not(:where(.csx-calc *))::before{content:"";position:absolute;right:2px;top:0;bottom:0;width:180px;background:linear-gradient(90deg,rgba(212,56,64,0),rgba(212,56,64,.16))}
+#csx .xr-scrim:not(:where(.csx-calc *)){position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,14,18,.72) 0%,rgba(12,14,18,.42) 34%,rgba(12,14,18,0) 58%)}
+#csx .xr-scrim-b:not(:where(.csx-calc *)){position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;background:linear-gradient(180deg,rgba(12,14,18,0),rgba(12,14,18,.7));opacity:0}
+#csx .hs:not(:where(.csx-calc *)){position:absolute;width:0;height:0;opacity:0}
+#csx .hs-dot:not(:where(.csx-calc *)){position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--red);border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+#csx .hs-ring:not(:where(.csx-calc *)){position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2px solid var(--red);animation:csx-ring 2.6s var(--ease) infinite}
+@keyframes csx-ring{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}
+#csx .hs-pill:not(:where(.csx-calc *)){position:absolute;left:22px;top:-15px;white-space:nowrap;font-size:13px;font-weight:600;background:rgba(18,18,18,.86);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:5px 10px;opacity:0;color:#fff}
+#csx .hs-pill b:not(:where(.csx-calc *)){font-weight:800;color:#fff;margin-right:6px}
+#csx .hs-pill em:not(:where(.csx-calc *)){font-style:normal;color:#ff8a90;font-weight:800}
+#csx .hero-copy:not(:where(.csx-calc *)){position:absolute;left:0;right:0;top:50%;transform:translateY(-44%);z-index:3}
+#csx .hero-copy .in:not(:where(.csx-calc *)){max-width:1280px;margin:0 auto;padding:0 56px}
+#csx .hero-copy .hbox:not(:where(.csx-calc *)){max-width:640px}
+#csx .hero-copy .eyebrow:not(:where(.csx-calc *)){color:#fff}
+#csx .hero-copy h1:not(:where(.csx-calc *)){font-size:clamp(46px,6.1vw,96px);font-weight:900;letter-spacing:-.04em;line-height:.98;margin:18px 0 22px}
+#csx .ln:not(:where(.csx-calc *)){display:block;overflow:hidden;padding-bottom:.06em}
+#csx .ln>span:not(:where(.csx-calc *)){display:block}
+#csx .hero-copy .sub:not(:where(.csx-calc *)){font-size:19px;line-height:1.6;color:rgba(255,255,255,.9);max-width:560px;font-weight:400}
+#csx .ctas:not(:where(.csx-calc *)){display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+#csx .micro:not(:where(.csx-calc *)){margin-top:16px;font-size:13px;color:rgba(255,255,255,.78);font-weight:500}
+#csx .scroll-cue:not(:where(.csx-calc *)){position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3}
+#csx .scroll-cue i:not(:where(.csx-calc *)){width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,0));animation:csx-cue 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes csx-cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+#csx .xr-copy:not(:where(.csx-calc *)),#csx .xr-cards:not(:where(.csx-calc *)),#csx .xr-close:not(:where(.csx-calc *)){display:none}
+#csx.m-full .xr-copy:not(:where(.csx-calc *)){display:block;position:absolute;left:0;right:0;top:calc(var(--hdr) + 44px);z-index:3;opacity:0}
+#csx .xr-copy .in:not(:where(.csx-calc *)){max-width:1280px;margin:0 auto;padding:0 56px}
+#csx .xr-copy h2:not(:where(.csx-calc *)){font-size:clamp(34px,3.4vw,52px);max-width:560px;color:#fff;margin-top:14px}
+#csx .xr-copy .eyebrow:not(:where(.csx-calc *)){color:#fff}
+#csx .xr-copy p:not(:where(.csx-calc *)){margin-top:18px;max-width:470px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.88)}
+#csx.m-full .xr-cards:not(:where(.csx-calc *)){display:block;position:absolute;inset:0;z-index:4;pointer-events:none}
+#csx .xr-card:not(:where(.csx-calc *)){position:absolute;left:0;top:0;width:340px;display:flex;gap:14px;align-items:center;background:#fff;color:var(--ink);border-radius:8px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.45);opacity:0}
+#csx .xr-card img:not(:where(.csx-calc *)){width:112px;height:84px;object-fit:cover;border-radius:5px;flex:none}
+#csx .xr-card .n:not(:where(.csx-calc *)){font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+#csx .xr-card h3:not(:where(.csx-calc *)){font-size:16px;margin:2px 0 4px}
+#csx .xr-card .yr:not(:where(.csx-calc *)){font-size:13px;font-weight:800;color:var(--red)}
+#csx.m-full .xr-close:not(:where(.csx-calc *)){display:block;position:absolute;left:0;right:0;bottom:44px;z-index:3}
+#csx .xr-close .in:not(:where(.csx-calc *)){max-width:1280px;margin:0 auto;padding:0 56px}
+#csx .xr-close p:not(:where(.csx-calc *)){font-size:clamp(26px,2.5vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.15;color:#fff;opacity:0}
+#csx .xr-close p span:not(:where(.csx-calc *)){color:#ff6b72}
+#csx .xrs:not(:where(.csx-calc *)){padding:88px 0;background:#141518;color:#fff}
+#csx.m-full .xrs:not(:where(.csx-calc *)){display:none}
+#csx .xrs .eyebrow:not(:where(.csx-calc *)){color:#fff}
+#csx .xrs h2:not(:where(.csx-calc *)){color:#fff;margin-top:14px;max-width:760px}
+#csx .xrs .lead:not(:where(.csx-calc *)){color:rgba(255,255,255,.86);margin-top:18px;max-width:720px}
+#csx .xrs-fig:not(:where(.csx-calc *)){position:relative;margin-top:40px;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#141518}
+#csx .xrs-fig img:not(:where(.csx-calc *)){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#csx .xrs-fig .hs:not(:where(.csx-calc *)){opacity:1}
+#csx .xrs-fig .hs-pill:not(:where(.csx-calc *)){display:none}
+#csx .xrs-list:not(:where(.csx-calc *)){display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+#csx .xrs-list .xr-card:not(:where(.csx-calc *)){position:static;width:auto;opacity:1;box-shadow:none;flex-direction:column;align-items:flex-start}
+#csx .xrs-list .xr-card img:not(:where(.csx-calc *)){width:100%;height:auto;aspect-ratio:4/3}
+#csx .xrs-close:not(:where(.csx-calc *)){margin-top:36px;font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15}
+#csx .xrs-close span:not(:where(.csx-calc *)){color:#ff6b72}
+#csx .stats:not(:where(.csx-calc *)){background:var(--ink);color:#fff;padding:72px 0}
+#csx .stats .grid:not(:where(.csx-calc *)){display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+#csx .stat:not(:where(.csx-calc *)){border-left:1px solid rgba(255,255,255,.14);padding-left:24px}
+#csx .stat .k:not(:where(.csx-calc *)){font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+#csx .stat .v:not(:where(.csx-calc *)){font-size:clamp(40px,4.4vw,60px);font-weight:900;letter-spacing:-.04em;color:var(--red);line-height:1.05;margin:6px 0 6px;font-variant-numeric:tabular-nums}
+#csx .stat .v svg:not(:where(.csx-calc *)){height:.9em;width:auto;vertical-align:-.08em}
+#csx .stat .d:not(:where(.csx-calc *)){font-size:15px;color:rgba(255,255,255,.82);font-weight:500}
+#csx .sec:not(:where(.csx-calc *)){padding:112px 0}
+#csx .sec-head:not(:where(.csx-calc *)){max-width:780px}
+#csx .sec-head h2:not(:where(.csx-calc *)){margin-top:16px}
+#csx .sec-head .lead:not(:where(.csx-calc *)){margin-top:18px}
+#csx .ind-acc:not(:where(.csx-calc *)){display:flex;gap:12px;height:clamp(420px,34vw,540px);margin-top:48px}
+#csx .ind-acc .ip:not(:where(.csx-calc *)){flex:1;min-width:0;border-radius:8px;overflow:hidden;position:relative;background:#222;cursor:pointer;isolation:isolate;transition:flex .85s var(--ease)}
+#csx .ind-acc .ip img:not(:where(.csx-calc *)){width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.05) brightness(.96);transform:scale(1.15);transition:transform 1.2s var(--ease)}
+#csx .ind-acc .ip:not(:where(.csx-calc *))::before{content:"";position:absolute;inset:0;background:#33465e;mix-blend-mode:soft-light;opacity:.55;z-index:1;pointer-events:none}
+#csx .ind-acc .ip.open:not(:where(.csx-calc *)){flex:4.2}
+#csx .ind-acc .ip.open img:not(:where(.csx-calc *)){transform:scale(1)}
+#csx .ind-acc .ip:focus-visible:not(:where(.csx-calc *)){outline:3px solid var(--red);outline-offset:3px}
+#csx .ind-acc .cap:not(:where(.csx-calc *)){position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px;background:linear-gradient(transparent,rgba(18,18,18,.85));color:#fff}
+#csx .ind-acc .disp:not(:where(.csx-calc *)){font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+#csx .ind-acc .ip:not(.open) .cap:not(:where(.csx-calc *)){top:0;right:auto;padding:20px 14px;background:linear-gradient(90deg,rgba(18,18,18,.72),transparent);writing-mode:vertical-rl;transform:rotate(180deg)}
+#csx .ind-acc .ip:not(.open) .disp:not(:where(.csx-calc *)){font-size:18px}
+#csx .ind-acc .ip:not(.open) .cap:not(:where(.csx-calc *)){background:none}
+#csx .ind-acc .ip:not(:where(.csx-calc *))::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,18,18,.7),rgba(18,18,18,.2));opacity:0;transition:opacity .6s}
+#csx .ind-acc .ip:not(.open):not(:where(.csx-calc *))::after{opacity:1}
+#csx .note:not(:where(.csx-calc *)){margin-top:28px;font-size:16px;color:var(--ink3);display:flex;gap:12px;align-items:flex-start;font-weight:500}
+#csx .note:not(:where(.csx-calc *))::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--red)}
+#csx .who4:not(:where(.csx-calc *)){background:var(--soft)}
+#csx .who-grid:not(:where(.csx-calc *)){display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+#csx .who-img:not(:where(.csx-calc *)){border-radius:8px;overflow:hidden;aspect-ratio:4/5;position:relative}
+#csx .who-img img:not(:where(.csx-calc *)){width:100%;height:115%;object-fit:cover;position:absolute;top:-7.5%}
+#csx .who-grid h2:not(:where(.csx-calc *)){margin-top:16px}
+#csx .who-cards:not(:where(.csx-calc *)){display:grid;gap:16px;margin-top:32px}
+#csx .who-card:not(:where(.csx-calc *)){background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;padding:24px 26px}
+#csx .who-card .k:not(:where(.csx-calc *)){font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#csx .who-card p:not(:where(.csx-calc *)){margin-top:8px;color:var(--ink3);font-size:17px}
+#csx .qpp:not(:where(.csx-calc *)){position:relative;overflow:hidden;padding:120px 0;background:#1a1a1a}
+#csx .qpp-bg:not(:where(.csx-calc *)){position:absolute;left:0;right:0;top:-12%;height:124%}
+#csx .qpp-bg img:not(:where(.csx-calc *)){width:100%;height:100%;object-fit:cover}
+#csx .qpp:not(:where(.csx-calc *))::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,18,.55) 0%,rgba(18,18,18,.15) 60%,rgba(18,18,18,0))}
+#csx .qpp .wrap:not(:where(.csx-calc *)){position:relative;z-index:2}
+#csx .qpp-card:not(:where(.csx-calc *)){background:#fff;border-radius:8px;padding:44px;max-width:600px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#csx .qpp-card h2:not(:where(.csx-calc *)){font-size:clamp(30px,3.2vw,44px);margin-top:16px}
+#csx .qpp-card p:not(:where(.csx-calc *)){margin-top:16px;color:var(--ink3);font-size:16px}
+#csx .bars:not(:where(.csx-calc *)){margin-top:26px;display:grid;gap:14px}
+#csx .bar-row:not(:where(.csx-calc *)){display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center}
+#csx .bar-row .lab:not(:where(.csx-calc *)){font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+#csx .track:not(:where(.csx-calc *)){position:relative;height:22px;border-radius:3px;background:#efefef;overflow:hidden}
+#csx .track.seg:not(:where(.csx-calc *)){background:repeating-linear-gradient(90deg,#e6e6e6 0,#e6e6e6 calc(100%/39 - 2px),#fff calc(100%/39 - 2px),#fff calc(100%/39))}
+#csx .fill:not(:where(.csx-calc *)){position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:3px}
+#csx .fill.one:not(:where(.csx-calc *)){width:calc(100%/39 - 2px)}
+#csx .fill.all:not(:where(.csx-calc *)){width:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+#csx .cap:not(:where(.csx-calc *)){font-size:12px;color:var(--mute);margin-top:4px}
+#csx .fine:not(:where(.csx-calc *)){font-size:13px!important;color:var(--mute)!important;border-top:1px solid var(--line);padding-top:14px;margin-top:22px!important}
+#csx .qpp-card .btn:not(:where(.csx-calc *)){margin-top:24px}
+#csx .how:not(:where(.csx-calc *)){background:var(--soft)}
+#csx .how-grid:not(:where(.csx-calc *)){display:grid;grid-template-columns:1fr 1.08fr;gap:64px;align-items:start;margin-top:48px}
+#csx .steps:not(:where(.csx-calc *)){display:grid;gap:30px}
+#csx .step:not(:where(.csx-calc *)){display:grid;grid-template-columns:48px 1fr;gap:18px}
+#csx .step .num:not(:where(.csx-calc *)){width:48px;height:48px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px;background:#fff}
+#csx .step p:not(:where(.csx-calc *)){color:var(--ink3);margin-top:6px;font-size:16px}
+#csx .steps .btn:not(:where(.csx-calc *)){justify-self:start;margin-top:6px}
+#csx .report-gif:not(:where(.csx-calc *)){position:relative}
+#csx .report-gif img:not(:where(.csx-calc *)){width:100%;display:block}
+#csx .report-sample:not(:where(.csx-calc *)){position:absolute;top:6px;left:6px;background:rgba(18,18,18,.85);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
+#csx .res-grid:not(:where(.csx-calc *)){display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+#csx .res:not(:where(.csx-calc *)){border:1px solid var(--line);border-radius:8px;padding:30px;background:#fff;position:relative;overflow:hidden}
+#csx .res:not(:where(.csx-calc *))::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--red)}
+#csx .res .k:not(:where(.csx-calc *)){font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+#csx .res .v:not(:where(.csx-calc *)){font-size:56px;font-weight:900;letter-spacing:-.04em;color:var(--red);line-height:1;margin:14px 0 10px}
+#csx .res p:not(:where(.csx-calc *)){color:var(--ink3);font-size:16px}
+#csx .tst:not(:where(.csx-calc *)){padding:0 0 112px}
+#csx .tst-box:not(:where(.csx-calc *)){position:relative;background:var(--soft);border-radius:8px;padding:56px 64px;min-height:300px}
+#csx .tst-mark:not(:where(.csx-calc *)){font-size:120px;line-height:.6;font-weight:900;color:var(--red);height:48px}
+#csx .slides:not(:where(.csx-calc *)){display:grid}
+#csx .slide:not(:where(.csx-calc *)){grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+#csx .slide.on:not(:where(.csx-calc *)){opacity:1;visibility:visible}
+#csx .slide q:not(:where(.csx-calc *)){display:block;font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.3;quotes:none;max-width:900px}
+#csx .slide .who:not(:where(.csx-calc *)){margin-top:20px;font-size:14px;color:var(--mute);font-weight:600}
+#csx .slide .who b:not(:where(.csx-calc *)){color:var(--ink)}
+#csx .dots:not(:where(.csx-calc *)){display:flex;gap:10px;margin-top:22px}
+#csx .dots button:not(:where(.csx-calc *)){width:28px;height:4px;border:0;border-radius:2px;background:#d5d5d5;cursor:pointer;padding:0}
+#csx .dots button.on:not(:where(.csx-calc *)){background:var(--red)}
+#csx .obj:not(:where(.csx-calc *)){background:#fff;padding-top:0}
+#csx .obj-grid:not(:where(.csx-calc *)){display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+#csx .acc:not(:where(.csx-calc *)){border-top:1px solid var(--line)}
+#csx .acc details:not(:where(.csx-calc *)){border-bottom:1px solid var(--line)}
+#csx .acc summary:not(:where(.csx-calc *)){list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:19px;font-weight:800;letter-spacing:-.01em;position:relative}
+#csx .acc summary:not(:where(.csx-calc *))::-webkit-details-marker{display:none}
+#csx .acc summary:not(:where(.csx-calc *))::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:translateY(-70%) rotate(45deg);transition:transform .3s var(--ease)}
+#csx .acc details.csx-open summary:not(:where(.csx-calc *))::after{transform:translateY(-30%) rotate(-135deg)}
+#csx .acc p:not(:where(.csx-calc *)){padding:0 0 22px;color:var(--ink3);font-size:16px;max-width:560px}
+#csx .final:not(:where(.csx-calc *)){position:relative;background:var(--ink);color:#fff;padding:130px 0;overflow:hidden;text-align:center}
+#csx .final:not(:where(.csx-calc *))::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(212,56,64,.22),rgba(212,56,64,0) 45%),linear-gradient(90deg,#121212 0%,#262626 55%,#3a3939 100%)}
+#csx .final svg.bp:not(:where(.csx-calc *)){position:absolute;left:50%;bottom:0;width:max(1400px,110%);transform:translateX(-50%);opacity:.2;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 75%);mask-image:linear-gradient(180deg,transparent 30%,#000 75%)}
+#csx .final svg.bp path:not(:where(.csx-calc *)),#csx .final svg.bp line:not(:where(.csx-calc *)),#csx .final svg.bp rect:not(:where(.csx-calc *)){fill:none;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}
+#csx .final svg.bp .r:not(:where(.csx-calc *)){stroke:var(--red);stroke-width:1.6}
+#csx .final .wrap:not(:where(.csx-calc *)){position:relative;z-index:2}
+#csx .final h2:not(:where(.csx-calc *)){color:#fff;max-width:860px;margin:16px auto 0;font-size:clamp(34px,4.4vw,60px)}
+#csx .final .eyebrow:not(:where(.csx-calc *)){color:#fff}
+#csx .final .eyebrow:not(:where(.csx-calc *))::before{background:var(--red)}
+#csx .final .sub:not(:where(.csx-calc *)){margin:20px auto 0;color:rgba(255,255,255,.85);font-size:19px;max-width:600px}
+#csx .final .ctas:not(:where(.csx-calc *)){justify-content:center}
+#csx .ps:not(:where(.csx-calc *)){margin-top:30px;font-size:15px;color:rgba(255,255,255,.75)}
+#csx .ps b:not(:where(.csx-calc *)){color:#fff}
+#csx .cra:not(:where(.csx-calc *)){background:var(--soft)}
+#csx .cra-grid:not(:where(.csx-calc *)){display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+#csx .cra-side .lead:not(:where(.csx-calc *)){margin-top:16px}
+#csx .cra-grid:not(:where(.csx-calc *)){align-items:center}
+#csx .cra-side ul:not(:where(.csx-calc *)){list-style:none;margin-top:28px;display:grid;gap:14px}
+#csx .cra-side li:not(:where(.csx-calc *)){display:flex;gap:12px;font-weight:600;color:var(--ink2);font-size:16px}
+#csx .cra-side li:not(:where(.csx-calc *))::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+#csx .end-pad:not(:where(.csx-calc *)){height:40px;background:var(--ink)}
+@media (max-width:1100px){
+#csx .how-grid:not(:where(.csx-calc *)),#csx .obj-grid:not(:where(.csx-calc *)),#csx .cra-grid:not(:where(.csx-calc *)),#csx .who-grid:not(:where(.csx-calc *)){grid-template-columns:1fr;gap:40px}
+#csx .who-img:not(:where(.csx-calc *)){max-width:560px;aspect-ratio:16/12}
+#csx .acc:not(:where(.csx-calc *)){margin-top:0}
+}
+@media (max-width:900px){
+#csx .ind-acc:not(:where(.csx-calc *)){flex-direction:column;height:auto;gap:10px;margin-top:32px}
+#csx .ind-acc .ip:not(:where(.csx-calc *)){flex:none;height:64px;transition:height .7s var(--ease)}
+#csx .ind-acc .ip.open:not(:where(.csx-calc *)){flex:none;height:300px}
+#csx .ind-acc .ip:not(.open) .cap:not(:where(.csx-calc *)){writing-mode:horizontal-tb;transform:none;top:auto;right:0;bottom:0;padding:0 18px;height:100%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(18,18,18,.78),rgba(18,18,18,.25))}
+#csx .ind-acc .disp:not(:where(.csx-calc *)){font-size:22px;white-space:normal}
+#csx .ind-acc .ip:not(.open) .disp:not(:where(.csx-calc *)){font-size:17px}
+#csx .ind-acc .ip:not(:where(.csx-calc *))::after{display:none}
+#csx .stats .grid:not(:where(.csx-calc *)){grid-template-columns:repeat(2,1fr);row-gap:36px}
+#csx .res-grid:not(:where(.csx-calc *)){grid-template-columns:1fr}
+#csx .xrs-list:not(:where(.csx-calc *)){grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+#csx{font-size:16px}
+#csx .wrap:not(:where(.csx-calc *)){padding:0 18px}
+#csx .hero-copy:not(:where(.csx-calc *)){top:auto;bottom:0;transform:none;padding-bottom:40px}
+#csx .hero-copy .in:not(:where(.csx-calc *)){padding:0 18px}
+#csx .hero-copy h1:not(:where(.csx-calc *)){font-size:44px;margin:14px 0 16px}
+#csx .hero-copy .sub:not(:where(.csx-calc *)){font-size:16px}
+#csx .ctas:not(:where(.csx-calc *)){flex-direction:column;align-items:stretch;margin-top:24px}
+#csx .xr-stage:not(:where(.csx-calc *)){transform:translate(-58%,-50%)}
+#csx .xr-scrim:not(:where(.csx-calc *)){background:linear-gradient(180deg,rgba(12,14,18,.15) 0%,rgba(12,14,18,.35) 30%,rgba(12,14,18,.88) 62%,rgba(12,14,18,.95) 100%)}
+#csx .scroll-cue:not(:where(.csx-calc *)){display:none}
+#csx .xray:not(:where(.csx-calc *)){min-height:640px}
+#csx .sec:not(:where(.csx-calc *)){padding:76px 0}
+#csx .xrs:not(:where(.csx-calc *)){padding:72px 0}
+#csx .xrs-list:not(:where(.csx-calc *)){grid-template-columns:1fr}
+#csx .xrs-list .xr-card:not(:where(.csx-calc *)){flex-direction:row;align-items:center}
+#csx .xrs-list .xr-card img:not(:where(.csx-calc *)){width:104px;height:78px}
+#csx .hs-dot:not(:where(.csx-calc *)){left:-11px;top:-11px;width:22px;height:22px;font-size:11px}
+#csx .hs-ring:not(:where(.csx-calc *)){left:-11px;top:-11px;width:22px;height:22px}
+#csx .stat:not(:where(.csx-calc *)){padding-left:14px}
+#csx .qpp:not(:where(.csx-calc *)){padding:64px 0}
+#csx .qpp-card:not(:where(.csx-calc *)){padding:28px 22px}
+#csx .bar-row:not(:where(.csx-calc *)){grid-template-columns:70px 1fr;gap:10px}
+#csx .tst-box:not(:where(.csx-calc *)){padding:36px 22px 30px}
+#csx .final:not(:where(.csx-calc *)){padding:88px 0}
+#csx .res .v:not(:where(.csx-calc *)){font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){
+#csx .hs-ring:not(:where(.csx-calc *)),#csx .scroll-cue i:not(:where(.csx-calc *)){animation:none}
+#csx .slide:not(:where(.csx-calc *)),#csx .ind-acc .ip:not(:where(.csx-calc *)),#csx .ind-acc .ip img:not(:where(.csx-calc *)){transition:none}
+}
+
+#csx button:focus-visible:not(:where(.csx-calc *)),#csx .btn:focus-visible:not(:where(.csx-calc *)),#csx a:focus-visible:not(:where(.csx-calc *)),#csx summary:focus-visible:not(:where(.csx-calc *)){outline:3px solid #f2b705!important;outline-offset:2px}
+/* the real calculator sits in a clean card */
+#csx .cra-grid:not(:where(.csx-calc *)){align-items:start}
+#csx .csx-calc{background:#fff;border-radius:8px;padding:36px;box-shadow:0 24px 70px rgba(18,18,18,.12);border:1px solid var(--line);min-width:0;width:100%;
+  font-size:14px;line-height:1.428571429;color:#333;letter-spacing:normal;text-transform:none;font-weight:400;overflow-wrap:break-word}
+@media (max-width:640px){ #csx .csx-calc{padding:24px 18px} }
+</style>
+[component row-header-gmg-premium-clientfacing][component asset-sti-site-tracking]
+<div id="csx">
+<!-- 1 + 2. HERO that x-rays into the blueprint (pinned on desktop) -->
+<section class="xray" id="csx-xray" aria-label="Cost segregation">
+  <div class="xr-par"><div class="xr-push"><div class="xr-zoom">
+    <div class="xr-stage" id="csx-stage">
+      <img class="xr-photo" src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/hero-photo-2400.webp" srcset="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/hero-photo-1280.webp 1280w, https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/hero-photo-2400.webp 2400w" sizes="max(100vw,177.78vh)" alt="Modern two-story commercial building with a glass office front and parking lot at dusk" fetchpriority="high">
+      <img class="xr-bp" src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/hero-blueprint-2400.webp" srcset="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/hero-blueprint-1280.webp 1280w, https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/hero-blueprint-2400.webp 2400w" sizes="max(100vw,177.78vh)" alt="" aria-hidden="true">
+      <div class="xr-scan" aria-hidden="true"></div>
+      <div class="hs" style="left:75%;top:56.5%"><span class="hs-ring"></span><span class="hs-dot">1</span><span class="hs-pill"><b>Lighting &amp; electrical</b><em>5–7 yr</em></span></div>
+      <div class="hs" style="left:61%;top:50%"><span class="hs-ring"></span><span class="hs-dot">2</span><span class="hs-pill"><b>Interior finishes</b><em>5–7 yr</em></span></div>
+      <div class="hs" style="left:57%;top:35%"><span class="hs-ring"></span><span class="hs-dot">3</span><span class="hs-pill"><b>HVAC &amp; specialty</b><em>5–15 yr</em></span></div>
+      <div class="hs" style="left:38%;top:80%"><span class="hs-ring"></span><span class="hs-dot">4</span><span class="hs-pill"><b>Parking lot &amp; site</b><em>15 yr</em></span></div>
+    </div>
+  </div></div></div>
+  <div class="xr-scrim"></div>
+
+  <div class="hero-copy"><div class="in"><div class="hbox">
+    <div class="eyebrow h-in">Cost Segregation</div>
+    <h1><span class="ln"><span>Your building</span></span><span class="ln"><span>is hiding cash.</span></span></h1>
+    <p class="sub h-in">A cost segregation study finds the parts of your commercial building you can write off in years, not decades. That means lower taxes and more cash in the business now.</p>
+    <div class="ctas h-in">
+      <a class="btn" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+      <a class="btn ghost" href="#how" data-go="#how">See how it works ↓</a>
+    </div>
+    <p class="micro h-in">Free. About 60 seconds. No obligation.</p>
+  </div></div></div>
+  <div class="scroll-cue h-in" aria-hidden="true">Scroll to x-ray<i></i></div>
+
+  <div class="xr-copy" aria-hidden="true"><div class="in">
+    <div class="eyebrow">The X-Ray</div>
+    <h2>Most of your building isn't really “building.”</h2>
+    <p class="xr-lead">The IRS says a commercial building is written off over 39 years. But a big share of what you paid for isn't the structure. It's the lighting, the wiring, the parking lot, the finishes. Those can be written off in 5, 7 or 15 years.</p>
+  </div></div>
+
+  <div class="xr-cards" aria-hidden="true">
+    <div class="xr-card" data-side="right" data-hx="75" data-hy="56.5"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/comp-lighting.webp" alt=""><div><div class="n">01</div><h3>Lighting &amp; electrical</h3><div class="yr">5–7 year property</div></div></div>
+    <div class="xr-card" data-side="left" data-hx="61" data-hy="50"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/comp-finishes.webp" alt=""><div><div class="n">02</div><h3>Interior finishes &amp; millwork</h3><div class="yr">5–7 year property</div></div></div>
+    <div class="xr-card" data-side="right" data-hx="57" data-hy="35"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/comp-hvac.webp" alt=""><div><div class="n">03</div><h3>HVAC &amp; specialty systems</h3><div class="yr">5–15 year property</div></div></div>
+    <div class="xr-card" data-side="right" data-hx="38" data-hy="80"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/comp-site.webp" alt=""><div><div class="n">04</div><h3>Parking lot, paving &amp; landscaping</h3><div class="yr">15 year property</div></div></div>
+  </div>
+
+  <div class="xr-close" aria-hidden="true"><div class="in"><p>Our engineers find every one of them. <span>You keep the difference.</span></p></div></div>
+</section>
+
+<!-- 2 (mobile / reduced motion). Static x-ray -->
+<section class="xrs" id="csx-xrs">
+  <div class="wrap">
+    <div class="eyebrow rv">The X-Ray</div>
+    <h2 class="rv">Most of your building isn't really “building.”</h2>
+    <p class="lead rv">The IRS says a commercial building is written off over 39 years. But a big share of what you paid for isn't the structure. It's the lighting, the wiring, the parking lot, the finishes. Those can be written off in 5, 7 or 15 years.</p>
+    <div class="xrs-fig" id="csx-xrsFig">
+      <img class="xr-photo" src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/hero-photo-1280.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="xr-bp" src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/hero-blueprint-1280.webp" alt="Blueprint view of the building with four kinds of short-life property marked" loading="lazy">
+      <div class="xr-scan" aria-hidden="true"></div>
+      <div class="hs" style="left:75%;top:56.5%"><span class="hs-ring"></span><span class="hs-dot">1</span></div>
+      <div class="hs" style="left:61%;top:50%"><span class="hs-ring"></span><span class="hs-dot">2</span></div>
+      <div class="hs" style="left:57%;top:35%"><span class="hs-ring"></span><span class="hs-dot">3</span></div>
+      <div class="hs" style="left:38%;top:80%"><span class="hs-ring"></span><span class="hs-dot">4</span></div>
+    </div>
+    <div class="xrs-list">
+      <div class="xr-card"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/comp-lighting.webp" alt="Warehouse ceiling lighting" loading="lazy"><div><div class="n">01</div><h3>Lighting &amp; electrical</h3><div class="yr">5–7 year property</div></div></div>
+      <div class="xr-card"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/comp-finishes.webp" alt="Office reception with wood millwork" loading="lazy"><div><div class="n">02</div><h3>Interior finishes &amp; millwork</h3><div class="yr">5–7 year property</div></div></div>
+      <div class="xr-card"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/comp-hvac.webp" alt="Rooftop HVAC units" loading="lazy"><div><div class="n">03</div><h3>HVAC &amp; specialty systems</h3><div class="yr">5–15 year property</div></div></div>
+      <div class="xr-card"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/comp-site.webp" alt="Parking lot with landscaping" loading="lazy"><div><div class="n">04</div><h3>Parking lot, paving &amp; landscaping</h3><div class="yr">15 year property</div></div></div>
+    </div>
+    <p class="xrs-close rv">Our engineers find every one of them. <span>You keep the difference.</span></p>
+  </div>
+</section>
+
+<!-- 3. Stat band -->
+<section class="stats" aria-label="GMG Savings at a glance">
+  <div class="wrap grid">
+    <div class="stat rv-s"><div class="k">Since</div><div class="v">2004</div><div class="d">&nbsp;</div></div>
+    <div class="stat rv-s"><div class="k">Programs</div><div class="v"><span class="count" data-to="100">100</span>+</div><div class="d">programs reviewed</div></div>
+    <div class="stat rv-s"><div class="k">Identified</div><div class="v">$<span class="count" data-to="37">37</span>B+</div><div class="d">identified for businesses</div></div>
+    <div class="stat rv-s"><div class="k">Method</div><div class="v"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42L24 6l18 36M12 30h24M24 6v8" fill="none" stroke="#D43840" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="3.5" fill="#D43840"/></svg></div><div class="d">Engineering-based studies</div></div>
+  </div>
+</section>
+
+<!-- Cash Recovery Analysis: the real calculator -->
+<section class="sec cra" id="analysis">
+  <div class="wrap cra-grid">
+    <div class="cra-side">
+      <div class="eyebrow rv">Free Cash Recovery Analysis</div>
+      <h2 class="rv" style="margin-top:16px">Get My Free Cash Recovery Analysis</h2>
+      <p class="lead rv">Free. About 60 seconds. No obligation.</p>
+      <ul class="rv">
+        <li>Answer a few questions about your business and property.</li>
+        <li>Your report builds instantly.</li>
+        <li>A GMG Savings team leader walks you through every number.</li>
+      </ul>
+    </div>
+    <div class="csx-calc">[component client-creator-calculator redirect="https://gmg.me/pages/client/cra/${clientID}"]</div>
+  </div>
+</section>
+
+<!-- 4. Industries -->
+<section class="sec" id="qualifies">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">What qualifies</div>
+      <h2 class="rv">If you own a commercial building, you should know your number.</h2>
+      <p class="lead rv">Cost segregation works for any commercial property you bought, built or renovated.</p>
+    </div>
+    <div class="ind-acc" id="csx-indAcc">
+      <div class="ip open" tabindex="0" role="button" aria-label="Manufacturing"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/production-floor-1280.webp" alt="Manufacturing production floor" loading="lazy"><div class="cap"><div class="disp">Manufacturing</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Warehouse and Distribution"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/ind-warehouse.webp" alt="Distribution warehouse with loading docks" loading="lazy"><div class="cap"><div class="disp">Warehouse &amp; Distribution</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Office"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/ind-office.webp" alt="Office building" loading="lazy"><div class="cap"><div class="disp">Office</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Retail"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/ind-retail.webp" alt="Retail center" loading="lazy"><div class="cap"><div class="disp">Retail</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Hotels"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/ind-hotel.webp" alt="Hotel" loading="lazy"><div class="cap"><div class="disp">Hotels</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Restaurants"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/ind-restaurant.webp" alt="Restaurant" loading="lazy"><div class="cap"><div class="disp">Restaurants</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Medical"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/ind-medical.webp" alt="Medical office building" loading="lazy"><div class="cap"><div class="disp">Medical</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Auto Dealerships"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/ind-dealership.webp" alt="Auto dealership" loading="lazy"><div class="cap"><div class="disp">Auto Dealerships</div></div></div>
+    </div>
+    <p class="note rv">Bought, built or renovated? There's usually something to find, even on buildings you've owned for years.</p>
+  </div>
+</section>
+
+<!-- 4b. Who it's for -->
+<section class="sec who4" id="csx-who">
+  <div class="wrap who-grid">
+    <div class="who-img rv"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/owner-local-900.webp" alt="Local business owner standing outside her family hardware store on Main Street" loading="lazy"></div>
+    <div>
+      <div class="eyebrow rv">Who it's for</div>
+      <h2 class="rv">You built it. Stop paying tax on it like it's one big box.</h2>
+      <div class="who-cards">
+        <div class="who-card rv-w"><div class="k">Owners</div><p>You've put years and real money into your building. Cost segregation puts some of that money back in the business you're handing to the next generation.</p></div>
+        <div class="who-card rv-w"><div class="k">CFOs &amp; controllers</div><p>No new project for your team. Your part is about 60 seconds; our engineers do the rest and hand your team clear, documented numbers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. QPP -->
+<section class="qpp" id="csx-qpp">
+  <div class="qpp-bg"><img src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/production-floor-2400.webp" srcset="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/production-floor-1280.webp 1280w, https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/production-floor-2400.webp 2400w" sizes="100vw" alt="" aria-hidden="true" loading="lazy"></div>
+  <div class="wrap">
+    <div class="qpp-card rv">
+      <div class="eyebrow">New for manufacturers</div>
+      <h2>Write off up to 100% of your production space in year one.</h2>
+      <p>Under the One Big Beautiful Bill, Qualified Production Property (Section 168(n)) lets manufacturers deduct the eligible production portion of a building in the first year, instead of over 39 years. It applies to qualifying production space placed in service from January 19, 2025 through 2029.</p>
+      <div class="bars" id="csx-bars" aria-label="Illustration: eligible production space written off over 39 years versus in year one">
+        <div class="bar-row"><div class="lab">39 years</div><div class="track seg"><div class="fill one"></div></div></div>
+        <div class="bar-row"><div class="lab">Year one</div><div class="track"><div class="fill all">Up to 100%</div></div></div>
+        <div class="cap">Illustration only.</div>
+      </div>
+      <p class="fine">Office and non-production space doesn't count toward QPP, but it can still benefit from a standard cost segregation study.</p>
+      <a class="btn" href="#analysis" data-go="#analysis">See What My Building Qualifies For</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. How it works -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">How it works</div>
+      <h2 class="rv">From “maybe” to a real number in 60 seconds.</h2>
+    </div>
+    <div class="how-grid">
+      <div class="steps">
+        <div class="step rv"><div class="num">1</div><div><h3>Get your free Cash Recovery Analysis.</h3><p>Answer a few questions about your business and property. Your report builds instantly.</p></div></div>
+        <div class="step rv"><div class="num">2</div><div><h3>Talk it through.</h3><p>A GMG Savings team leader walks you through every number and the other programs worth a look.</p></div></div>
+        <div class="step rv"><div class="num">3</div><div><h3>We do the engineering.</h3><p>Our engineers complete the study and work with your team to put it to use.</p></div></div>
+        <a class="btn rv" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+      </div>
+      <div class="report-gif rv" id="csx-report"><img src="https://media.beefree.cloud/pub/bfra/r215rndw/eoh/0us/ixy/cash_recovery_analysis_transparent.gif" alt="Sample Cash Recovery Analysis" loading="lazy"><span class="report-sample">Sample report</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Results -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Results</div>
+      <h2 class="rv">Real buildings. Real cash back in the business. <span class="tag-n" title="Heading added by Claude; not in the copy doc">New copy</span></h2>
+    </div>
+    <div class="res-grid">
+      <div class="res rv-r"><div class="k">Industrial Warehouse</div><div class="v">$400K</div><p>in accelerated depreciation, reinvested into operations.</p></div>
+      <div class="res rv-r"><div class="k">Restaurant Franchise</div><div class="v">$650K</div><p>in first-year savings from specialty build features.</p></div>
+      <div class="res rv-r"><div class="k">Distribution Company</div><div class="v">$525K</div><p>unlocked by reclassifying major renovations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Testimonials -->
+<section class="tst" aria-label="What clients say">
+  <div class="wrap">
+    <div class="tst-box rv">
+      <div class="tst-mark" aria-hidden="true">“</div>
+      <div class="slides" id="csx-slides">
+        <figure class="slide on"><q>We didn't realize how much value was hidden in our building. GMG helped us claim it all, and fast.</q><figcaption class="who"><b>Alan S.</b>, Facilities Director</figcaption></figure>
+        <figure class="slide"><q>Cost Seg was the single biggest cash flow unlock we've ever had.</q><figcaption class="who"><b>Kim T.</b>, CFO</figcaption></figure>
+        <figure class="slide"><q>Their engineers handled the process from start to finish with professionalism and clarity.</q><figcaption class="who"><b>Devon R.</b>, Commercial Developer</figcaption></figure>
+      </div>
+      <div class="dots" id="csx-dots" role="tablist" aria-label="Choose a testimonial"><button class="on" aria-label="Testimonial 1"></button><button aria-label="Testimonial 2"></button><button aria-label="Testimonial 3"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Objections -->
+<section class="sec obj">
+  <div class="wrap obj-grid">
+    <div>
+      <div class="eyebrow rv">Good questions</div>
+      <h2 class="rv" style="margin-top:16px">What owners usually ask first. <span class="tag-n" title="Heading added by Claude; not in the copy doc">New copy</span></h2>
+    </div>
+    <div>
+      <div class="acc rv">
+        <details class="csx-open" open><summary>“My accountant already handles this.”</summary><p>Great. We work alongside your team and hand over engineering-backed numbers they can use.</p></details>
+        <details><summary>“My building is old.”</summary><p>If you've bought or renovated in the last few decades, there's usually still something to find.</p></details>
+        <details><summary>“This sounds complicated.”</summary><p>Your part is about 60 seconds. We handle the engineering.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Final CTA -->
+<section class="final" id="csx-final">
+  <svg class="bp" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <line pathLength="1" x1="0" y1="470" x2="1400" y2="470"/>
+    <path pathLength="1" d="M330 470V250L560 150L880 230V470"/>
+    <path pathLength="1" d="M560 150V470M880 230L1150 300V470"/>
+    <path pathLength="1" d="M330 250L560 210L880 280M560 210V150"/>
+    <path pathLength="1" d="M600 180V460M640 190V460M680 200V460M720 210V460M760 220V460M800 230V460M840 240V460"/>
+    <path pathLength="1" d="M560 300L880 345M560 380L880 410"/>
+    <path pathLength="1" d="M380 270V460M430 262V460M480 254V460M530 246V460"/>
+    <path pathLength="1" d="M920 300V460M970 312V460M1020 324V460M1070 336V460M1110 346V460"/>
+    <path pathLength="1" d="M880 230V196M560 150V112M330 250V214M300 214H360M530 112H590M850 196H910"/>
+    <path pathLength="1" class="r" d="M330 500H880M330 492V508M880 492V508"/>
+    <path pathLength="1" class="r" d="M1180 300V470M1172 300H1188M1172 470H1188"/>
+    <path pathLength="1" d="M60 470V430M100 470V420M140 470V440M1260 470V425M1300 470V435M1340 470V418"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow rv">Your next step</div>
+    <h2 class="rv">Every year you wait is depreciation you're not using.</h2>
+    <p class="sub rv">See what your building qualifies for. Free, about 60 seconds, no obligation.</p>
+    <div class="ctas rv">
+      <a class="btn" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+      <a class="btn ghost" href="#analysis" data-go="#analysis">Let's Talk</a>
+    </div>
+    <p class="ps rv"><b>P.S.</b> Own more than one building? One analysis covers all of them.</p>
+  </div>
+</section>
+
+<div class="end-pad" aria-hidden="true"></div>
+</div>
+<script src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/vendor/gsap.min.js"></script>
+<script src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+'use strict';
+var root = document.getElementById('csx');
+if (!root || root.getAttribute('data-csx-init')) return;
+root.setAttribute('data-csx-init', '1');
+
+var VBASE = 'https://gmgos.github.io/gmg-previews/cost-segregation-xray/assets/vendor/';
+var Qp = new URLSearchParams(location.search);
+var SHOT = Qp.has('csxshot') ? parseInt(Qp.get('csxshot'), 10) || 0 : null;
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches || Qp.has('csxreduce');
+var WIDE = matchMedia('(min-width: 1025px)').matches;
+var FINE = matchMedia('(pointer: fine)').matches;
+function csx$(s, r){ return (r || root).querySelector(s); }
+function csx$$(s, r){ return Array.prototype.slice.call((r || root).querySelectorAll(s)); }
+if (SHOT !== null && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+/* ---- full width: if the publisher puts the Body in a narrow container, stretch edge to edge ---- */
+function csxFit(){
+  root.style.width = ''; root.style.marginLeft = '';
+  var vw = document.documentElement.clientWidth, r = root.getBoundingClientRect();
+  if (Math.abs(r.width - vw) < 2 && Math.abs(r.left) < 2) return;
+  for (var p = root.parentElement; p && p !== document.body; p = p.parentElement){
+    if (getComputedStyle(p).overflowX !== 'visible') p.style.overflowX = 'visible';
+  }
+  root.style.width = vw + 'px';
+  root.style.marginLeft = (-r.left) + 'px';
+}
+csxFit();
+
+/* ---- pinning needs position:fixed to work; a transformed/filtered ancestor breaks it ---- */
+function csxFixedSafe(){
+  for (var p = root.parentElement; p && p !== document.documentElement; p = p.parentElement){
+    var cs = getComputedStyle(p);
+    if ((cs.transform && cs.transform !== 'none') || (cs.filter && cs.filter !== 'none') ||
+        (cs.perspective && cs.perspective !== 'none') || /transform|filter|perspective/.test(cs.willChange || '') ||
+        /paint|layout|strict|content/.test(cs.contain || '')) return false;
+  }
+  return true;
+}
+
+/* ---- height of any fixed/sticky publisher header covering the top of the window (0 if none) ---- */
+function csxTopOffset(){
+  if (!document.elementsFromPoint) return 0;
+  var best = 0;
+  [0.2, 0.5, 0.8].forEach(function(fx){
+    document.elementsFromPoint(innerWidth * fx, 2).forEach(function(el){
+      for (var p = el; p && p !== document.body && p !== document.documentElement; p = p.parentElement){
+        if (root.contains(p)) break;
+        var pos = getComputedStyle(p).position;
+        if (pos === 'fixed' || pos === 'sticky'){
+          var r = p.getBoundingClientRect();
+          if (r.top <= 2 && r.bottom > 0 && r.height < innerHeight * 0.3) best = Math.max(best, r.bottom);
+          break;
+        }
+      }
+    });
+  });
+  return Math.round(best);
+}
+function csxSetTop(){ root.style.setProperty('--hdr', csxTopOffset() + 'px'); }
+csxSetTop();
+
+var CAN_FULL = WIDE && !REDUCE && window.innerHeight >= 560 && csxFixedSafe();
+root.classList.add(CAN_FULL ? 'm-full' : 'm-lite');
+
+/* ---- industry accordion (works without GSAP too) ---- */
+var indAcc = csx$('#csx-indAcc'), accTimer = null, accUser = false;
+function csxOpenPanel(p){ csx$$('.ip', indAcc).forEach(function(x){ x.classList.toggle('open', x === p); x.setAttribute('aria-expanded', x === p ? 'true' : 'false'); }); }
+csx$$('.ip', indAcc).forEach(function(p){
+  p.addEventListener('click', function(){ accUser = true; csxOpenPanel(p); });
+  p.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accUser = true; csxOpenPanel(p); } });
+  if (FINE) p.addEventListener('mouseenter', function(){ accUser = true; csxOpenPanel(p); });
+});
+csxOpenPanel(csx$('.ip.open', indAcc));
+
+/* ---- FAQ chevrons: mirror each details open state as a class (keeps square brackets out of the CSS) ---- */
+csx$$('.acc details').forEach(function(d){
+  function sync(){ d.classList.toggle('csx-open', d.open); }
+  d.addEventListener('toggle', sync); sync();
+});
+
+/* ---- testimonials slider ---- */
+var slideEls = csx$$('#csx-slides .slide'), dotEls = csx$$('#csx-dots button'), cur = 0, sT;
+function csxSlideTo(i){ cur = (i + slideEls.length) % slideEls.length; slideEls.forEach(function(s, k){ s.classList.toggle('on', k === cur); }); dotEls.forEach(function(d, k){ d.classList.toggle('on', k === cur); }); }
+function csxAutoSlide(){ clearInterval(sT); if (!REDUCE) sT = setInterval(function(){ csxSlideTo(cur + 1); }, 6500); }
+dotEls.forEach(function(d, k){ d.addEventListener('click', function(){ csxSlideTo(k); csxAutoSlide(); }); });
+csxAutoSlide();
+
+/* ---- in-page links (data-go) with smooth scroll ---- */
+var lenis = null;
+function csxGoTo(sel){
+  var el = csx$(sel); if (!el) return;
+  var off = csxTopOffset();
+  if (lenis) lenis.scrollTo(el, {offset: -off, duration: 1.4});
+  else window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - off, behavior: REDUCE ? 'auto' : 'smooth'});
+}
+csx$$('a').forEach(function(a){ if (!a.hasAttribute('data-go')) return; a.addEventListener('click', function(e){ e.preventDefault(); csxGoTo(a.getAttribute('data-go')); }); });
+
+function csxFmt(n, comma){ n = Math.round(n); return comma ? n.toLocaleString('en-US') : String(n); }
+
+/* ---- X-ray card placement (desktop) ---- */
+var FULL = false;
+function csxPlaceCards(){
+  if (!FULL) return;
+  var sec = csx$('#csx-xray'), vw = sec.clientWidth, vh = sec.clientHeight;
+  var W = Math.max(vw, vh * 16 / 9), H = Math.max(vw * 9 / 16, vh), L = (vw - W) / 2, T = (vh - H) / 2, s = 1.06;
+  var hh = csxTopOffset();
+  csx$$('.xr-cards .xr-card').forEach(function(c){
+    var hx = parseFloat(c.getAttribute('data-hx')), hy = parseFloat(c.getAttribute('data-hy'));
+    var x = vw / 2 + (L + hx / 100 * W - vw / 2) * s, y = vh / 2 + (T + hy / 100 * H - vh / 2) * s;
+    var cw = c.offsetWidth, ch = c.offsetHeight, side = c.getAttribute('data-side');
+    var left = side === 'left' ? x - 34 - cw : x + 34;
+    if (left + cw > vw - 24) left = x - 34 - cw;
+    if (left < 24) left = x + 34;
+    var top = Math.min(Math.max(y - ch / 2, hh + 16), vh - ch - 20);
+    c.style.left = left + 'px'; c.style.top = top + 'px';
+  });
+}
+
+function csxBoot(){
+  var HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
+  FULL = HAS_GSAP && CAN_FULL;
+  if (!FULL && root.classList.contains('m-full')){ root.classList.remove('m-full'); root.classList.add('m-lite'); }
+  if (!HAS_GSAP) return;
+  var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+  gsap.registerPlugin(ScrollTrigger);
+  var q = gsap.utils.selector(root);
+  var scrub = SHOT !== null ? true : 0.9;
+
+  if (window.Lenis && FINE && !REDUCE && SHOT === null){
+    var de = document.documentElement, bd = document.body;
+    /* the publisher CSS sets html,body{height:100%}; smooth scroll needs auto height */
+    de.style.height = 'auto'; bd.style.height = 'auto'; de.style.scrollBehavior = 'auto';
+    lenis = new window.Lenis({duration: 1.2, smoothWheel: true, prevent: function(node){
+      if (node.hasAttribute('data-lenis-prevent') || (node.closest && node.closest('.modal, .dropdown-menu'))) return true;
+      var cs = getComputedStyle(node);
+      return /(auto|scroll)/.test(cs.overflowY) && node.scrollHeight > node.clientHeight + 1;
+    }});
+    lenis.on('scroll', function(){ ScrollTrigger.update(); });
+    var lenisPaused = false;
+    gsap.ticker.add(function(t){
+      var modal = document.body.classList.contains('modal-open');
+      if (modal !== lenisPaused){ lenisPaused = modal; if (modal) lenis.stop(); else lenis.start(); }
+      lenis.raf(t * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* ---- hero intro: calm push-in, lines rise ---- */
+  var intro = gsap.timeline({defaults: {ease: 'power3.out'}});
+  if (!REDUCE){
+    intro.fromTo(q('.xr-push'), {scale: 1.02}, {scale: 1.06, duration: 6, ease: 'power2.out'}, 0)
+         .from(q('.xray .xr-stage'), {opacity: 0, duration: 1.4, ease: 'power1.out'}, 0)
+         .from(q('.hero-copy .eyebrow'), {y: 16, opacity: 0, duration: .9}, .25)
+         .from(q('.hero-copy .ln > span'), {yPercent: 105, duration: 1.15, stagger: .14}, .35)
+         .from(q('.hero-copy .sub, .hero-copy .ctas, .hero-copy .micro'), {y: 20, opacity: 0, duration: .9, stagger: .12}, .8)
+         .from(q('.scroll-cue'), {opacity: 0, duration: 1}, 1.4);
+  } else { gsap.set(q('.xr-push'), {scale: 1.04}); }
+
+  /* ---- subtle mouse parallax ---- */
+  if (FULL && FINE && SHOT === null){
+    var px = gsap.quickTo(q('.xr-par'), 'x', {duration: 1.4, ease: 'power3.out'}), py = gsap.quickTo(q('.xr-par'), 'y', {duration: 1.4, ease: 'power3.out'});
+    var cx = gsap.quickTo(q('.hero-copy .hbox'), 'x', {duration: 1.6, ease: 'power3.out'});
+    window.addEventListener('mousemove', function(e){ var nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5; px(-nx * 16); py(-ny * 10); cx(nx * 6); }, {passive: true});
+  }
+
+  /* ---- THE X-RAY ---- */
+  if (FULL){
+    var xray = csx$('#csx-xray');
+    var hs = csx$$('.hs', xray), pills = xray.querySelectorAll('.hs-pill'), cards = xray.querySelectorAll('.xr-cards .xr-card');
+    gsap.set(q('.xray .xr-bp'), {clipPath: 'inset(0% 100% 0% 0%)'});
+    gsap.set(q('.xr-zoom'), {scale: 1.12, xPercent: 6});
+    gsap.set(hs, {scale: .4});
+    csxPlaceCards();
+    var tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: xray, start: 'top top', end: '+=460%', pin: true, scrub: scrub, anticipatePin: 1, invalidateOnRefresh: false}});
+    tl.to(q('.hero-copy'), {autoAlpha: 0, y: -40, duration: .07, ease: 'power1.in'}, 0)
+      .to(q('.scroll-cue'), {autoAlpha: 0, duration: .03}, 0)
+      .to(q('.xr-zoom'), {scale: 1, xPercent: 0, duration: .18, ease: 'power1.inOut'}, 0)
+      .to(q('.xr-copy'), {autoAlpha: 1, duration: .06}, .09)
+      .fromTo(q('.xr-copy h2, .xr-copy p, .xr-copy .eyebrow'), {y: 24}, {y: 0, duration: .08, ease: 'power2.out', stagger: .01}, .09)
+      .to(q('.xray .xr-scan'), {opacity: 1, duration: .01}, .17)
+      .fromTo(q('.xray .xr-scan'), {left: '0%'}, {left: '100%', duration: .22, ease: 'power1.inOut'}, .17)
+      .to(q('.xray .xr-bp'), {clipPath: 'inset(0% 0% 0% 0%)', duration: .22, ease: 'power1.inOut'}, .17)
+      .to(q('.xray .xr-scan'), {opacity: 0, duration: .02}, .39)
+      .to(q('.xr-copy .xr-lead'), {autoAlpha: 0, y: -10, duration: .04}, .42);
+    var t0 = .46, step = .1;
+    hs.forEach(function(h, i){
+      var t = t0 + i * step, card = cards.item(i), pill = pills.item(i);
+      tl.to(h, {opacity: 1, scale: 1, duration: .025, ease: 'back.out(2)'}, t)
+        .fromTo(card, {autoAlpha: 0, y: 14}, {autoAlpha: 1, y: 0, duration: .03, ease: 'power2.out'}, t + .01)
+        .to(card, {autoAlpha: 0, y: -8, duration: .025, ease: 'power1.in'}, t + step - .02)
+        .fromTo(pill, {opacity: 0, x: -6}, {opacity: 1, x: 0, duration: .02}, t + step - .01);
+    });
+    tl.fromTo(q('.xr-close p'), {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: .05, ease: 'power2.out'}, .88)
+      .to({}, {duration: .08}, .93);
+  } else if (!REDUCE){
+    /* lite: simple stacked reveal */
+    var fig = csx$('#csx-xrsFig');
+    gsap.set(q('#csx-xrsFig .xr-bp'), {clipPath: 'inset(0% 100% 0% 0%)'});
+    gsap.set(q('#csx-xrsFig .hs'), {opacity: 0, scale: .4});
+    var lt = gsap.timeline({scrollTrigger: {trigger: fig, start: 'top 75%'}});
+    lt.set(q('#csx-xrsFig .xr-scan'), {opacity: 1})
+      .fromTo(q('#csx-xrsFig .xr-scan'), {left: '0%'}, {left: '100%', duration: 1.6, ease: 'power1.inOut'}, 0)
+      .to(q('#csx-xrsFig .xr-bp'), {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'power1.inOut'}, 0)
+      .to(q('#csx-xrsFig .xr-scan'), {opacity: 0, duration: .2})
+      .to(q('#csx-xrsFig .hs'), {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)', stagger: .25});
+    gsap.from(q('.xrs-list .xr-card'), {y: 24, opacity: 0, duration: .8, ease: 'power2.out', stagger: .12, scrollTrigger: {trigger: csx$('.xrs-list'), start: 'top 88%'}});
+  }
+
+  if (REDUCE) { csxDone(); return; }
+
+  /* ---- generic fade-ups ---- */
+  csx$$('.rv').forEach(function(el){
+    if (el.closest('.xray')) return;
+    gsap.from(el, {y: 26, opacity: 0, duration: .95, ease: 'power2.out', scrollTrigger: {trigger: el, start: 'top 90%'}});
+  });
+  gsap.from(q('.rv-s'), {y: 20, opacity: 0, duration: .9, ease: 'power2.out', stagger: .1, scrollTrigger: {trigger: csx$('.stats'), start: 'top 85%'}});
+  gsap.from(q('.rv-r'), {y: 30, opacity: 0, duration: .9, ease: 'power2.out', stagger: .14, scrollTrigger: {trigger: csx$('.res-grid'), start: 'top 88%'}});
+
+  /* ---- count-ups ---- */
+  csx$$('.count').forEach(function(el){
+    var to = parseFloat(el.getAttribute('data-to')), comma = el.hasAttribute('data-fmt'), o = {v: 0};
+    el.textContent = csxFmt(0, comma);
+    gsap.to(o, {v: to, duration: to > 1000 ? 2.2 : 1.6, ease: 'power2.out', onUpdate: function(){ el.textContent = csxFmt(o.v, comma); },
+      scrollTrigger: {trigger: el, start: 'top 88%'}});
+  });
+
+  /* ---- industry panels ---- */
+  gsap.from(q('#csx-indAcc .ip'), {y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: {trigger: indAcc, start: 'top 85%'}});
+  ScrollTrigger.create({trigger: indAcc, start: 'top 80%', end: 'bottom 20%', onToggle: function(st){
+    clearInterval(accTimer);
+    if (st.isActive) accTimer = setInterval(function(){
+      if (accUser) return clearInterval(accTimer);
+      var ps = indAcc.querySelectorAll('.ip'), i = 0;
+      for (var k = 0; k < ps.length; k++) if (ps.item(k).classList.contains('open')) i = k;
+      csxOpenPanel(ps.item((i + 1) % ps.length));
+    }, 3800);
+  }});
+
+  /* ---- QPP ---- */
+  gsap.fromTo(q('.qpp-bg'), {yPercent: -6}, {yPercent: 6, ease: 'none', scrollTrigger: {trigger: csx$('.qpp'), start: 'top bottom', end: 'bottom top', scrub: true}});
+  var bt = gsap.timeline({scrollTrigger: {trigger: csx$('#csx-bars'), start: 'top 85%'}});
+  bt.from(q('#csx-bars .fill.one'), {scaleX: 0, transformOrigin: 'left', duration: .9, ease: 'power2.out'})
+    .from(q('#csx-bars .fill.all'), {scaleX: 0, transformOrigin: 'left', duration: 1.6, ease: 'power3.out'}, .4);
+
+  /* ---- who it's for: image parallax + cards ---- */
+  gsap.fromTo(q('.who-img img'), {yPercent: -5}, {yPercent: 5, ease: 'none', scrollTrigger: {trigger: csx$('.who-img'), start: 'top bottom', end: 'bottom top', scrub: true}});
+  gsap.from(q('.rv-w'), {y: 26, opacity: 0, duration: .9, ease: 'power2.out', stagger: .15, scrollTrigger: {trigger: csx$('.who-cards'), start: 'top 88%'}});
+
+  /* ---- final CTA blueprint linework ---- */
+  var lines = q('.final svg.bp path, .final svg.bp line');
+  gsap.set(lines, {attr: {'stroke-dasharray': 1, 'stroke-dashoffset': 1}});
+  gsap.to(lines, {attr: {'stroke-dashoffset': 0}, duration: 2.4, ease: 'power2.inOut', stagger: .12, scrollTrigger: {trigger: csx$('.final'), start: 'top 75%'}});
+
+  csxDone();
+
+  function csxRefresh(){ csxFit(); csxSetTop(); csxPlaceCards(); ScrollTrigger.refresh(); if (lenis) lenis.resize(); }
+  function csxDone(){
+    var rT; window.addEventListener('resize', function(){ clearTimeout(rT); rT = setTimeout(csxRefresh, 150); });
+    if (document.fonts) document.fonts.ready.then(function(){ csxPlaceCards(); });
+    /* the calculator and lazy images change the page height after load: re-measure */
+    if (window.ResizeObserver){
+      var lastH = root.offsetHeight, roT;
+      new ResizeObserver(function(){
+        clearTimeout(roT);
+        roT = setTimeout(function(){
+          var h = root.offsetHeight;
+          if (Math.abs(h - lastH) > 2){ ScrollTrigger.refresh(); if (lenis) lenis.resize(); lastH = root.offsetHeight; }
+        }, 250);
+      }).observe(root);
+    }
+    if (SHOT !== null){
+      intro.progress(1);
+      window.scrollTo(0, SHOT);
+      ScrollTrigger.refresh();
+      window.scrollTo(0, SHOT);
+      setTimeout(function(){
+        ScrollTrigger.update();
+        ScrollTrigger.getAll().forEach(function(st){ if (st.animation && !st.vars.scrub && (st.progress === 1 || st.isActive || st.start < SHOT + innerHeight)) st.animation.progress(1); });
+      }, 60);
+    }
+  }
+}
+
+/* ---- load the animation libraries (the tags above may load late when the page inserts the Body) ---- */
+function csxNeed(file, ok, cb){
+  if (ok()) return cb();
+  var finished = false, injected = false, tries = 0;
+  function fin(){ if (finished) return; finished = true; cb(); }
+  function inject(){
+    if (finished || injected) return; if (ok()) return fin();
+    injected = true;
+    var s = document.createElement('script'); s.src = VBASE + file; s.onload = fin; s.onerror = fin;
+    document.head.appendChild(s);
+  }
+  (function look(){
+    if (ok()) return fin();
+    var tag = null, hs = document.head.getElementsByTagName('script');
+    for (var k = 0; k < hs.length; k++) if ((hs.item(k).src || '').indexOf(file) > -1) tag = hs.item(k);
+    if (tag){
+      tag.addEventListener('load', function(){ setTimeout(function(){ if (ok()) fin(); else inject(); }, 0); });
+      tag.addEventListener('error', inject);
+      setTimeout(inject, 8000);
+      return;
+    }
+    if (++tries < 6) return setTimeout(look, 50);
+    inject();
+  })();
+}
+
+var libsReady = false, fontsReady = false, started = false;
+function csxStart(){ if (started || !libsReady || !fontsReady) return; started = true; csxBoot(); }
+csxNeed('gsap.min.js', function(){ return !!window.gsap; }, function(){
+  csxNeed('ScrollTrigger.min.js', function(){ return !!window.ScrollTrigger; }, function(){
+    var wantLenis = FINE && !REDUCE && SHOT === null;
+    if (!wantLenis) { libsReady = true; return csxStart(); }
+    csxNeed('lenis.min.js', function(){ return !!window.Lenis; }, function(){ libsReady = true; csxStart(); });
+  });
+});
+function csxFontsDone(){ fontsReady = true; csxStart(); }
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(csxFontsDone); setTimeout(csxFontsDone, 2500); } else csxFontsDone();
+})();
+</script>
