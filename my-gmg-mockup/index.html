@@ -94,6 +94,26 @@
 #mg .is-prem .fr{display:none}
 #mg .pr{display:none}
 #mg .is-prem .pr{display:inline}
+
+#mg .hero{background:radial-gradient(1200px 500px at 70% 10%,#3a2022 0%,#121212 60%);color:#fff;padding:48px 20px 56px}
+#mg .hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
+@media (max-width:900px){#mg .hero-in{grid-template-columns:1fr}}
+#mg .hero h1{color:#fff;font-size:clamp(32px,4.4vw,52px);letter-spacing:-1.5px}
+#mg .hero .sub{color:#cfc8c8;font-size:17px;margin:14px 0 22px}
+#mg .hero .btn.ghost{color:#fff;border-color:#fff}
+#mg .hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+#mg .laptop{position:relative}
+#mg .screen{background:#000;border:12px solid #232323;border-bottom-width:16px;border-radius:14px 14px 4px 4px;aspect-ratio:16/10;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px #3a3a3a}
+#mg .screen iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+#mg .base{height:14px;background:linear-gradient(#3a3a3a,#1a1a1a);border-radius:0 0 16px 16px;margin:0 -5%;}
+#mg .cap{position:absolute;left:4%;right:4%;bottom:7%;background:rgba(18,18,18,.86);color:#fff;border-radius:6px;padding:10px 14px;font-size:14px;font-weight:600;line-height:1.4;transition:opacity .4s;z-index:2}
+#mg .cap .spk{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;animation:mgp 1s infinite alternate}
+@keyframes mgp{from{opacity:.3}to{opacity:1}}
+#mg .dots{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+#mg .dots button{font:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#bbb;background:transparent;border:1px solid #444;border-radius:99px;padding:5px 11px;cursor:pointer}
+#mg .dots button.on{color:#fff;border-color:var(--red);background:var(--red)}
+#mg .pr-b{display:none}#mg .is-prem .pr-b{display:inline-block}#mg .is-prem .fr-b{display:none}
+@media (prefers-reduced-motion:reduce){#mg .cap .spk{animation:none}}
 </style>
 </head>
 <body style="margin:0">
@@ -106,6 +126,25 @@
     <nav aria-label="Main"><a class="on" href="#">Today</a><a href="#">Find people</a><a href="#">Send something</a><a href="#">My clients</a><a href="#">Learn</a><a href="#">My brand</a></nav>
     <div class="who">Sam Carter <span class="badge free" id="mg-badge">Free</span></div>
   </header>
+
+
+  <section class="hero" aria-label="Premium website tour">
+    <div class="hero-in">
+      <div>
+        <div class="eb">GMG Premium website</div>
+        <h1><span class="fr">Show a business owner this, and the conversation changes.</span><span class="pr">Your website, working for you.</span></h1>
+        <p class="sub"><span class="fr">Your own site with a page for every service and industry, each one ending in a free Cash Recovery Analysis with your name on it. This is what your clients would see.</span><span class="pr">Every page below is yours, with your name and booking link. Send it, or pull it up on your phone at the table.</span></p>
+        <div class="acts"><a class="btn fr-b" href="#">Get my Premium site</a><a class="btn pr-b" href="#">Copy my site link</a><a class="btn ghost" href="#" id="mg-replay">Replay the tour</a></div>
+      </div>
+      <div>
+        <div class="laptop">
+          <div class="screen" id="mg-screen"><iframe id="mg-frame" title="Premium website tour" tabindex="-1" loading="eager"></iframe><div class="cap" id="mg-cap"><span class="spk"></span><span id="mg-captext"></span></div></div>
+          <div class="base"></div>
+        </div>
+        <div class="dots" id="mg-dots"></div>
+      </div>
+    </div>
+  </section>
 
   <main>
     <div>
@@ -239,6 +278,35 @@
   document.getElementById('mg-free').onclick=function(){set(false)};
   document.getElementById('mg-prem').onclick=function(){set(true)};
   set(false);
+})();
+
+(function(){
+  var tour=[
+    {n:'Home',u:'../premium-home/',c:'This is Sam\u2019s website. It opens on Main Street, the kind of businesses Sam\u2019s clients run every day.'},
+    {n:'Cost Seg',u:'../cost-segregation-xray/',c:'Building owners watch their property X-rayed, part by part, into money they may be owed.'},
+    {n:'Dealerships',u:'../auto-dealership-concept/',c:'Dealers see their own lot itemized like a window sticker.'},
+    {n:'R&D',u:'../rd-tax-credit/',c:'Makers find out they\u2019re already doing the work the R&D credit pays for.'}
+  ];
+  var fr=document.getElementById('mg-frame'),scr=document.getElementById('mg-screen'),cap=document.getElementById('mg-captext'),dots=document.getElementById('mg-dots');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i=0,timer=null,raf=null,t0=0,DUR=15000;
+  function fit(){var w=scr.clientWidth;fr.style.transform='scale('+(w/1440)+')';}
+  window.addEventListener('resize',fit);
+  tour.forEach(function(p,k){var b=document.createElement('button');b.type='button';b.textContent=p.n;b.onclick=function(){go(k)};dots.appendChild(b);});
+  function mark(){var bs=dots.querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].className=k===i?'on':'';}
+  function scrollLoop(ts){
+    try{var w=fr.contentWindow,d=w.document.documentElement,max=d.scrollHeight-w.innerHeight;
+      var p=Math.min(1,(ts-t0)/(DUR-1500));w.scrollTo(0,Math.max(0,max*.85)*p);}catch(e){}
+    if(ts-t0<DUR) raf=requestAnimationFrame(scrollLoop);
+  }
+  function go(k){
+    i=(k+tour.length)%tour.length;mark();cancelAnimationFrame(raf);clearTimeout(timer);
+    cap.textContent=tour[i].c;fr.src=tour[i].u;
+    fr.onload=function(){fit();if(reduce)return;setTimeout(function(){t0=performance.now();raf=requestAnimationFrame(scrollLoop);},1200);};
+    if(!reduce) timer=setTimeout(function(){ if(i===tour.length-1){cap.textContent='Every page ends the same way: a free Cash Recovery Analysis, with Sam\u2019s name on it.';timer=setTimeout(function(){go(0)},4000);} else go(i+1);},DUR+1200);
+  }
+  document.getElementById('mg-replay').onclick=function(e){e.preventDefault();go(0)};
+  fit();go(0);
 })();
 </script>
 </body>
