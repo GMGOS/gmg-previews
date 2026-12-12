@@ -240,9 +240,9 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .parcel .lbl{position:absolute;right:16px;top:16px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;padding:6px 10px;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .pair{position:relative;padding:0 0 64px 64px}
 .pair .a{border-radius:8px;overflow:hidden;aspect-ratio:4/3}
-.pair .a img{width:100%;height:100%;object-fit:cover}
+.pair .a img,.pair .a video{width:100%;height:100%;object-fit:cover;display:block}
 .pair .b{position:absolute;left:0;bottom:0;width:52%;border-radius:8px;overflow:hidden;aspect-ratio:4/3;border:6px solid var(--soft);box-shadow:0 20px 50px rgba(0,0,0,.2)}
-.pair .b img{width:100%;height:100%;object-fit:cover}
+.pair .b img,.pair .b video{width:100%;height:100%;object-fit:cover;display:block}
 .rd{margin-top:56px;padding:18px 22px;border:1px dashed #c9c9c9;border-radius:8px;font-size:15px;color:var(--ink3);background:#fff}
 .rd b{color:var(--ink)}
 
@@ -675,7 +675,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
       </div>
     </div>
     <div class="feat rev">
-      <div class="feat-media rv"><div class="pair"><div class="a"><img src="assets/technician.webp" alt="Young technician working under a car on a lift" loading="lazy"></div><div class="b"><img src="assets/new-hires.webp" alt="Service manager welcoming new team members in the service department" loading="lazy"></div></div></div>
+      <div class="feat-media rv"><div class="pair"><div class="a"><video class="loopv" muted loop playsinline preload="none" poster="assets/technician-poster.webp" aria-label="Young technician working under a car on a lift"><source src="assets/technician.mp4" type="video/mp4"></video></div><div class="b"><video class="loopv" muted loop playsinline preload="none" poster="assets/training-poster.webp" aria-label="Senior technician training a new hire at a car in the service bay"><source src="assets/training.mp4" type="video/mp4"></video></div></div></div>
       <div>
         <div class="k rv">Worker Opportunity Tax Credits</div>
         <h3 class="rv">Sales floor, service drive, detail, lot: you hire all year.</h3>
@@ -739,7 +739,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
         <div class="dj-paper">
           <span class="dj-tab" aria-hidden="true">Dealer Principal</span>
           <div class="dj-top">
-            <figure class="dj-pol"><svg class="dj-clip" viewBox="0 0 20 56" aria-hidden="true"><path d="M7 16V42a3 3 0 0 0 6 0V8a5 5 0 0 0-10 0V46a7 7 0 0 0 14 0V14"/></svg><img src="assets/principal.webp" alt="Family dealership owner standing on his lot at dusk in front of the showroom" loading="lazy"></figure>
+            <figure class="dj-pol"><svg class="dj-clip" viewBox="0 0 20 56" aria-hidden="true"><path d="M7 16V42a3 3 0 0 0 6 0V8a5 5 0 0 0-10 0V46a7 7 0 0 0 14 0V14"/></svg><img src="assets/principal-v3.webp" alt="Family dealership owner standing on his lot at dusk in front of the showroom" loading="lazy"></figure>
             <span class="dj-rule" aria-hidden="true"></span>
           </div>
           <div class="dj-k">Dealer principals &amp; owners</div>
@@ -750,7 +750,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
         <div class="dj-paper">
           <span class="dj-tab" aria-hidden="true">Controller</span>
           <div class="dj-top">
-            <figure class="dj-pol"><svg class="dj-clip" viewBox="0 0 20 56" aria-hidden="true"><path d="M7 16V42a3 3 0 0 0 6 0V8a5 5 0 0 0-10 0V46a7 7 0 0 0 14 0V14"/></svg><img src="assets/controller.webp" alt="Dealership controller reviewing printed reports at her desk" loading="lazy"></figure>
+            <figure class="dj-pol"><svg class="dj-clip" viewBox="0 0 20 56" aria-hidden="true"><path d="M7 16V42a3 3 0 0 0 6 0V8a5 5 0 0 0-10 0V46a7 7 0 0 0 14 0V14"/></svg><img src="assets/controller-v3.webp" alt="Dealership controller reviewing printed reports at her desk" loading="lazy"></figure>
             <span class="dj-rule" aria-hidden="true"></span>
           </div>
           <div class="dj-k">Controllers &amp; CFOs</div>
@@ -874,6 +874,14 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 var Q = new URLSearchParams(location.search);
 var SHOT = Q.has('shot') ? parseInt(Q.get('shot'),10)||0 : null;
 var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('reduce');
+(function(){
+  var vids = [].slice.call(document.querySelectorAll('video.loopv'));
+  if (REDUCE || !vids.length) return;
+  function play(v){ if (v.preload !== 'auto'){ v.preload = 'auto'; v.load(); } var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  if (!('IntersectionObserver' in window)) { vids.forEach(play); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, {rootMargin:'200px 0px'});
+  vids.forEach(function(v){ io.observe(v); });
+})();
 var WIDE = matchMedia('(min-width: 1025px)').matches;
 var FINE = matchMedia('(pointer: fine)').matches;
 var HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
@@ -1100,7 +1108,7 @@ function boot(){
   gsap.to(pr, {attr:{'stroke-dashoffset':0}, duration:1.8, ease:'power2.inOut', scrollTrigger:{trigger:'#parcel', start:'top 75%'},
     onComplete:function(){ gsap.set(pr, {attr:{'stroke-dasharray':'.012 .008', 'stroke-dashoffset':0}}); }});
   gsap.from('#parcel .lbl', {opacity:0, y:-8, duration:.7, delay:1.4, scrollTrigger:{trigger:'#parcel', start:'top 75%'}});
-  gsap.fromTo('.pair .a img', {yPercent:-3}, {yPercent:3, scale:1.06, ease:'none', scrollTrigger:{trigger:'.pair', start:'top bottom', end:'bottom top', scrub:true}});
+  gsap.fromTo('.pair .a video', {yPercent:-3}, {yPercent:3, scale:1.06, ease:'none', scrollTrigger:{trigger:'.pair', start:'top bottom', end:'bottom top', scrub:true}});
   gsap.fromTo('.pair .b', {y:40}, {y:-20, ease:'none', scrollTrigger:{trigger:'.pair', start:'top bottom', end:'bottom top', scrub:true}});
 
   /* ---- dealer groups: rooftops light up one by one ---- */
