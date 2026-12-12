@@ -346,6 +346,18 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .cra{background:var(--soft)}
 .cra-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
 .cra-side .lead{margin-top:16px}
+.cra-cta{margin-top:32px}
+.cra-grid{align-items:center}
+/* real sample report beside the CRA text */
+.cra-peek{position:relative;width:100%;max-width:460px;justify-self:center;perspective:1200px}
+.cra-peek-in{position:relative;transform:rotate(-4deg) rotateX(8deg);transform-origin:50% 100%;filter:drop-shadow(0 30px 40px rgba(18,18,18,.18)) drop-shadow(0 6px 10px rgba(18,18,18,.08))}
+.cra-peek-in img{width:100%;display:block}
+.report-sample{position:absolute;top:6px;left:6px;background:rgba(18,18,18,.85);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
+.cra-peek .report-sample{top:-14px;left:-6px;z-index:2}
+.cra-peek-dot{position:absolute;left:31.5%;top:26.5%;width:0;height:0}
+.cra-peek-dot i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;border:2px solid var(--red);animation:craPing 2.2s var(--ease) infinite}
+.cra-peek-dot::after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+@keyframes craPing{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
 .cra-side ul{list-style:none;margin-top:28px;display:grid;gap:14px}
 .cra-side li{display:flex;gap:12px;font-weight:600;color:var(--ink2);font-size:16px}
 .cra-side li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -368,6 +380,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 
 /* ---------------- footer ---------------- */
+.end-pad{height:40px;background:var(--ink)}
 .ftr{background:var(--ink);color:rgba(255,255,255,.78);padding:56px 0 40px;font-size:14px}
 .ftr .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .chip-logo{background:#fff;border-radius:6px;padding:10px 14px;display:inline-flex}
@@ -384,6 +397,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   .acc{margin-top:0}
 }
 @media (max-width:900px){
+  .cra-peek{max-width:340px;margin:8px auto 0}
   .stats .grid{grid-template-columns:repeat(2,1fr);row-gap:36px}
   .res-grid,.lift{grid-template-columns:1fr}
   .wss-list{grid-template-columns:repeat(2,1fr)}
@@ -437,6 +451,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   .concept{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  .cra-peek-dot i{animation:none;opacity:0}
   .roof .ring,.scroll-cue i{animation:none}
   .slide,.toast{transition:none}
 }
@@ -804,38 +819,23 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
         <li>Your report builds instantly.</li>
         <li>A GMG Savings team leader walks you through every number.</li>
       </ul>
+      <a class="btn cra-cta rv" id="craCta" href="#">Get My Free Cash Recovery Analysis</a>
     </div>
-    <form class="form rv" id="craForm" novalidate>
-      <h3>Tell us about your dealership</h3>
-      <p class="micro2">Preview of the live calculator. <span class="tag-n" title="On the live page this is the real calculator component">Mock form</span></p>
-      <div class="fgrid">
-        <div class="field full"><label for="f-ind">Industry</label>
-          <select id="f-ind" required><option value="">Select your industry</option><option>Hotel</option><option>Manufacturing</option><option>Restaurant</option><option selected>Auto Dealership</option><option>Software/IT</option><option>BioTech/BioMed</option><option>Funeral Home</option><option>Accounting/CPA</option><option>Grocery Store</option><option>Architectural/Engineering</option><option>Medical</option><option>Commercial Contractor</option><option>Salon/Spa</option><option>Staffing Company</option><option>Other</option></select></div>
-        <div class="field"><label for="f-emp"># of Employees</label><input id="f-emp" type="number" min="0" inputmode="numeric" placeholder="e.g. 60"></div>
-        <div class="field"><label for="f-bld"># of Buildings</label><input id="f-bld" type="number" min="0" inputmode="numeric" placeholder="e.g. 1"></div>
-        <div class="field full"><span class="lbl" id="own-l">Do you own your building?</span><div class="chips" role="group" aria-labelledby="own-l"><button type="button" class="chip" aria-pressed="false">Yes</button><button type="button" class="chip" aria-pressed="false">No</button></div></div>
-        <div class="field"><label for="f-fn">First name</label><input id="f-fn" type="text" autocomplete="given-name"></div>
-        <div class="field"><label for="f-em">Email</label><input id="f-em" type="email" autocomplete="email"></div>
+    <div class="cra-peek" id="craPeek">
+      <div class="cra-peek-in">
+        <img src="assets/cra-report-still.webp" alt="Sample Cash Recovery Analysis report showing an estimated $412,600 in cash recovery" loading="lazy">
+        <span class="cra-peek-dot" aria-hidden="true"><i></i></span>
       </div>
-      <button class="btn" type="submit">Get My Free Cash Recovery Analysis</button>
-      <p class="prev">This preview doesn't send anything.</p>
-    </form>
+      <span class="report-sample">Sample report</span>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer class="ftr">
-  <div class="wrap">
-    <div class="row">
-      <span class="chip-logo"><img src="https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/r215rndw/hpr/y4g/8zg/GMG%20Logo.png" alt="GMG Savings" height="34" loading="lazy"></span>
-      <div class="adv"><span class="ph">[ADVISOR NAME]</span>, <b>GMG Advisor</b> · <span class="ph">[PHONE]</span> · <span class="ph">[EMAIL]</span></div>
-    </div>
-    <div class="legal"><span>© GMG Savings</span><span>Concept preview. Advisor details fill in by advisor ID on the live page.</span></div>
-  </div>
-</footer>
+<div class="end-pad" aria-hidden="true"></div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">Preview only — nothing was submitted.</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Preview only. On the live page this button opens the calculator.</div>
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
@@ -866,8 +866,7 @@ function onScrollHeader(y){
 /* toast + form (work without GSAP too) */
 var toast = $('#toast'), tT;
 function showToast(){ toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(function(){ toast.classList.remove('on'); }, 3800); }
-$('#craForm').addEventListener('submit', function(e){ e.preventDefault(); showToast(); });
-$$('.chip').forEach(function(c){ c.addEventListener('click', function(){ $$('.chip').forEach(function(o){ o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); }); }); });
+$('#craCta').addEventListener('click', function(e){ e.preventDefault(); showToast(); });
 
 /* testimonials slider */
 var slides = $$('#slides .slide'), dots = $$('#dots button'), cur = 0, sT;
@@ -1074,6 +1073,8 @@ function boot(){
   }
 
   /* ---- who it's for ---- */
+  /* ---- real report beside the CRA text: rises and straightens ---- */
+  gsap.fromTo('#craPeek .cra-peek-in', {y:70, rotate:-9, rotateX:22, opacity:0}, {y:0, rotate:-4, rotateX:8, opacity:1, ease:'power2.out', scrollTrigger:{trigger:'#craPeek', start:'top 95%', end:'top 55%', scrub:.8}});
   $$('.who-img img').forEach(function(im){ gsap.fromTo(im, {yPercent:-4}, {yPercent:4, ease:'none', scrollTrigger:{trigger:im.parentNode, start:'top bottom', end:'bottom top', scrub:true}}); });
   $$('.rv-w').forEach(function(c){ gsap.from(c, {y:34, opacity:0, duration:.9, ease:'power2.out', scrollTrigger:{trigger:c, start:'top 92%'}}); });
 
