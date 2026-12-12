@@ -25,6 +25,10 @@
 #mg .badge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
 #mg .badge.free{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
 #mg .badge.prem{background:var(--red);color:#fff}
+#mg .badge.up{background:var(--red);color:#fff;text-decoration:none;font-size:11px;padding:6px 12px;box-shadow:0 0 0 0 rgba(212,56,64,.5);animation:mgup 2s infinite}
+#mg .badge.up:hover{background:var(--red-h)}
+@keyframes mgup{70%{box-shadow:0 0 0 8px rgba(212,56,64,0)}100%{box-shadow:0 0 0 0 rgba(212,56,64,0)}}
+@media (prefers-reduced-motion:reduce){#mg .badge.up{animation:none}}
 #mg main{max-width:1120px;margin:0 auto;padding:28px 20px 60px;display:grid;gap:28px}
 #mg h1{font-size:34px;font-weight:900;letter-spacing:-1px;margin:0;line-height:1.1}
 #mg h2{font-size:22px;font-weight:800;letter-spacing:-.3px;margin:0 0 4px}
@@ -124,7 +128,7 @@
   <header>
     <div class="logo">My <span>GMG</span></div>
     <nav aria-label="Main"><a class="on" href="#">Today</a><a href="#">Find people</a><a href="#">Send something</a><a href="#">My clients</a><a href="#">Learn</a><a href="#">My brand</a></nav>
-    <div class="who">Sam Carter <span class="badge free" id="mg-badge">Free</span></div>
+    <div class="who">Sam Carter <a href="#" class="badge up" id="mg-badge">Upgrade to Premium</a></div>
   </header>
 
 
@@ -266,7 +270,7 @@
     root.className=prem?'is-prem':'is-free';
     document.getElementById('mg-free').className=prem?'':'on';
     document.getElementById('mg-prem').className=prem?'on':'';
-    var b=document.getElementById('mg-badge'); b.textContent=prem?'Premium':'Free'; b.className='badge '+(prem?'prem':'free');
+    var b=document.getElementById('mg-badge'); b.textContent=prem?'Premium member':'Upgrade to Premium'; b.className='badge '+(prem?'prem':'up');
     document.getElementById('mg-plansub').textContent=prem?'You’re on GMG Premium. Here’s everything your $99 covers this month.':'You’re on the free Toolbox. Here’s what you have and what you’re missing.';
     document.getElementById('mg-misshead').textContent=prem?'Also included with your Premium':'What you’re missing';
     var lis=document.querySelectorAll('#mg-miss li');
