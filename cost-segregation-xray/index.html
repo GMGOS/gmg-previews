@@ -148,6 +148,21 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,0) 45%,rgba(18,18,18,.78));z-index:1;pointer-events:none}
 .tile span{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.01em}
 .tile:hover img{transform:scale(1.06)}
+/* industry accordion (from the Big Daddy mockup, in GMG style) */
+.ind-acc{display:flex;gap:12px;height:clamp(420px,34vw,540px);margin-top:48px}
+.ind-acc .ip{flex:1;min-width:0;border-radius:8px;overflow:hidden;position:relative;background:#222;cursor:pointer;isolation:isolate;transition:flex .85s var(--ease)}
+.ind-acc .ip img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.05) brightness(.96);transform:scale(1.15);transition:transform 1.2s var(--ease)}
+.ind-acc .ip::before{content:"";position:absolute;inset:0;background:#33465e;mix-blend-mode:soft-light;opacity:.55;z-index:1;pointer-events:none}
+.ind-acc .ip.open{flex:4.2}
+.ind-acc .ip.open img{transform:scale(1)}
+.ind-acc .ip:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ind-acc .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px;background:linear-gradient(transparent,rgba(18,18,18,.85));color:#fff}
+.ind-acc .disp{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.ind-acc .ip:not(.open) .cap{top:0;right:auto;padding:20px 14px;background:linear-gradient(90deg,rgba(18,18,18,.72),transparent);writing-mode:vertical-rl;transform:rotate(180deg)}
+.ind-acc .ip:not(.open) .disp{font-size:18px}
+.ind-acc .ip:not(.open) .cap{background:none}
+.ind-acc .ip::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,18,18,.7),rgba(18,18,18,.2));opacity:0;transition:opacity .6s}
+.ind-acc .ip:not(.open)::after{opacity:1}
 .note{margin-top:28px;font-size:16px;color:var(--ink3);display:flex;gap:12px;align-items:flex-start;font-weight:500}
 .note::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--red)}
 
@@ -210,6 +225,9 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .rrow .rb{height:100%;background:var(--red);border-radius:5px}
 .rrow.nr .name{color:var(--mute)}
 .rrow.nr .st{font-size:12px;font-weight:700;color:var(--mute);border:1px dashed #c9c9c9;border-radius:4px;padding:3px 8px;justify-self:start}
+.report-gif{position:relative}
+.report-gif img{width:100%;display:block}
+.report-sample{position:absolute;top:6px;left:6px;background:rgba(18,18,18,.85);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
 .rep-foot{font-size:11px;color:var(--mute);padding:0 24px 18px}
 
 /* ---------------- results ---------------- */
@@ -286,6 +304,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 
 /* ---------------- footer ---------------- */
+.end-pad{height:40px;background:var(--ink)}
 .ftr{background:var(--ink);color:rgba(255,255,255,.78);padding:56px 0 40px;font-size:14px}
 .ftr .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .chip-logo{background:#fff;border-radius:6px;padding:10px 14px;display:inline-flex}
@@ -303,6 +322,13 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 }
 @media (max-width:900px){
   .tiles{grid-template-columns:repeat(2,1fr)}
+  .ind-acc{flex-direction:column;height:auto;gap:10px;margin-top:32px}
+  .ind-acc .ip{flex:none;height:64px;transition:height .7s var(--ease)}
+  .ind-acc .ip.open{flex:none;height:300px}
+  .ind-acc .ip:not(.open) .cap{writing-mode:horizontal-tb;transform:none;top:auto;right:0;bottom:0;padding:0 18px;height:100%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(18,18,18,.78),rgba(18,18,18,.25))}
+  .ind-acc .disp{font-size:22px;white-space:normal}
+  .ind-acc .ip:not(.open) .disp{font-size:17px}
+  .ind-acc .ip::after{display:none}
   .stats .grid{grid-template-columns:repeat(2,1fr);row-gap:36px}
   .res-grid{grid-template-columns:1fr}
   .xrs-list{grid-template-columns:repeat(2,1fr)}
@@ -351,7 +377,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 }
 @media (prefers-reduced-motion:reduce){
   .hs-ring,.scroll-cue i{animation:none}
-  .tile img,.slide,.toast{transition:none}
+  .tile img,.slide,.toast,.ind-acc .ip,.ind-acc .ip img{transition:none}
 }
 </style>
 </head>
@@ -491,15 +517,15 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
       <h2 class="rv">If you own a commercial building, you should know your number.</h2>
       <p class="lead rv">Cost segregation works for any commercial property you bought, built or renovated.</p>
     </div>
-    <div class="tiles">
-      <div class="tile"><img src="assets/production-floor-1280.webp" alt="Manufacturing production floor" loading="lazy"><span>Manufacturing</span></div>
-      <div class="tile"><img src="assets/ind-warehouse.webp" alt="Distribution warehouse with loading docks" loading="lazy"><span>Warehouse &amp; Distribution</span></div>
-      <div class="tile"><img src="assets/ind-office.webp" alt="Office building" loading="lazy"><span>Office</span></div>
-      <div class="tile"><img src="assets/ind-retail.webp" alt="Retail center" loading="lazy"><span>Retail</span></div>
-      <div class="tile"><img src="assets/ind-hotel.webp" alt="Hotel" loading="lazy"><span>Hotels</span></div>
-      <div class="tile"><img src="assets/ind-restaurant.webp" alt="Restaurant" loading="lazy"><span>Restaurants</span></div>
-      <div class="tile"><img src="assets/ind-medical.webp" alt="Medical office building" loading="lazy"><span>Medical</span></div>
-      <div class="tile"><img src="assets/ind-dealership.webp" alt="Auto dealership" loading="lazy"><span>Auto Dealerships</span></div>
+    <div class="ind-acc" id="indAcc">
+      <div class="ip open" tabindex="0" role="button" aria-label="Manufacturing"><img src="assets/production-floor-1280.webp" alt="Manufacturing production floor" loading="lazy"><div class="cap"><div class="disp">Manufacturing</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Warehouse and Distribution"><img src="assets/ind-warehouse.webp" alt="Distribution warehouse with loading docks" loading="lazy"><div class="cap"><div class="disp">Warehouse &amp; Distribution</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Office"><img src="assets/ind-office.webp" alt="Office building" loading="lazy"><div class="cap"><div class="disp">Office</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Retail"><img src="assets/ind-retail.webp" alt="Retail center" loading="lazy"><div class="cap"><div class="disp">Retail</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Hotels"><img src="assets/ind-hotel.webp" alt="Hotel" loading="lazy"><div class="cap"><div class="disp">Hotels</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Restaurants"><img src="assets/ind-restaurant.webp" alt="Restaurant" loading="lazy"><div class="cap"><div class="disp">Restaurants</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Medical"><img src="assets/ind-medical.webp" alt="Medical office building" loading="lazy"><div class="cap"><div class="disp">Medical</div></div></div>
+      <div class="ip" tabindex="0" role="button" aria-label="Auto Dealerships"><img src="assets/ind-dealership.webp" alt="Auto dealership" loading="lazy"><div class="cap"><div class="disp">Auto Dealerships</div></div></div>
     </div>
     <p class="note rv">Bought, built or renovated? There's usually something to find, even on buildings you've owned for years.</p>
   </div>
@@ -553,22 +579,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
         <div class="step rv"><div class="num">3</div><div><h3>We do the engineering.</h3><p>Our engineers complete the study and work with your team to put it to use.</p></div></div>
         <a class="btn rv" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
       </div>
-      <div class="report rv" id="report" aria-label="Sample Cash Recovery Analysis report">
-        <div class="rep-top"><b>Cash Recovery Analysis</b><span class="sample">Sample report</span></div>
-        <div class="rep-body">
-          <div class="boxes">
-            <div class="box main"><div class="k">Estimated Cash Recovery</div><div class="v">$<span class="count" data-to="186400" data-fmt="1">186,400</span></div></div>
-            <div class="box"><div class="k">Incentives Identified</div><div class="v"><span class="count" data-to="3">3</span></div></div>
-            <div class="box"><div class="k">Additional Incentives Flagged</div><div class="v"><span class="count" data-to="6">6</span></div><div class="s">*Will review on your call</div></div>
-          </div>
-          <div class="rows">
-            <div class="rrow"><div class="name">Cost Segregation Study</div><div class="rt"><div class="rb" style="width:82%"></div></div></div>
-            <div class="rrow"><div class="name">Worker Opportunity Tax Credits</div><div class="rt"><div class="rb" style="width:36%"></div></div></div>
-            <div class="rrow nr"><div class="name">Property Tax Review</div><div class="st">Not reviewed yet</div></div>
-          </div>
-        </div>
-        <div class="rep-foot">Sample numbers for illustration. Your report uses your own answers.</div>
-      </div>
+      <div class="report-gif rv" id="report"><img src="https://media.beefree.cloud/pub/bfra/r215rndw/eoh/0us/ixy/cash_recovery_analysis_transparent.gif" alt="Sample Cash Recovery Analysis" loading="lazy"><span class="report-sample">Sample report</span></div>
     </div>
   </div>
 </section>
@@ -652,15 +663,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 
 </main>
 
-<footer class="ftr">
-  <div class="wrap">
-    <div class="row">
-      <span class="chip-logo"><img src="https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/r215rndw/hpr/y4g/8zg/GMG%20Logo.png" alt="GMG Savings" height="34" loading="lazy"></span>
-      <div class="adv"><span class="ph">[ADVISOR NAME]</span>, <b>GMG Advisor</b> · <span class="ph">[PHONE]</span> · <span class="ph">[EMAIL]</span></div>
-    </div>
-    <div class="legal"><span>© GMG Savings</span><span>Concept preview. Advisor details fill in by advisor ID on the live page.</span></div>
-  </div>
-</footer>
+<div class="end-pad" aria-hidden="true"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">Preview only — nothing was submitted.</div>
 
@@ -688,6 +691,16 @@ function onScrollHeader(y){
   var max = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y/max) : 0) + ')';
 }
+
+/* industry accordion (works without GSAP too) */
+var indAcc = $('#indAcc'), accTimer = null, accUser = false;
+function openPanel(p){ $$('.ip', indAcc).forEach(function(x){ x.classList.toggle('open', x===p); x.setAttribute('aria-expanded', x===p ? 'true' : 'false'); }); }
+$$('.ip', indAcc).forEach(function(p){
+  p.addEventListener('click', function(){ accUser = true; openPanel(p); });
+  p.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accUser = true; openPanel(p); } });
+  if (FINE) p.addEventListener('mouseenter', function(){ accUser = true; openPanel(p); });
+});
+openPanel($('.ip.open', indAcc));
 
 /* toast + form (work without GSAP too) */
 var toast = $('#toast'), tT;
@@ -823,7 +836,15 @@ function boot(){
   });
 
   /* ---- industry tiles ---- */
-  gsap.from('.tile', {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:{each:.08, grid:'auto'}, scrollTrigger:{trigger:'.tiles', start:'top 85%'}});
+  gsap.from('#indAcc .ip', {y:60, opacity:0, duration:1, ease:'expo.out', stagger:.06, scrollTrigger:{trigger:'#indAcc', start:'top 85%'}});
+  ScrollTrigger.create({trigger:'#indAcc', start:'top 80%', end:'bottom 20%', onToggle:function(st){
+    clearInterval(accTimer);
+    if (st.isActive) accTimer = setInterval(function(){
+      if (accUser) return clearInterval(accTimer);
+      var ps = $$('.ip', indAcc), i = ps.findIndex(function(p){ return p.classList.contains('open'); });
+      openPanel(ps[(i+1)%ps.length]);
+    }, 3800);
+  }});
 
   /* ---- QPP ---- */
   gsap.fromTo('.qpp-bg', {yPercent:-6}, {yPercent:6, ease:'none', scrollTrigger:{trigger:'.qpp', start:'top bottom', end:'bottom top', scrub:true}});
@@ -832,9 +853,6 @@ function boot(){
     .from('#bars .fill.all', {scaleX:0, transformOrigin:'left', duration:1.6, ease:'power3.out'}, .4);
 
   /* ---- report ---- */
-  gsap.from('#report .rrow', {opacity:0, y:12, duration:.6, stagger:.15, ease:'power2.out', scrollTrigger:{trigger:'#report', start:'top 80%'}});
-  gsap.from('#report .rb', {scaleX:0, transformOrigin:'left', duration:1.4, stagger:.2, ease:'power3.out', scrollTrigger:{trigger:'#report', start:'top 75%'}});
-  gsap.from('#report .box', {opacity:0, y:14, duration:.7, stagger:.12, ease:'power2.out', scrollTrigger:{trigger:'#report', start:'top 82%'}});
 
   /* ---- who it's for: image parallax + cards ---- */
   gsap.fromTo('.who-img img', {yPercent:-5}, {yPercent:5, ease:'none', scrollTrigger:{trigger:'.who-img', start:'top bottom', end:'bottom top', scrub:true}});
