@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%23D43840%27/%3E%3C/svg%3E">
+<title>Auto Dealerships | GMG Savings (concept: The Window Sticker)</title>
+<meta name="description" content="Concept preview: GMG Savings Auto Dealership landing page, The Window Sticker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D43840;--red-h:#A82C32;--ink:#121212;--ink2:#262626;--ink3:#454444;
+  --mute:#5f5f5f;--line:#e7e7e7;--soft:#f6f6f6;--white:#fff;
+  --ease:cubic-bezier(.22,.61,.36,1);--hdr:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--red);display:inline-block}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.04}
+h2{font-size:clamp(32px,4vw,52px);font-weight:900}
+h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.lead{font-size:19px;color:var(--ink3);font-weight:400;line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:16px 26px;border-radius:4px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);text-align:center;line-height:1.2}
+.btn:hover{background:var(--red-h);border-color:var(--red-h)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+/* review tags */
+.tag-c{display:inline-block;vertical-align:middle;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#FFE14D;color:#121212;padding:2px 6px;border-radius:3px;line-height:1.4;margin-left:6px;white-space:nowrap;font-style:normal}
+.tag-n{display:inline-block;vertical-align:middle;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#d9d9d9;color:#333;padding:2px 6px;border-radius:3px;line-height:1.4;margin-left:6px;white-space:nowrap;font-style:normal}
+.ph{background:#FFE14D;color:#121212;font-weight:700;padding:1px 6px;border-radius:3px;font-size:.92em}
+
+/* ---------------- header ---------------- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid rgba(0,0,0,.06);transition:box-shadow .3s var(--ease)}
+.hdr-in{max-width:1280px;margin:0 auto;padding:0 32px;height:var(--hdr);display:flex;align-items:center;gap:28px;transition:height .35s var(--ease)}
+.hdr .logo img{height:40px;width:auto;transition:height .35s var(--ease)}
+.hdr nav{display:flex;gap:26px;margin-left:auto;align-items:center}
+.hdr nav a{font-size:13px;font-weight:600;color:var(--ink2);position:relative;padding:6px 0}
+.hdr nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.hdr nav a:hover::after{transform:scaleX(1)}
+.hdr nav a.btn{padding:12px 18px;font-size:12px;color:#fff}
+.hdr nav a.btn::after{display:none}
+.hdr.small .hdr-in{height:58px}
+.hdr.small .logo img{height:32px}
+.hdr.small{box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.concept{position:fixed;left:12px;bottom:12px;z-index:60;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(18,18,18,.82);color:#fff;padding:6px 10px;border-radius:4px;pointer-events:none}
+
+/* ---------------- hero + window sticker stage ---------------- */
+.ws{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#151a26;color:#fff}
+.ws-par,.ws-push,.ws-layer{position:absolute;inset:0;will-change:transform}
+.ws-stage{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%)}
+.ws-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ws-fgwrap{position:absolute;inset:0;will-change:transform}
+.glass-l{opacity:0;visibility:hidden}
+.ws-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,13,22,.82) 0%,rgba(10,13,22,.62) 34%,rgba(10,13,22,.3) 50%,rgba(10,13,22,0) 66%)}
+.ws-scrim2{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(10,13,22,.55) 0%,rgba(10,13,22,.35) 40%,rgba(10,13,22,0) 62%),linear-gradient(180deg,rgba(10,13,22,.18),rgba(10,13,22,0) 26%)}
+/* hero copy */
+.hero-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%);z-index:3}
+.hero-copy .in{max-width:1280px;margin:0 auto;padding:0 56px}
+.hero-copy .hbox{max-width:620px}
+.hero-copy .eyebrow{color:#fff}
+.hero-copy h1{font-size:clamp(46px,5.9vw,92px);font-weight:900;letter-spacing:-.04em;line-height:.98;margin:18px 0 22px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block}
+.hero-copy .sub{font-size:19px;line-height:1.6;color:rgba(255,255,255,.94);max-width:500px;font-weight:400;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero-copy .sub b{color:#fff;font-weight:700}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.micro{margin-top:16px;font-size:13px;color:rgba(255,255,255,.8);font-weight:500}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.78);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3}
+.scroll-cue i{width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,0));animation:cue 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* pinned sticker copy (full mode only) */
+.ws-copy,.ws-cards,.ws-morph,.ws-close,.ws-sk{display:none}
+.m-full .ws-copy{display:block;position:absolute;left:0;right:0;top:calc(var(--hdr) + 40px);z-index:3;opacity:0;visibility:hidden}
+.ws-copy .in,.ws-close .in{max-width:1280px;margin:0 auto;padding:0 56px}
+.ws-copy h2{font-size:clamp(34px,3.3vw,50px);max-width:540px;color:#fff;margin-top:14px;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.ws-copy .eyebrow{color:#fff}
+.ws-copy p{margin-top:18px;max-width:460px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.92)}
+.m-full .ws-cards{display:block;position:absolute;left:0;right:0;top:0;z-index:4;pointer-events:none}
+.ws-cards .in{max-width:1280px;margin:0 auto;padding:0 56px;position:relative}
+.ws-card{position:absolute;left:56px;top:0;width:340px;background:#fff;color:var(--ink);border-radius:8px;padding:10px 10px 14px;box-shadow:0 18px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden}
+.ws-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.ws-card .n{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;margin:12px 6px 0}
+.ws-card h3{font-size:17px;margin:3px 6px 4px}
+.ws-card .yr{font-size:13px;font-weight:800;color:var(--red);margin:0 6px}
+.m-full .ws-morph{display:block;position:absolute;left:0;right:0;top:0;z-index:4;opacity:0;visibility:hidden}
+.ws-morph .in{max-width:1280px;margin:0 auto;padding:0 56px}
+.ws-morph h2{font-size:clamp(30px,2.9vw,44px);color:#fff;max-width:500px;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.ws-morph .btn{margin-top:26px}
+.m-full .ws-close{display:block;position:absolute;left:0;right:0;bottom:40px;z-index:3}
+.ws-close p{font-size:clamp(22px,2vw,30px);font-weight:900;letter-spacing:-.03em;line-height:1.15;color:#fff;opacity:0;max-width:520px}
+.ws-close p span{color:#ff7a80}
+.m-full .ws-sk{display:block;position:absolute;left:0;top:0;z-index:5;transform-origin:50% 50%;opacity:0;visibility:hidden}
+
+/* ---------------- the sticker ---------------- */
+.sk{width:440px;max-width:100%;background:#fff;color:#121212;border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.42),0 0 0 1px rgba(0,0,0,.04);position:relative;overflow:hidden;font-size:13px;text-align:left}
+.sk::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,240,215,.14) 45%,rgba(255,255,255,0) 60%)}
+.sk-band{height:6px;background:var(--red)}
+.sk-face{padding:16px 20px 14px;background:#fff}
+.sk-hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sk-lab{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.sk-chip{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);border-radius:3px;padding:2px 6px;line-height:1.4}
+.sk-face h3{font-size:24px;font-weight:900;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
+.sk-meta{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d2d2d2;margin-top:12px}
+.sk-meta div{padding:6px 10px}
+.sk-meta div+div{border-left:1px solid #d2d2d2}
+.sk-meta i{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sk-meta b{font-size:13px;font-weight:700}
+.sk-th,.sk-row{display:grid;grid-template-columns:1fr 70px 96px;gap:8px}
+.sk-th{margin-top:14px;padding-bottom:6px;border-bottom:1.5px solid #121212;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sk-th span:last-child,.sk-row .amt{text-align:right}
+.sk-row{align-items:center;padding:9px 4px;margin:0 -4px;border-bottom:1px dotted #bdbdbd;border-radius:2px}
+.sk-row .nm{font-size:13px;font-weight:700;line-height:1.3}
+.sk-row .lf{font-size:12px;font-weight:800;color:var(--red);white-space:nowrap}
+.sk-row .lf .tag-c{margin-left:0;font-size:9px;padding:2px 4px}
+.sk-row .amt{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.sk-row .amt.std{font-size:12px;color:var(--mute);font-weight:600}
+.sk-tot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:12px;padding-top:10px;border-top:2px solid #121212}
+.sk-tot .k{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.sk-tot .k .sk-chip{display:inline-block;margin-top:4px}
+.sk-tot .v{font-size:34px;font-weight:900;color:var(--red);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sk-foot{display:flex;gap:12px;align-items:center;margin-top:12px}
+.sk-bars{width:78px;height:24px;flex:none;background:repeating-linear-gradient(90deg,#121212 0 2px,transparent 2px 4px,#121212 4px 5px,transparent 5px 8px,#121212 8px 11px,transparent 11px 13px,#121212 13px 14px,transparent 14px 17px);opacity:.8}
+.sk-fine{font-size:9.5px;color:var(--mute);line-height:1.35}
+/* report face (pinned morph only) */
+.sk-rep{position:absolute;left:0;right:0;top:6px;bottom:0;background:#fff;clip-path:inset(0 0 100% 0);z-index:2;display:flex;flex-direction:column}
+.sk-wipe{position:absolute;left:0;right:0;top:0;height:2px;background:var(--red);box-shadow:0 0 16px 2px rgba(212,56,64,.6);opacity:0;z-index:5}
+.rep-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--ink);color:#fff}
+.rep-top b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.rep-top .sample{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:4px 8px;white-space:nowrap}
+.rep-body{padding:20px}
+.boxes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+.box{border:1px solid var(--line);border-radius:8px;padding:16px}
+.box .k{font-size:10px;font-weight:800;letter-spacing:.08em;min-height:26px;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.box .v{font-size:30px;font-weight:900;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums;line-height:1}
+.box.main{background:#fff5f5;border-color:#f3c9cb}
+.box.main .v{color:var(--red)}
+.box .s{font-size:11px;color:var(--mute);margin-top:6px}
+.rows{margin-top:18px;display:grid;gap:6px}
+.rrow{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.rrow .name{font-size:14px;font-weight:700}
+.rrow .rt{height:10px;border-radius:5px;background:#f0f0f0;overflow:hidden}
+.rrow .rb{height:100%;background:var(--red);border-radius:5px}
+.rrow.nr .name{color:var(--mute)}
+.rrow.nr .st{font-size:12px;font-weight:700;color:var(--mute);border:1px dashed #c9c9c9;border-radius:4px;padding:3px 8px;justify-self:start}
+.rep-foot{font-size:11px;color:var(--mute);padding:0 20px 16px;margin-top:auto}
+.sk-rep .rep-body{padding:16px 18px}
+.sk-rep .boxes{gap:8px}
+.sk-rep .box{padding:11px 10px}
+.sk-rep .box .k{font-size:9px;min-height:36px}
+.sk-rep .box .v{font-size:22px}
+.sk-rep .box.main .v{font-size:24px}
+.sk-rep .box .s{font-size:9.5px;line-height:1.3}
+.sk-rep .rrow{padding:9px 0;grid-template-columns:1fr .9fr}
+.sk-rep .rrow .name{font-size:13px}
+.sk-rep .rep-foot{font-size:10px;padding:0 18px 14px}
+
+/* static sticker section (mobile + reduced motion) */
+.wss{padding:88px 0;background:#151a26;color:#fff}
+.m-full .wss{display:none}
+.wss .eyebrow{color:#fff}
+.wss h2{color:#fff;margin-top:14px;max-width:760px}
+.wss .lead{color:rgba(255,255,255,.86);margin-top:18px;max-width:720px}
+.wss-fig{position:relative;margin-top:40px;border-radius:8px;overflow:hidden;background:#2a2620}
+.wss-fig>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wss-fig .sk{position:relative;z-index:2}
+.wss-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.wss-list .ws-card{position:static;width:auto;opacity:1;visibility:visible;box-shadow:none}
+.wss-then{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;margin-top:64px}
+.wss-then h3{font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.wss-then .btn{margin-top:22px}
+.report{background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden;border:1px solid var(--line)}
+.wss-close{margin-top:48px;font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15}
+.wss-close span{color:#ff7a80}
+@media (min-width:1100px){
+  .wss-fig{aspect-ratio:16/9}
+  .wss-fig .sk{position:absolute;left:74%;top:50%;transform:translate(-50%,-50%)}
+}
+@media (max-width:1099px){
+  .wss-fig{padding:40px 24px;display:flex;justify-content:flex-end}
+  .wss-fig>img{object-position:70% 50%}
+}
+
+/* ---------------- stat band ---------------- */
+.stats{background:var(--ink);color:#fff;padding:72px 0}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{border-left:1px solid rgba(255,255,255,.14);padding-left:24px}
+.stat .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.stat .v{font-size:clamp(40px,4.4vw,60px);font-weight:900;letter-spacing:-.04em;color:var(--red);line-height:1.05;margin:6px 0 6px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.5em;letter-spacing:-.02em}
+.stat .d{font-size:15px;color:rgba(255,255,255,.82);font-weight:500}
+
+.sec{padding:112px 0}
+.sec-head{max-width:780px}
+.sec-head h2{margin-top:16px}
+.sec-head .lead{margin-top:18px}
+.note{margin-top:28px;font-size:16px;color:var(--ink3);display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.note::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--red)}
+.cap{font-size:12px;color:var(--mute);margin-top:4px}
+
+/* ---------------- image programs ---------------- */
+.reno-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.reno-img{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3.3;background:#333}
+.reno-img img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.reno-img .lbl{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(18,18,18,.82);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:4px}
+.reno-grid h2{margin-top:16px}
+.reno-grid .body{margin-top:18px;color:var(--ink3);font-size:17px}
+.tline{position:relative;margin-top:40px;height:96px}
+.tline .track{position:absolute;left:0;right:0;top:62px;height:3px;background:#d9d9d9;border-radius:2px}
+.tline .track i{position:absolute;inset:0;background:var(--ink);transform-origin:left;border-radius:2px}
+.tnode{position:absolute;top:54px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.tnode b{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.tnode.r b{border-color:var(--red);background:var(--red)}
+.tnode span{margin-top:8px;font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.tnode:first-child{transform:none;align-items:flex-start}
+.tnode:last-child{transform:translateX(-100%);align-items:flex-end}
+.tbr{position:absolute;left:0;right:0;top:0;height:40px}
+.tbr i{position:absolute;left:8px;right:8px;top:24px;height:16px;border:2px solid var(--red);border-bottom:0;border-radius:2px 2px 0 0}
+.tbr span{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:#fff;padding:0 10px;white-space:nowrap}
+
+/* ---------------- beyond the building ---------------- */
+.beyond{background:var(--soft)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:64px}
+.feat.rev .feat-media{order:2}
+.feat h3{font-size:clamp(24px,2.4vw,32px);font-weight:900;letter-spacing:-.03em;margin-top:12px}
+.feat p{margin-top:14px;color:var(--ink3);font-size:17px}
+.feat .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.parcel{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#222}
+.parcel img{width:100%;height:100%;object-fit:cover}
+.parcel svg{position:absolute;inset:0;width:100%;height:100%}
+.parcel svg rect{fill:rgba(212,56,64,.08);stroke:var(--red);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.parcel .lbl{position:absolute;right:16px;top:16px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;padding:6px 10px;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.pair{position:relative;padding:0 0 64px 64px}
+.pair .a{border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+.pair .a img{width:100%;height:100%;object-fit:cover}
+.pair .b{position:absolute;left:0;bottom:0;width:52%;border-radius:8px;overflow:hidden;aspect-ratio:4/3;border:6px solid var(--soft);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.pair .b img{width:100%;height:100%;object-fit:cover}
+.rd{margin-top:56px;padding:18px 22px;border:1px dashed #c9c9c9;border-radius:8px;font-size:15px;color:var(--ink3);background:#fff}
+.rd b{color:var(--ink)}
+
+/* ---------------- dealer groups ---------------- */
+.groups{position:relative;min-height:max(88vh,640px);overflow:hidden;background:#0f1420;color:#fff;display:flex;align-items:flex-end}
+.gr-bg{position:absolute;left:0;right:0;top:-8%;height:116%}
+.gr-stage{position:absolute;left:50%;top:42%;width:max(100%,176vh,1240px);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.gr-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.groups::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,16,26,.9) 0%,rgba(12,16,26,.6) 30%,rgba(12,16,26,0) 56%),linear-gradient(90deg,rgba(12,16,26,.55) 0%,rgba(12,16,26,0) 50%);pointer-events:none;z-index:1}
+.groups .wrap{position:relative;z-index:3;padding-top:104px;padding-bottom:72px;width:100%}
+.groups .eyebrow{color:#fff}
+.groups h2{color:#fff;max-width:640px;margin-top:16px}
+.groups p{margin-top:16px;max-width:560px;color:rgba(255,255,255,.88);font-size:18px}
+.roof{position:absolute;width:0;height:0;z-index:2}
+.roof .dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 0 rgba(212,56,64,.6),0 2px 10px rgba(0,0,0,.5)}
+.roof .ring{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:2px solid var(--red);animation:ring 2.8s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.8);opacity:0}}
+.roof .pill{position:absolute;left:16px;top:-13px;white-space:nowrap;font-size:12px;font-weight:700;background:rgba(18,18,18,.86);border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:4px 9px}
+.gr-count{margin-top:26px;display:inline-flex;align-items:baseline;gap:12px;background:rgba(18,18,18,.6);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:12px 18px}
+.gr-count b{font-size:34px;font-weight:900;color:#ff6b72;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.gr-count span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+
+/* ---------------- how it works (lift apart) ---------------- */
+.how{background:#fff}
+.lift{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;position:relative}
+.lcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px 28px 30px;box-shadow:0 18px 50px rgba(18,18,18,.10)}
+.lcard:nth-child(1){z-index:3}.lcard:nth-child(2){z-index:2}.lcard:nth-child(3){z-index:1}
+.lcard .top{display:flex;align-items:center;justify-content:space-between}
+.lcard .num{width:48px;height:48px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px;background:#fff}
+.lcard svg{width:44px;height:44px}
+.lcard svg *{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lcard svg .r{stroke:var(--red)}
+.lcard h3{margin-top:22px;font-size:21px}
+.lcard p{color:var(--ink3);margin-top:8px;font-size:16px}
+.how .btn.go{margin-top:40px}
+
+/* ---------------- who it's for ---------------- */
+.who4{background:var(--soft)}
+.who-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px}
+.who-col{position:relative}
+.who-img{border-radius:8px;overflow:hidden;aspect-ratio:4/4.4;position:relative;background:#333}
+.who-img img{width:100%;height:114%;object-fit:cover;position:absolute;top:-7%}
+.who-card{position:relative;z-index:2;margin:-72px 24px 0;background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;padding:24px 26px;box-shadow:0 20px 50px rgba(18,18,18,.12)}
+.who-card .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.who-card p{margin-top:8px;color:var(--ink3);font-size:17px}
+
+/* ---------------- results ---------------- */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.res{border:1px solid var(--line);border-radius:8px;padding:30px;background:#fff;position:relative;overflow:hidden}
+.res::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--red)}
+.res .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.res .v{font-size:56px;font-weight:900;letter-spacing:-.04em;color:var(--red);line-height:1;margin:14px 0 6px}
+.res .t{font-size:15px;font-weight:800;color:var(--ink)}
+.res p{color:var(--ink3);font-size:15px;margin-top:10px}
+
+/* ---------------- testimonials ---------------- */
+.tst{padding:0 0 112px}
+.tst-box{position:relative;background:var(--soft);border-radius:8px;padding:56px 64px;min-height:300px}
+.tst-mark{font-size:120px;line-height:.6;font-weight:900;color:var(--red);height:48px}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.slide.on{opacity:1;visibility:visible}
+.slide q{display:block;font-size:clamp(20px,2.1vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.35;quotes:none;max-width:940px}
+.slide .who{margin-top:20px;font-size:14px;color:var(--mute);font-weight:600}
+.slide .who b{color:var(--ink)}
+.dots{display:flex;gap:10px;margin-top:22px}
+.dots button{width:28px;height:4px;border:0;border-radius:2px;background:#d5d5d5;cursor:pointer;padding:0}
+.dots button.on{background:var(--red)}
+
+/* ---------------- objections ---------------- */
+.obj{background:#fff;padding-top:0}
+.obj-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:19px;font-weight:800;letter-spacing:-.01em;position:relative}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:translateY(-70%) rotate(45deg);transition:transform .3s var(--ease)}
+.acc details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.acc p{padding:0 0 22px;color:var(--ink3);font-size:16px;max-width:560px}
+
+/* ---------------- final CTA ---------------- */
+.final{position:relative;background:var(--ink);color:#fff;padding:130px 0;overflow:hidden;text-align:center}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(212,56,64,.22),rgba(212,56,64,0) 45%),linear-gradient(90deg,#121212 0%,#262626 55%,#3a3939 100%)}
+.final svg.bp{position:absolute;left:50%;bottom:0;width:max(1400px,110%);transform:translateX(-50%);opacity:.2;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 25%,#000 75%);mask-image:linear-gradient(180deg,transparent 25%,#000 75%)}
+.final svg.bp path,.final svg.bp line,.final svg.bp rect{fill:none;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.final svg.bp .r{stroke:var(--red);stroke-width:2}
+.final .wrap{position:relative;z-index:2}
+.final h2{color:#fff;max-width:900px;margin:16px auto 0;font-size:clamp(34px,4.4vw,60px)}
+.final .eyebrow{color:#fff}
+.final .sub{margin:20px auto 0;color:rgba(255,255,255,.85);font-size:19px;max-width:600px}
+.final .ctas{justify-content:center}
+.ps{margin-top:30px;font-size:15px;color:rgba(255,255,255,.75)}
+.ps b{color:#fff}
+
+/* ---------------- analysis form ---------------- */
+.cra{background:var(--soft)}
+.cra-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.cra-side .lead{margin-top:16px}
+.cra-side ul{list-style:none;margin-top:28px;display:grid;gap:14px}
+.cra-side li{display:flex;gap:12px;font-weight:600;color:var(--ink2);font-size:16px}
+.cra-side li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.form{background:#fff;border-radius:8px;padding:36px;box-shadow:0 24px 70px rgba(18,18,18,.12);border:1px solid var(--line)}
+.form h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.form .micro2{font-size:13px;color:var(--mute);margin-top:4px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label,.field .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.field input,.field select{height:48px;border:1px solid #cfcfcf;border-radius:4px;padding:0 14px;background:#fff;font-size:16px;transition:border-color .2s,box-shadow .2s;width:100%;appearance:none;-webkit-appearance:none}
+.field select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23454444' stroke-width='2'/%3E%3C/svg%3E") right 12px center/18px no-repeat;padding-right:40px}
+.field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(212,56,64,.14);outline:none}
+.chips{display:flex;gap:10px}
+.chip{height:48px;min-width:96px;border:1px solid #cfcfcf;border-radius:4px;background:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s var(--ease)}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.form .btn{width:100%;margin-top:24px}
+.form .prev{font-size:12px;color:var(--mute);margin-top:12px;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160%);visibility:hidden;z-index:80;background:var(--ink);color:#fff;padding:14px 20px;border-radius:6px;font-size:14px;font-weight:600;box-shadow:0 18px 50px rgba(0,0,0,.35);border-left:4px solid var(--red);transition:transform .45s var(--ease),visibility .45s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+/* ---------------- footer ---------------- */
+.ftr{background:var(--ink);color:rgba(255,255,255,.78);padding:56px 0 40px;font-size:14px}
+.ftr .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.chip-logo{background:#fff;border-radius:6px;padding:10px 14px;display:inline-flex}
+.chip-logo img{height:34px;width:auto}
+.adv{font-weight:500}
+.adv b{color:#fff}
+.legal{margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.55)}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:1100px){
+  .hdr nav a:not(.btn){display:none}
+  .obj-grid,.cra-grid,.reno-grid,.feat,.wss-then{grid-template-columns:1fr;gap:40px}
+  .feat.rev .feat-media{order:0}
+  .acc{margin-top:0}
+}
+@media (max-width:900px){
+  .stats .grid{grid-template-columns:repeat(2,1fr);row-gap:36px}
+  .res-grid,.lift{grid-template-columns:1fr}
+  .wss-list{grid-template-columns:repeat(2,1fr)}
+  .who-pair{grid-template-columns:1fr;gap:48px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  :root{--hdr:62px}
+  .hdr-in{padding:0 16px;gap:12px}
+  .hdr .logo img{height:32px}
+  .hdr nav a.btn{padding:10px 12px;font-size:11px;letter-spacing:.06em}
+  .hdr.small .hdr-in{height:56px}
+  .hdr.small .logo img{height:28px}
+  .hero-copy{top:auto;bottom:0;transform:none;padding-bottom:40px}
+  .hero-copy .in{padding:0 18px}
+  .hero-copy h1{font-size:44px;margin:14px 0 16px}
+  .hero-copy .sub{font-size:16px}
+  .ctas{flex-direction:column;align-items:stretch;margin-top:24px}
+  .ws-stage{transform:translate(-57%,-50%)}
+  .ws-scrim{background:linear-gradient(180deg,rgba(10,13,22,.1) 0%,rgba(10,13,22,.3) 28%,rgba(10,13,22,.86) 56%,rgba(10,13,22,.95) 100%)}
+  .scroll-cue{display:none}
+  .ws{min-height:700px}
+  .sec{padding:76px 0}
+  .wss{padding:72px 0}
+  .wss-fig{padding:28px 14px}
+  .wss-list{grid-template-columns:1fr}
+  .sk-face{padding:14px 14px 12px}
+  .sk-face h3{font-size:21px}
+  .sk-th,.sk-row{grid-template-columns:1fr 64px 70px;gap:6px}
+  .sk-row .nm{font-size:12.5px}
+  .sk-row .amt{font-size:13px}
+  .sk-tot .v{font-size:28px}
+  .stat{padding-left:14px}
+  .tline span{font-size:11px}
+  .pair{padding:0 0 48px 28px}
+  .groups .wrap{padding-top:88px;padding-bottom:48px}
+  .groups{min-height:720px}
+  .gr-stage{width:max(100%,1320px);top:34%;transform:translate(-58%,-50%)}
+  .gr-count b{font-size:28px}
+  .boxes{grid-template-columns:1fr}
+  .box .v{font-size:28px}
+  .rep-body{padding:18px}
+  .rrow{grid-template-columns:1fr;gap:8px}
+  .who-card{margin:-56px 12px 0;padding:20px}
+  .tst-box{padding:36px 22px 30px}
+  .final{padding:88px 0}
+  .form{padding:24px 18px}
+  .fgrid{grid-template-columns:1fr}
+  .res .v{font-size:48px}
+  .concept{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .roof .ring,.scroll-cue i{animation:none}
+  .slide,.toast{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#top" data-go="#top" aria-label="GMG Savings home"><img src="https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/r215rndw/hpr/y4g/8zg/GMG%20Logo.png" alt="GMG Savings" height="40"></a>
+    <nav aria-label="Main">
+      <a href="#how" data-go="#how">How It Works</a>
+      <a href="#qualifies" data-go="#qualifies">What Qualifies</a>
+      <a href="#results" data-go="#results">Results</a>
+      <a href="#analysis" data-go="#analysis">Let's Talk</a>
+      <a class="btn" href="#analysis" data-go="#analysis">Get My Free Analysis</a>
+    </nav>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<div class="concept">Concept preview</div>
+
+<main id="top">
+
+<!-- 1 + 2. HERO that moves to the showroom glass, where the sticker itemizes the building (pinned on desktop) -->
+<section class="ws" id="ws" aria-label="Auto dealerships">
+  <div class="ws-par"><div class="ws-push">
+    <div class="ws-layer hero-l">
+      <div class="ws-stage">
+        <img class="ws-bg" src="assets/hero-2400.webp" srcset="assets/hero-1280.webp 1280w, assets/hero-2400.webp 2400w" sizes="max(100vw,177.78vh)" alt="Modern glass-front car dealership at dusk with rows of cars on a freshly paved, lit lot" fetchpriority="high">
+        <div class="ws-fgwrap"><img class="ws-fg" src="assets/hero-fg-2400.webp" srcset="assets/hero-fg-1280.webp 1280w, assets/hero-fg-2400.webp 2400w" sizes="max(100vw,177.78vh)" alt="" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="ws-layer glass-l" aria-hidden="true">
+      <div class="ws-stage"><img src="assets/glass-2400.webp" srcset="assets/glass-1280.webp 1280w, assets/glass-2400.webp 2400w" sizes="max(100vw,177.78vh)" alt="" loading="lazy"></div>
+    </div>
+  </div></div>
+  <div class="ws-scrim"></div>
+  <div class="ws-scrim2"></div>
+
+  <div class="hero-copy"><div class="in"><div class="hbox">
+    <div class="eyebrow h-in">Auto Dealerships</div>
+    <h1><span class="ln"><span>Your store has</span></span><span class="ln"><span>a window sticker.</span></span></h1>
+    <p class="sub h-in"><b>You've just never read it.</b> A cost segregation study itemizes your building the way you itemize every car on your lot, so the paving, the lighting and the finishes get written off in years, not decades. That's cash back in your dealership now.</p>
+    <div class="ctas h-in">
+      <a class="btn" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+      <a class="btn ghost" href="#sticker" data-go="#sticker">Read the sticker ↓</a>
+    </div>
+    <p class="micro h-in">Free. About 60 seconds. No obligation.</p>
+  </div></div></div>
+  <div class="scroll-cue h-in" aria-hidden="true">Scroll to read the sticker<i></i></div>
+
+  <div class="ws-copy" aria-hidden="true"><div class="in">
+    <div class="eyebrow">The Window Sticker</div>
+    <h2>Every car on your lot comes itemized. Your building never did. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+    <p class="ws-lead">The IRS writes off a commercial building over 39 years. But a lot of what you paid for isn't the structure. It's the paving and the lights out front, the finishes in the showroom, the build-out in the service drive. Much of that can be written off in 5, 7 or 15 years.</p>
+  </div></div>
+
+  <div class="ws-cards" aria-hidden="true"><div class="in">
+    <div class="ws-card"><img src="assets/v-lot.webp" alt=""><div class="n">01 · On the sticker</div><h3>Site work: lot paving &amp; lighting</h3><div class="yr">15-year property</div></div>
+    <div class="ws-card"><img src="assets/v-finishes.webp" alt=""><div class="n">02 · On the sticker</div><h3>Interior finishes &amp; showroom</h3><div class="yr">5–7 year property</div></div>
+    <div class="ws-card"><img src="assets/v-bays.webp" alt=""><div class="n">03 · On the sticker</div><h3>Service bays &amp; equipment-related build-out</h3><div class="yr">Class to confirm <span class="tag-c" title="Confirm the class/life wording for service bay build-out">[CONFIRM class]</span></div></div>
+    <div class="ws-card"><img src="assets/v-structure.webp" alt=""><div class="n">04 · On the sticker</div><h3>Structure</h3><div class="yr">39-year property: the part that stays on the long schedule</div></div>
+  </div></div>
+
+  <div class="ws-morph" aria-hidden="true"><div class="in">
+    <div class="eyebrow" style="color:#fff">Cash Recovery Analysis</div>
+    <h2 style="margin-top:14px">Then your sticker becomes your free Cash Recovery Analysis. <span class="tag-n" title="Line written by Claude">New copy</span></h2>
+    <a class="btn" href="#analysis" data-go="#analysis" tabindex="-1">Get My Free Cash Recovery Analysis</a>
+  </div></div>
+
+  <div class="ws-close" aria-hidden="true"><div class="in"><p>Our engineers itemize every line. <span>You keep the difference.</span></p></div></div>
+
+  <!-- the sticker (pinned) -->
+  <div class="ws-sk" aria-hidden="true">
+    <div class="sk" id="skPin">
+      <div class="sk-band"></div>
+      <div class="sk-face">
+        <div class="sk-hd"><span class="sk-lab">Building sticker</span><span class="sk-chip">Sample</span></div>
+        <h3>Your Store, Itemized</h3>
+        <div class="sk-meta"><div><i>Property</i><b>Your dealership</b></div><div><i>Study</i><b>Cost segregation</b></div></div>
+        <div class="sk-th"><span>Item</span><span>Life</span><span>Est. recovery</span></div>
+        <div class="sk-row"><span class="nm">Site work: lot paving &amp; lighting</span><span class="lf">15-yr</span><span class="amt">$48,600</span></div>
+        <div class="sk-row"><span class="nm">Interior finishes &amp; showroom</span><span class="lf">5–7 yr</span><span class="amt">$57,300</span></div>
+        <div class="sk-row"><span class="nm">Service bays &amp; equipment-related build-out</span><span class="lf"><span class="tag-c" title="Confirm class">[CONFIRM]</span></span><span class="amt">$52,300</span></div>
+        <div class="sk-row"><span class="nm">Structure</span><span class="lf">39-yr</span><span class="amt std">standard</span></div>
+        <div class="sk-tot"><div class="k">Estimated cash recovery<br><span class="sk-chip">Sample</span></div><div class="v" id="skTot">$158,200</div></div>
+        <div class="sk-foot"><span class="sk-bars"></span><span class="sk-fine">Sample figures for illustration only. Your numbers come from your own analysis.</span></div>
+      </div>
+      <div class="sk-rep">
+        <div class="rep-top"><b>Cash Recovery Analysis</b><span class="sample">Sample report</span></div>
+        <div class="rep-body">
+          <div class="boxes">
+            <div class="box main"><div class="k">Estimated Cash Recovery</div><div class="v" id="repV">$186,400</div></div>
+            <div class="box"><div class="k">Incentives Identified</div><div class="v">3</div></div>
+            <div class="box"><div class="k">Additional Incentives Flagged</div><div class="v">6</div><div class="s">*Will review on your call</div></div>
+          </div>
+          <div class="rows">
+            <div class="rrow"><div class="name">Cost Segregation Study</div><div class="rt"><div class="rb" style="width:84%"></div></div></div>
+            <div class="rrow"><div class="name">Worker Opportunity Tax Credits</div><div class="rt"><div class="rb" style="width:30%"></div></div></div>
+            <div class="rrow nr"><div class="name">Property Tax Review</div><div class="st">Not reviewed yet</div></div>
+          </div>
+        </div>
+        <div class="rep-foot">Sample numbers for illustration. Your report uses your own answers.</div>
+      </div>
+      <div class="sk-wipe"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 (mobile / reduced motion). Static window sticker -->
+<section class="wss" id="sticker">
+  <div class="wrap">
+    <div class="eyebrow rv">The Window Sticker</div>
+    <h2 class="rv">Every car on your lot comes itemized. Your building never did. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+    <p class="lead rv">The IRS writes off a commercial building over 39 years. But a lot of what you paid for isn't the structure. It's the paving and the lights out front, the finishes in the showroom, the build-out in the service drive. Much of that can be written off in 5, 7 or 15 years.</p>
+    <div class="wss-fig" id="wssFig">
+      <img src="assets/glass-1280.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="sk" id="skStatic" aria-label="Sample building sticker">
+        <div class="sk-band"></div>
+        <div class="sk-face">
+          <div class="sk-hd"><span class="sk-lab">Building sticker</span><span class="sk-chip">Sample</span></div>
+          <h3>Your Store, Itemized</h3>
+          <div class="sk-meta"><div><i>Property</i><b>Your dealership</b></div><div><i>Study</i><b>Cost segregation</b></div></div>
+          <div class="sk-th"><span>Item</span><span>Life</span><span>Est. recovery</span></div>
+          <div class="sk-row"><span class="nm">Site work: lot paving &amp; lighting</span><span class="lf">15-yr</span><span class="amt">$48,600</span></div>
+          <div class="sk-row"><span class="nm">Interior finishes &amp; showroom</span><span class="lf">5–7 yr</span><span class="amt">$57,300</span></div>
+          <div class="sk-row"><span class="nm">Service bays &amp; equipment-related build-out</span><span class="lf"><span class="tag-c" title="Confirm class">[CONFIRM]</span></span><span class="amt">$52,300</span></div>
+          <div class="sk-row"><span class="nm">Structure</span><span class="lf">39-yr</span><span class="amt std">standard</span></div>
+          <div class="sk-tot"><div class="k">Estimated cash recovery<br><span class="sk-chip">Sample</span></div><div class="v">$<span class="count" data-to="158200" data-fmt="1">158,200</span></div></div>
+          <div class="sk-foot"><span class="sk-bars"></span><span class="sk-fine">Sample figures for illustration only. Your numbers come from your own analysis.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wss-list">
+      <div class="ws-card"><img src="assets/v-lot.webp" alt="Freshly paved dealership lot with LED light poles at dusk" loading="lazy"><div class="n">01</div><h3>Site work: lot paving &amp; lighting</h3><div class="yr">15-year property</div></div>
+      <div class="ws-card"><img src="assets/v-finishes.webp" alt="Showroom with polished tile floors and wood millwork" loading="lazy"><div class="n">02</div><h3>Interior finishes &amp; showroom</h3><div class="yr">5–7 year property</div></div>
+      <div class="ws-card"><img src="assets/v-bays.webp" alt="Bright service bays with lifts and tool cabinets" loading="lazy"><div class="n">03</div><h3>Service bays &amp; equipment-related build-out</h3><div class="yr">Class to confirm <span class="tag-c" title="Confirm class">[CONFIRM class]</span></div></div>
+      <div class="ws-card"><img src="assets/v-structure.webp" alt="Steel frame of a building under construction" loading="lazy"><div class="n">04</div><h3>Structure</h3><div class="yr">39-year property</div></div>
+    </div>
+    <div class="wss-then">
+      <div>
+        <h3 class="rv">Then your sticker becomes your free Cash Recovery Analysis. <span class="tag-n" title="Line written by Claude">New copy</span></h3>
+        <a class="btn rv" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+      </div>
+      <div class="report rv" id="report" aria-label="Sample Cash Recovery Analysis report">
+        <div class="rep-top"><b>Cash Recovery Analysis</b><span class="sample">Sample report</span></div>
+        <div class="rep-body">
+          <div class="boxes">
+            <div class="box main"><div class="k">Estimated Cash Recovery</div><div class="v">$<span class="count" data-to="186400" data-fmt="1">186,400</span></div></div>
+            <div class="box"><div class="k">Incentives Identified</div><div class="v">3</div></div>
+            <div class="box"><div class="k">Additional Incentives Flagged</div><div class="v">6</div><div class="s">*Will review on your call</div></div>
+          </div>
+          <div class="rows">
+            <div class="rrow"><div class="name">Cost Segregation Study</div><div class="rt"><div class="rb" style="width:84%"></div></div></div>
+            <div class="rrow"><div class="name">Worker Opportunity Tax Credits</div><div class="rt"><div class="rb" style="width:30%"></div></div></div>
+            <div class="rrow nr"><div class="name">Property Tax Review</div><div class="st">Not reviewed yet</div></div>
+          </div>
+        </div>
+        <div class="rep-foot">Sample numbers for illustration. Your report uses your own answers.</div>
+      </div>
+    </div>
+    <p class="wss-close rv">Our engineers itemize every line. <span>You keep the difference.</span></p>
+  </div>
+</section>
+
+<!-- 3. Stat band -->
+<section class="stats" aria-label="GMG Savings at a glance">
+  <div class="wrap grid">
+    <div class="stat rv-s"><div class="k">Since</div><div class="v">2004</div><div class="d">finding cash for businesses</div></div>
+    <div class="stat rv-s"><div class="k">Programs</div><div class="v"><span class="count" data-to="100">100</span>+</div><div class="d">programs reviewed</div></div>
+    <div class="stat rv-s"><div class="k">Identified</div><div class="v">$<span class="count" data-to="37">37</span>B+</div><div class="d">identified for businesses <span class="tag-c" title="Confirm this stat with marketing">[CONFIRM]</span></div></div>
+    <div class="stat rv-s"><div class="k">Lookback</div><div class="v"><span class="count" data-to="20">20</span><small> yrs</small></div><div class="d">on improvements you've made</div></div>
+  </div>
+</section>
+
+<!-- 4. Image programs -->
+<section class="sec" id="remodels">
+  <div class="wrap reno-grid">
+    <div class="reno-img rv"><img src="assets/renovation.webp" alt="Dealership facade mid-remodel with scaffolding and new cladding at dusk" loading="lazy"><span class="lbl">Remodel in progress</span></div>
+    <div>
+      <div class="eyebrow rv">Image programs</div>
+      <h2 class="rv">Your brand made you rebuild. Get some of it back. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+      <p class="body rv">Brands may ask dealerships to remodel every five to seven years to keep the image current. Every remodel adds new short-life property, so cost segregation can work again, and again. And you can look back up to 20 years on improvements you've already made.</p>
+      <div class="tline rv" id="tline" aria-label="Timeline: built, remodel, remodel, today, with a lookback of up to 20 years">
+        <div class="tbr"><i aria-hidden="true"></i><span>Look back up to 20 years</span></div>
+        <div class="track"><i></i></div>
+        <div class="tnode" style="left:0"><b></b><span>Built</span></div>
+        <div class="tnode r" style="left:36%"><b></b><span>Remodel</span></div>
+        <div class="tnode r" style="left:70%"><b></b><span>Remodel</span></div>
+        <div class="tnode" style="left:100%"><b></b><span>Today</span></div>
+      </div>
+      <p class="note rv">Lease your building? Improvements you made to leased space can count too.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Beyond the building -->
+<section class="sec beyond" id="qualifies">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">What qualifies</div>
+      <h2 class="rv">Your building is the start, not the whole list. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+    </div>
+    <div class="feat">
+      <div class="feat-media rv"><div class="parcel" id="parcel"><img src="assets/parcel.webp" alt="Top-down aerial of a large dealership parcel with lot, roof and landscaping" loading="lazy">
+        <svg viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true"><rect pathLength="1" x="5" y="4" width="90" height="67" rx="1"/></svg><span class="lbl">Your parcel</span></div></div>
+      <div>
+        <div class="k rv">Property Tax Review</div>
+        <h3 class="rv">Big lot, big parcel, big assessment.</h3>
+        <p class="rv">We look at every property to see whether it's assessed too high, and we follow your county's appeal timing for you.</p>
+      </div>
+    </div>
+    <div class="feat rev">
+      <div class="feat-media rv"><div class="pair"><div class="a"><img src="assets/technician.webp" alt="Young technician working under a car on a lift" loading="lazy"></div><div class="b"><img src="assets/new-hires.webp" alt="Service manager welcoming new team members in the service department" loading="lazy"></div></div></div>
+      <div>
+        <div class="k rv">Worker Opportunity Tax Credits</div>
+        <h3 class="rv">Sales floor, service drive, detail, lot: you hire all year.</h3>
+        <p class="rv">WOTC is a federal credit for hiring from about 10 target groups, including veterans and people coming off unemployment. Our software handles the screening and the state filing. <span class="tag-c" title="WOTC status depends on Congress; confirm evergreen wording with Ryan">[CONFIRM]</span></p>
+      </div>
+    </div>
+    <p class="rd rv"><b>R&amp;D tax credits?</b> If your store looks like a fit, we'll flag it on your call. <span class="tag-c" title="R&amp;D for dealerships is unconfirmed in our pages; ask Ryan">[CONFIRM]</span></p>
+  </div>
+</section>
+
+<!-- 6. Dealer groups -->
+<section class="groups" id="groups">
+  <div class="gr-bg"><div class="gr-stage" id="grStage">
+    <img src="assets/rooftops-2400.webp" srcset="assets/rooftops-1280.webp 1280w, assets/rooftops-2400.webp 2400w" sizes="(max-width:640px) 1280px, 100vw" alt="Aerial view at dusk of several car dealerships along a highway auto row" loading="lazy">
+    <div class="roof" style="left:75.8%;top:59.3%"><span class="ring"></span><span class="dot"></span><span class="pill">Rooftop 1</span></div>
+    <div class="roof" style="left:52.5%;top:47.4%"><span class="ring"></span><span class="dot"></span><span class="pill">Rooftop 2</span></div>
+    <div class="roof" style="left:40%;top:40.7%"><span class="ring"></span><span class="dot"></span><span class="pill">Rooftop 3</span></div>
+    <div class="roof" style="left:31.7%;top:36.3%"><span class="ring"></span><span class="dot"></span><span class="pill">Rooftop 4</span></div>
+    <div class="roof" style="left:27.5%;top:31%"><span class="ring"></span><span class="dot"></span><span class="pill">Rooftop 5</span></div>
+  </div></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Dealer groups</div>
+    <h2 class="rv">Own more than one rooftop? Each store gets its own sticker. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+    <p class="rv">Every property is studied on its own, so one analysis per rooftop shows you the whole group. <span class="tag-c" title="Confirm one-analysis-per-rooftop wording">[CONFIRM]</span></p>
+    <div class="gr-count rv" aria-hidden="true"><b id="grN">5</b><span>rooftops · <em style="font-style:normal" id="grA">5</em> analyses</span></div>
+  </div>
+</section>
+
+<!-- 7. How it works -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">How it works</div>
+      <h2 class="rv">From “maybe” to a real number in 60 seconds.</h2>
+    </div>
+    <div class="lift" id="lift">
+      <div class="lcard"><div class="top"><div class="num">1</div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 16h16M16 23h16M16 30h9"/><path class="r" d="M27 33l3 3 6-7"/></svg></div><h3>Get your free Cash Recovery Analysis.</h3><p>Answer a few questions about your dealership and property. Your report builds instantly.</p></div>
+      <div class="lcard"><div class="top"><div class="num">2</div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h24v16H18l-6 5v-5H8z"/><path class="r" d="M22 32v2h12l6 5v-5h2V20h-6"/></svg></div><h3>Talk it through.</h3><p>A GMG Savings team leader walks you through every number and the other programs worth a look.</p></div>
+      <div class="lcard"><div class="top"><div class="num">3</div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V20h28v20M10 20l14-10 14 10"/><path class="r" d="M16 40V28h8v12M30 26v6"/></svg></div><h3>We do the engineering.</h3><p>Our engineers complete the study and work with your team to put it to use.</p></div>
+    </div>
+    <a class="btn go rv" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+  </div>
+</section>
+
+<!-- 8. Who it's for -->
+<section class="sec who4" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Who it's for</div>
+      <h2 class="rv">Built for the people who built the store. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+    </div>
+    <div class="who-pair">
+      <div class="who-col">
+        <div class="who-img rv"><img src="assets/principal.webp" alt="Family dealership owner standing on his lot at dusk in front of the showroom" loading="lazy"></div>
+        <div class="who-card rv-w"><div class="k">Dealer principals &amp; owners</div><p>You've rebuilt this store more than once to keep the brand happy. Cost segregation puts some of that money back in the dealership you're handing to the next generation.</p></div>
+      </div>
+      <div class="who-col">
+        <div class="who-img rv"><img src="assets/controller.webp" alt="Dealership controller reviewing printed reports at her desk" loading="lazy"></div>
+        <div class="who-card rv-w"><div class="k">Controllers &amp; CFOs</div><p>Your office is already full with month-end and factory statements. Your part is about 60 seconds; our engineers do the rest and hand your team clear, documented numbers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Results -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Results</div>
+      <h2 class="rv">Real stores. Real cash back. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+    </div>
+    <div class="res-grid">
+      <div class="res rv-r"><div class="k">Family Owned Dealership</div><div class="v">$475K</div><div class="t">Saved with Cost Segregation</div><p>Applied cost segregation to a newly remodeled service center and showroom, capturing nearly half a million in accelerated depreciation.</p></div>
+      <div class="res rv-r"><div class="k">Multi-Location Dealer Group</div><div class="v">$280K</div><div class="t">Claimed with R&amp;D Credits <span class="tag-c" title="R&amp;D-for-software claim has no backing in our pages; confirm or drop">[CONFIRM]</span></div><p>Earned credits by upgrading internal CRM systems, implementing new customer portal technology, and investing in backend integration tools.</p></div>
+      <div class="res rv-r"><div class="k">Independent Auto Dealer</div><div class="v">$95K</div><div class="t">Captured with WOTC</div><p>By revamping their hiring process and integrating WOTC tracking, this dealership claimed $95,000 in staffing-related credits.</p></div>
+    </div>
+    <p class="cap" style="margin-top:14px"><span class="tag-c" style="margin-left:0" title="Source unknown; confirm these case studies are approved">[CONFIRM]</span> case studies copied word for word from the live page; source unknown</p>
+  </div>
+</section>
+
+<!-- 10. Testimonials -->
+<section class="tst" aria-label="What dealers say">
+  <div class="wrap">
+    <div class="tst-box rv">
+      <div class="tst-mark" aria-hidden="true">“</div>
+      <div class="slides" id="slides">
+        <figure class="slide on"><q>We had no idea Cost Segregation applied to our dealership. GMG identified opportunities we never would have found on our own—and helped us recover hundreds of thousands in missed tax savings.</q><figcaption class="who"><b>Ben M.</b>, Dealer Principal</figcaption></figure>
+        <figure class="slide"><q>We thought credits like R&amp;D didn’t apply to dealerships. Turns out, modernizing our systems and enhancing customer experience with new software qualified. GMG made the process incredibly easy to understand.</q><figcaption class="who"><b>Julia R.</b>, General Manager <span class="tag-c" title="R&amp;D claim unconfirmed">[CONFIRM R&amp;D]</span></figcaption></figure>
+        <figure class="slide"><q>The WOTC credits helped cover onboarding costs for multiple new hires, from paperwork and background checks to initial training expenses. It gave us a financial cushion during a tight labor market.</q><figcaption class="who"><b>Trevor D.</b>, HR Director <span class="tag-c" title="&quot;Tight labor market&quot; may date itself">[CONFIRM]</span></figcaption></figure>
+      </div>
+      <div class="dots" id="dots" role="tablist" aria-label="Choose a testimonial"><button class="on" aria-label="Testimonial 1"></button><button aria-label="Testimonial 2"></button><button aria-label="Testimonial 3"></button></div>
+      <p class="cap" style="margin-top:16px"><span class="tag-c" style="margin-left:0" title="Source unknown; confirm">[CONFIRM]</span> testimonials copied word for word from the live page; source unknown</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Objections -->
+<section class="sec obj">
+  <div class="wrap obj-grid">
+    <div>
+      <div class="eyebrow rv">Good questions</div>
+      <h2 class="rv" style="margin-top:16px">What dealers usually ask first. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+    </div>
+    <div>
+      <div class="acc rv">
+        <details open><summary>“My accountant already handles this.”</summary><p>Great. We work alongside your team and hand over engineering-backed numbers they can use.</p></details>
+        <details><summary>“We remodel every few years.”</summary><p>That's when it works best. Each remodel adds new short-life property, and you can look back up to 20 years on improvements.</p></details>
+        <details><summary>“We lease our building.”</summary><p>Improvements you made to leased space can count too.</p></details>
+        <details><summary>“My office doesn't have time for this.”</summary><p>Your part is about 60 seconds. We handle the engineering.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Final CTA -->
+<section class="final" id="final">
+  <svg class="bp" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <line pathLength="1" x1="0" y1="470" x2="1400" y2="470"/>
+    <path pathLength="1" d="M300 470V236H1100V470"/>
+    <path pathLength="1" d="M270 236H1130V204H270Z"/>
+    <path pathLength="1" d="M300 330H1100"/>
+    <path pathLength="1" d="M380 236V470M460 236V470M540 236V470M620 236V470M700 236V470M780 236V470M860 236V470M940 236V470M1020 236V470"/>
+    <path pathLength="1" d="M410 470c4-20 18-30 40-32h70c18 2 30 12 34 32M640 470c4-20 18-30 40-32h70c18 2 30 12 34 32"/>
+    <path pathLength="1" d="M120 470V250M108 250H146M1280 470V260M1266 260H1304"/>
+    <path pathLength="1" d="M330 500l-24 18M450 500l-24 18M570 500l-24 18M690 500l-24 18M810 500l-24 18M930 500l-24 18M1050 500l-24 18"/>
+    <rect pathLength="1" class="r" x="872" y="352" width="56" height="78"/>
+    <path pathLength="1" class="r" d="M880 368H920M880 380H912M880 392H916M880 412H920"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow rv">Your next step</div>
+    <h2 class="rv">Every car on your lot has a sticker. Get one for your store. <span class="tag-n" title="Heading written by Claude">New copy</span></h2>
+    <p class="sub rv">See what your dealership qualifies for. Free, about 60 seconds, no obligation.</p>
+    <div class="ctas rv">
+      <a class="btn" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+      <a class="btn ghost" href="#analysis" data-go="#analysis">Let's Talk</a>
+    </div>
+    <p class="ps rv"><b>P.S.</b> Own more than one rooftop? Each store gets its own analysis. <span class="tag-c" title="Confirm">[CONFIRM]</span></p>
+  </div>
+</section>
+
+<!-- Cash Recovery Analysis form (mimics the live calculator) -->
+<section class="sec cra" id="analysis">
+  <div class="wrap cra-grid">
+    <div class="cra-side">
+      <div class="eyebrow rv">Free Cash Recovery Analysis</div>
+      <h2 class="rv" style="margin-top:16px">Get My Free Cash Recovery Analysis</h2>
+      <p class="lead rv">Free. About 60 seconds. No obligation.</p>
+      <ul class="rv">
+        <li>Answer a few questions about your dealership and property.</li>
+        <li>Your report builds instantly.</li>
+        <li>A GMG Savings team leader walks you through every number.</li>
+      </ul>
+    </div>
+    <form class="form rv" id="craForm" novalidate>
+      <h3>Tell us about your dealership</h3>
+      <p class="micro2">Preview of the live calculator. <span class="tag-n" title="On the live page this is the real calculator component">Mock form</span></p>
+      <div class="fgrid">
+        <div class="field full"><label for="f-ind">Industry</label>
+          <select id="f-ind" required><option value="">Select your industry</option><option>Hotel</option><option>Manufacturing</option><option>Restaurant</option><option selected>Auto Dealership</option><option>Software/IT</option><option>BioTech/BioMed</option><option>Funeral Home</option><option>Accounting/CPA</option><option>Grocery Store</option><option>Architectural/Engineering</option><option>Medical</option><option>Commercial Contractor</option><option>Salon/Spa</option><option>Staffing Company</option><option>Other</option></select></div>
+        <div class="field"><label for="f-emp"># of Employees</label><input id="f-emp" type="number" min="0" inputmode="numeric" placeholder="e.g. 60"></div>
+        <div class="field"><label for="f-bld"># of Buildings</label><input id="f-bld" type="number" min="0" inputmode="numeric" placeholder="e.g. 1"></div>
+        <div class="field full"><span class="lbl" id="own-l">Do you own your building?</span><div class="chips" role="group" aria-labelledby="own-l"><button type="button" class="chip" aria-pressed="false">Yes</button><button type="button" class="chip" aria-pressed="false">No</button></div></div>
+        <div class="field"><label for="f-fn">First name</label><input id="f-fn" type="text" autocomplete="given-name"></div>
+        <div class="field"><label for="f-em">Email</label><input id="f-em" type="email" autocomplete="email"></div>
+      </div>
+      <button class="btn" type="submit">Get My Free Cash Recovery Analysis</button>
+      <p class="prev">This preview doesn't send anything.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="row">
+      <span class="chip-logo"><img src="https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/r215rndw/hpr/y4g/8zg/GMG%20Logo.png" alt="GMG Savings" height="34" loading="lazy"></span>
+      <div class="adv"><span class="ph">[ADVISOR NAME]</span>, <b>GMG Advisor</b> · <span class="ph">[PHONE]</span> · <span class="ph">[EMAIL]</span></div>
+    </div>
+    <div class="legal"><span>© GMG Savings</span><span>Concept preview. Advisor details fill in by advisor ID on the live page.</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Preview only — nothing was submitted.</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var SHOT = Q.has('shot') ? parseInt(Q.get('shot'),10)||0 : null;
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('reduce');
+var WIDE = matchMedia('(min-width: 1025px)').matches;
+var FINE = matchMedia('(pointer: fine)').matches;
+var HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
+var FULL = HAS_GSAP && WIDE && !REDUCE && window.innerHeight >= 680;
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+document.documentElement.classList.add(FULL ? 'm-full' : 'm-lite');
+if (SHOT !== null && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (FULL) $$('.ws-morph .btn').forEach(function(b){ b.removeAttribute('tabindex'); });
+
+var hdr = $('#hdr'), prog = $('#prog');
+function onScrollHeader(y){
+  hdr.classList.toggle('small', y > 40);
+  var max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y/max) : 0) + ')';
+}
+
+/* toast + form (work without GSAP too) */
+var toast = $('#toast'), tT;
+function showToast(){ toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(function(){ toast.classList.remove('on'); }, 3800); }
+$('#craForm').addEventListener('submit', function(e){ e.preventDefault(); showToast(); });
+$$('.chip').forEach(function(c){ c.addEventListener('click', function(){ $$('.chip').forEach(function(o){ o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); }); }); });
+
+/* testimonials slider */
+var slides = $$('#slides .slide'), dots = $$('#dots button'), cur = 0, sT;
+function go(i){ cur = (i + slides.length) % slides.length; slides.forEach(function(s,k){ s.classList.toggle('on', k === cur); }); dots.forEach(function(d,k){ d.classList.toggle('on', k === cur); }); }
+function auto(){ clearInterval(sT); if (!REDUCE) sT = setInterval(function(){ go(cur+1); }, 7000); }
+dots.forEach(function(d,k){ d.addEventListener('click', function(){ go(k); auto(); }); });
+auto();
+
+var lenis = null, pinST = null;
+function goTo(sel){
+  var el = sel === '#top' ? 0 : $(sel); if (el === null) return;
+  if (sel === '#sticker' && FULL && pinST){ var y = pinST.start + (pinST.end - pinST.start) * .58; if (lenis) lenis.scrollTo(y, {duration: 1.8}); else window.scrollTo({top: y, behavior: 'smooth'}); return; }
+  if (lenis) lenis.scrollTo(el, {offset: sel === '#top' ? 0 : -56, duration: 1.4});
+  else if (el === 0) window.scrollTo({top:0, behavior: REDUCE ? 'auto' : 'smooth'});
+  else window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 56, behavior: REDUCE ? 'auto' : 'smooth'});
+}
+$$('[data-go]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); goTo(a.getAttribute('data-go')); }); });
+window.addEventListener('scroll', function(){ if (!lenis) onScrollHeader(window.scrollY); }, {passive:true});
+onScrollHeader(window.scrollY);
+
+function fmt(n, comma){ n = Math.round(n); return comma ? n.toLocaleString('en-US') : String(n); }
+function money(n){ return '$' + fmt(n, true); }
+
+/* stage geometry: the 16:9 "cover" box every hero layer sits in */
+function stageBox(vw, vh){ var W = Math.max(vw, vh*16/9), H = Math.max(vw*9/16, vh); return {W:W, H:H, L:(vw-W)/2, T:(vh-H)/2}; }
+
+/* put the sticker on the showroom glass (glass runs ~10%-100% across, ~37%-86% down the plate) */
+var skWrap = $('.ws-sk'), skPin = $('#skPin');
+function placePin(){
+  if (!FULL) return;
+  var sec = $('#ws'), vw = sec.clientWidth, vh = sec.clientHeight, b = stageBox(vw, vh), hh = hdr.offsetHeight;
+  var h = skPin.offsetHeight, w = 440;
+  var sc = Math.min(b.W*.27/w, (vh - hh - 64)/h, 1.25);
+  var cx = b.L + .74*b.W, cy = b.T + .60*b.H;
+  cx = Math.min(cx, vw - 36 - w*sc/2);
+  var copyRight = Math.max(0,(vw-1280)/2) + 56 + 540 + 32;
+  cx = Math.max(cx, Math.min(copyRight + w*sc/2, vw - 36 - w*sc/2));
+  cy = Math.max(Math.min(cy, vh - 28 - h*sc/2), hh + 20 + h*sc/2);
+  skWrap.style.left = (cx - w/2) + 'px'; skWrap.style.top = (cy - h/2) + 'px';
+  gsap.set(skWrap, {scale: sc});
+  // vignette cards + morph line sit below the section heading
+  var copy = $('.ws-copy'), h2 = $('.ws-copy h2');
+  var top = copy.offsetTop + h2.offsetTop + h2.offsetHeight + 30;
+  $('.ws-cards').style.top = top + 'px';
+  $('.ws-morph').style.top = (copy.offsetTop) + 'px';
+  // keep cards clear of the closing line
+  var cardsH = Math.max.apply(null, $$('.ws-cards .ws-card').map(function(c){ return c.offsetHeight; }));
+  var room = vh - 40 - $('.ws-close p').offsetHeight - 24 - top;
+  var cs = Math.min(1, room / cardsH);
+  $$('.ws-cards .ws-card').forEach(function(c){ c.style.transformOrigin = '0 0'; c.style.scale = cs < 1 ? String(Math.max(cs,.6)) : ''; });
+  // hero zoom aims at the showroom glass in the hero plate
+  gsap.set('.hero-l', {transformOrigin: (b.L + .60*b.W) + 'px ' + (b.T + .47*b.H) + 'px'});
+}
+
+function boot(){
+  if (!HAS_GSAP) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var scrub = SHOT !== null ? true : 0.9;
+
+  if (window.Lenis && FINE && !REDUCE && SHOT === null){
+    lenis = new Lenis({duration: 1.2, smoothWheel: true});
+    lenis.on('scroll', function(e){ ScrollTrigger.update(); onScrollHeader(e.scroll); });
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* ---- hero intro: calm push-in, lines rise ---- */
+  var intro = gsap.timeline({defaults:{ease:'power3.out'}});
+  if (!REDUCE){
+    intro.fromTo('.ws-push', {scale:1.02}, {scale:1.06, duration:6, ease:'power2.out'}, 0)
+         .from('.hero-l', {opacity:0, duration:1.4, ease:'power1.out'}, 0)
+         .from('.ws-fgwrap', {xPercent:1.2, duration:3.2, ease:'power2.out'}, 0)
+         .from('.hero-copy .eyebrow', {y:16, opacity:0, duration:.9}, .25)
+         .from('.hero-copy .ln > span', {yPercent:105, duration:1.15, stagger:.14}, .35)
+         .from('.hero-copy .sub, .hero-copy .ctas, .hero-copy .micro', {y:20, opacity:0, duration:.9, stagger:.12}, .8)
+         .from('.scroll-cue', {opacity:0, duration:1}, 1.4);
+  } else { gsap.set('.ws-push', {scale:1.04}); }
+
+  /* ---- mouse parallax: the front row of cars moves more than the building ---- */
+  if (FINE && !REDUCE && SHOT === null){
+    var bx = gsap.quickTo('.ws-par', 'x', {duration:1.4, ease:'power3.out'}), by = gsap.quickTo('.ws-par', 'y', {duration:1.4, ease:'power3.out'});
+    var fx = gsap.quickTo('.ws-fg', 'x', {duration:1.2, ease:'power3.out'}), fy = gsap.quickTo('.ws-fg', 'y', {duration:1.2, ease:'power3.out'});
+    var cx = gsap.quickTo('.hero-copy .hbox', 'x', {duration:1.6, ease:'power3.out'});
+    window.addEventListener('mousemove', function(e){ var nx = e.clientX/innerWidth - .5, ny = e.clientY/innerHeight - .5; bx(-nx*14); by(-ny*8); fx(-nx*16); fy(-ny*6); cx(nx*6); }, {passive:true});
+  }
+
+  /* ---- THE WINDOW STICKER ---- */
+  if (FULL){
+    placePin();
+    var rows = $$('#skPin .sk-row'), cards = $$('.ws-cards .ws-card'), tot = $('#skTot'), repV = $('#repV');
+    var amounts = [48600, 57300, 52300, 0], cum = [], s = 0;
+    amounts.forEach(function(a){ s += a; cum.push(s); });
+    var tObj = {v:0}, rObj = {v:158200};
+    tot.textContent = money(0);
+    gsap.set(rows, {opacity:0, x:-8});
+    var tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{trigger:'#ws', start:'top top', end:'+=540%', pin:true, scrub:scrub, anticipatePin:1}});
+    pinST = tl.scrollTrigger;
+    tl.to('.hero-copy', {autoAlpha:0, y:-40, duration:.06, ease:'power1.in'}, 0)
+      .to('.scroll-cue', {autoAlpha:0, duration:.03}, 0)
+      .to('.hero-l', {scale:1.7, duration:.16, ease:'power1.in'}, 0)
+      .to('.ws-fgwrap', {yPercent:1.2, scale:1.02, duration:.12, ease:'power1.in'}, 0)
+      .fromTo('.glass-l', {scale:1.18}, {scale:1, duration:.1, ease:'power1.out'}, .1)
+      .fromTo('.glass-l', {autoAlpha:0}, {autoAlpha:1, duration:.035, ease:'power1.inOut'}, .105)
+      .to('.ws-scrim2', {opacity:1, duration:.06}, .12)
+      .to('.ws-copy', {autoAlpha:1, duration:.05}, .15)
+      .fromTo('.ws-copy .eyebrow, .ws-copy h2, .ws-copy p', {y:24}, {y:0, duration:.07, ease:'power2.out', stagger:.01}, .15)
+      .fromTo(skWrap, {autoAlpha:0, y:90, rotation:-4}, {autoAlpha:1, y:0, rotation:0, duration:.08, ease:'power2.out'}, .2)
+      .to('.ws-copy .ws-lead', {autoAlpha:0, y:-10, duration:.03}, .3);
+    var t0 = .32, step = .09;
+    rows.forEach(function(r,i){
+      var t = t0 + i*step;
+      tl.to(r, {opacity:1, x:0, duration:.02, ease:'power2.out'}, t)
+        .fromTo(r, {backgroundColor:'rgba(212,56,64,.14)'}, {backgroundColor:'rgba(212,56,64,0)', duration:.05}, t + .01)
+        .fromTo(cards[i], {autoAlpha:0, y:18}, {autoAlpha:1, y:0, duration:.03, ease:'power2.out'}, t)
+        .to(tObj, {v:cum[i], duration:.045, ease:'power1.out', onUpdate:function(){ tot.textContent = money(tObj.v); }}, t + .01);
+      if (i < rows.length - 1) tl.to(cards[i], {autoAlpha:0, y:-10, duration:.025, ease:'power1.in'}, t + step - .02);
+    });
+    tl.to(cards[3], {autoAlpha:0, y:-10, duration:.03}, .7)
+      .fromTo('#skTot', {scale:1}, {scale:1.08, duration:.02, ease:'power1.out', transformOrigin:'100% 100%'}, .7)
+      .to('#skTot', {scale:1, duration:.03}, .72)
+      /* morph: the sticker turns into the CRA sample report */
+      .to('#skPin .sk-wipe', {opacity:1, duration:.005}, .76)
+      .fromTo('#skPin .sk-wipe', {top:'0%'}, {top:'100%', duration:.08, ease:'power1.inOut'}, .76)
+      .fromTo('#skPin .sk-face', {clipPath:'inset(0% 0% 0% 0%)'}, {clipPath:'inset(100% 0% 0% 0%)', duration:.08, ease:'power1.inOut'}, .76)
+      .fromTo('#skPin .sk-rep', {clipPath:'inset(0% 0% 100% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:.08, ease:'power1.inOut'}, .76)
+      .to('#skPin .sk-wipe', {opacity:0, duration:.01}, .84)
+      .to('.ws-copy', {autoAlpha:0, duration:.04}, .76)
+      .fromTo('.ws-morph', {autoAlpha:0, y:16}, {autoAlpha:1, y:0, duration:.05, ease:'power2.out'}, .8)
+      .fromTo(rObj, {v:158200}, {v:186400, duration:.06, ease:'power1.out', onUpdate:function(){ repV.textContent = money(rObj.v); }}, .84)
+      .from('#skPin .sk-rep .rb', {scaleX:0, transformOrigin:'left', duration:.05, stagger:.015, ease:'power2.out'}, .84)
+      .fromTo('.ws-close p', {opacity:0, y:18}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, .88)
+      .to({}, {duration:.06}, .94);
+  } else {
+    /* lite: hero layers drift at different speeds as it scrolls away */
+    if (!REDUCE){
+      gsap.to('.hero-l .ws-bg', {yPercent:2.5, ease:'none', scrollTrigger:{trigger:'#ws', start:'top top', end:'bottom top', scrub:true}});
+      gsap.to('.ws-fgwrap', {yPercent:-.8, ease:'none', scrollTrigger:{trigger:'#ws', start:'top top', end:'bottom top', scrub:true}});
+      var srows = $$('#skStatic .sk-row');
+      gsap.set(srows, {opacity:0, x:-8});
+      gsap.from('#skStatic', {y:50, rotation:-3, opacity:0, duration:1, ease:'power2.out', scrollTrigger:{trigger:'#wssFig', start:'top 78%'}});
+      gsap.to(srows, {opacity:1, x:0, duration:.5, stagger:.32, ease:'power2.out', delay:.5, scrollTrigger:{trigger:'#wssFig', start:'top 78%'}});
+      gsap.from('.wss-list .ws-card', {y:24, opacity:0, duration:.8, ease:'power2.out', stagger:.12, scrollTrigger:{trigger:'.wss-list', start:'top 88%'}});
+    }
+  }
+
+  if (REDUCE) { done(); return; }
+
+  /* ---- generic fade-ups ---- */
+  $$('.rv').forEach(function(el){
+    if (el.closest('#ws')) return;
+    gsap.from(el, {y:26, opacity:0, duration:.95, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 90%'}});
+  });
+  gsap.from('.rv-s', {y:20, opacity:0, duration:.9, ease:'power2.out', stagger:.1, scrollTrigger:{trigger:'.stats', start:'top 85%'}});
+  gsap.from('.rv-r', {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:.14, scrollTrigger:{trigger:'.res-grid', start:'top 88%'}});
+
+  /* ---- count-ups ---- */
+  $$('.count').forEach(function(el){
+    var to = parseFloat(el.getAttribute('data-to')), comma = el.hasAttribute('data-fmt'), o = {v:0};
+    el.textContent = fmt(0, comma);
+    gsap.to(o, {v:to, duration: to > 1000 ? 2.2 : 1.6, ease:'power2.out', onUpdate:function(){ el.textContent = fmt(o.v, comma); },
+      scrollTrigger:{trigger:el, start:'top 88%'}});
+  });
+
+  /* ---- static report ---- */
+  gsap.from('#report .rb', {scaleX:0, transformOrigin:'left', duration:1.4, stagger:.2, ease:'power3.out', scrollTrigger:{trigger:'#report', start:'top 75%'}});
+
+  /* ---- image programs: photo drifts, timeline draws ---- */
+  gsap.fromTo('.reno-img img', {yPercent:-4}, {yPercent:4, ease:'none', scrollTrigger:{trigger:'.reno-img', start:'top bottom', end:'bottom top', scrub:true}});
+  var tlx = gsap.timeline({scrollTrigger:{trigger:'#tline', start:'top 85%'}});
+  tlx.from('#tline .track i', {scaleX:0, duration:1.4, ease:'power2.inOut'})
+     .from('#tline .tnode', {opacity:0, y:8, duration:.5, stagger:.3, ease:'back.out(2)'}, .1)
+     .from('#tline .tbr i', {scaleX:0, duration:1.1, ease:'power2.inOut'}, .9)
+     .from('#tline .tbr span', {opacity:0, y:6, duration:.6}, 1.5);
+
+  /* ---- beyond: parcel outline, photo pair drift ---- */
+  var pr = $('#parcel rect');
+  gsap.set(pr, {attr:{'stroke-dasharray':'1 1', 'stroke-dashoffset':1}});
+  gsap.to(pr, {attr:{'stroke-dashoffset':0}, duration:1.8, ease:'power2.inOut', scrollTrigger:{trigger:'#parcel', start:'top 75%'},
+    onComplete:function(){ gsap.set(pr, {attr:{'stroke-dasharray':'.012 .008', 'stroke-dashoffset':0}}); }});
+  gsap.from('#parcel .lbl', {opacity:0, y:-8, duration:.7, delay:1.4, scrollTrigger:{trigger:'#parcel', start:'top 75%'}});
+  gsap.fromTo('.pair .a img', {yPercent:-3}, {yPercent:3, scale:1.06, ease:'none', scrollTrigger:{trigger:'.pair', start:'top bottom', end:'bottom top', scrub:true}});
+  gsap.fromTo('.pair .b', {y:40}, {y:-20, ease:'none', scrollTrigger:{trigger:'.pair', start:'top bottom', end:'bottom top', scrub:true}});
+
+  /* ---- dealer groups: rooftops light up one by one ---- */
+  gsap.fromTo('.gr-bg', {yPercent:-5}, {yPercent:5, ease:'none', scrollTrigger:{trigger:'.groups', start:'top bottom', end:'bottom top', scrub:true}});
+  var roofs = $$('.roof'), grN = $('#grN'), grA = $('#grA');
+  gsap.set(roofs, {opacity:0, scale:.4});
+  var gt = gsap.timeline({scrollTrigger:{trigger:'.groups', start:'top 55%'}});
+  roofs.forEach(function(r,i){
+    gt.to(r, {opacity:1, scale:1, duration:.45, ease:'back.out(2)', onStart:function(){ grN.textContent = i+1; grA.textContent = i+1; }}, i*.42);
+  });
+  grN.textContent = '0'; grA.textContent = '0';
+
+  /* ---- how it works: the steps lift apart from a stack ---- */
+  var lcards = $$('.lcard');
+  if (WIDE){
+    gsap.fromTo(lcards, {
+      x:function(i,el){ return lcards[1].offsetLeft - el.offsetLeft + (i-1)*10; },
+      y:function(i){ return i*-12; }, rotation:function(i){ return (i-1)*-1.5; }
+    }, {x:0, y:0, rotation:0, ease:'power2.inOut', stagger:0,
+      scrollTrigger:{trigger:'#lift', start:'top 82%', end:'top 38%', scrub:SHOT !== null ? true : .8, invalidateOnRefresh:true}});
+  } else {
+    gsap.from(lcards, {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:.15, scrollTrigger:{trigger:'#lift', start:'top 85%'}});
+  }
+
+  /* ---- who it's for ---- */
+  $$('.who-img img').forEach(function(im){ gsap.fromTo(im, {yPercent:-4}, {yPercent:4, ease:'none', scrollTrigger:{trigger:im.parentNode, start:'top bottom', end:'bottom top', scrub:true}}); });
+  $$('.rv-w').forEach(function(c){ gsap.from(c, {y:34, opacity:0, duration:.9, ease:'power2.out', scrollTrigger:{trigger:c, start:'top 92%'}}); });
+
+  /* ---- final CTA linework ---- */
+  var lines = $$('.final svg.bp path, .final svg.bp line, .final svg.bp rect');
+  gsap.set(lines, {attr:{'stroke-dasharray':1, 'stroke-dashoffset':1}});
+  gsap.to(lines, {attr:{'stroke-dashoffset':0}, duration:2.4, ease:'power2.inOut', stagger:.1, scrollTrigger:{trigger:'.final', start:'top 75%'}});
+
+  done();
+
+  function done(){
+    var rT; window.addEventListener('resize', function(){ clearTimeout(rT); rT = setTimeout(function(){ placePin(); ScrollTrigger.refresh(); }, 150); });
+    if (document.fonts) document.fonts.ready.then(function(){ placePin(); ScrollTrigger.refresh(); });
+    if (SHOT !== null){
+      intro.progress(1);
+      window.scrollTo(0, SHOT);
+      onScrollHeader(SHOT);
+      ScrollTrigger.refresh();
+      window.scrollTo(0, SHOT);
+      setTimeout(function(){
+        ScrollTrigger.update();
+        ScrollTrigger.getAll().forEach(function(st){ if (st.animation && !st.vars.scrub && (st.progress === 1 || st.isActive || st.start < SHOT + innerHeight)) st.animation.progress(1); });
+        onScrollHeader(SHOT);
+      }, 60);
+    }
+  }
+}
+
+var started = false;
+function start(){ if (started) return; started = true; boot(); }
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(start); setTimeout(start, 2500); } else start();
+})();
+</script>
+</body>
+</html>

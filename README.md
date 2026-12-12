@@ -12,3 +12,4 @@ Pages:
 - Stryde recruiting motion graphic: https://gmgos.github.io/gmg-previews/stryde-recruiting-motion.html (copy of stryde-recruiting/motion-graphic/stryde-recruiting.html)
 - Big Daddy Services full-motion page (draft for Ryan, Dec 2026): https://gmgos.github.io/gmg-previews/big-daddy-services/ (copy of agency-work/newton/big-daddy-services)
 - Cost Segregation "X-Ray" concept (for Ryan + Kendra, Dec 2026): https://gmgos.github.io/gmg-previews/cost-segregation-xray/ (copy of GMG-Client-Facing/mockups/cost-segregation-xray)
+- Auto Dealership "Window Sticker" concept (for Ryan + Kendra, Dec 2026): https://gmgos.github.io/gmg-previews/auto-dealership-concept/ (copy of GMG-Client-Facing/mockups/auto-dealership-concept)
