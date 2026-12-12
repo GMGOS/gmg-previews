@@ -186,8 +186,43 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .wc h3{font-size:20px}
 .wc p{margin-top:8px;color:var(--ink3);font-size:16px}
 .wc .eg{display:block;margin-top:12px;font-size:13px;font-weight:600;color:var(--mute);font-style:italic}
-.who-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.who-row span{font-size:13px;font-weight:700;color:var(--ink2);background:var(--soft);border:1px solid var(--line);border-radius:100px;padding:7px 14px}
+
+/* state credit picker (the live page's State R&D Tax Credit Viewer, restyled) */
+.st{background:var(--soft)}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.st-grid h2{margin-top:16px}
+.st-grid .lead{margin-top:18px}
+.st-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;box-shadow:0 24px 60px rgba(18,18,18,.08);position:relative;overflow:hidden}
+.st-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--red)}
+.st-card label{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.st-sel{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5L5 7l3.5-3.5' fill='none' stroke='%23D43840' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center/12px no-repeat;border:1px solid #cfcfcf;border-radius:6px;padding:14px 44px 14px 16px;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .25s var(--ease)}
+.st-sel:hover,.st-sel:focus{border-color:var(--red)}
+.st-out{margin-top:18px;min-height:96px}
+.st-prompt,.st-d{border-left:4px solid var(--red);background:var(--soft);border-radius:0 6px 6px 0;padding:16px 18px;font-size:15px;line-height:1.6;color:var(--ink3)}
+.st-d{display:none}
+.st-d.on{display:block}
+.st-d h3{color:var(--red);font-size:18px;margin-bottom:4px}
+.st-d p{color:var(--ink2);font-weight:500}
+
+/* who qualifies: the industry accordion from the approved home page */
+.qual{background:var(--soft)}
+.ind-acc{display:flex;gap:12px;height:clamp(440px,36vw,560px);margin-top:48px}
+.ind-acc .ip{flex:1;min-width:0;border-radius:8px;overflow:hidden;position:relative;background:#222;cursor:pointer;isolation:isolate;transition:flex .85s var(--ease);display:block;color:#fff}
+.ind-acc .ip img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.05) brightness(.96);transform:scale(1.15);transition:transform 1.2s var(--ease)}
+.ind-acc .ip::before{content:"";position:absolute;inset:0;background:#33465e;mix-blend-mode:soft-light;opacity:.55;z-index:1;pointer-events:none}
+.ind-acc .ip.open{flex:4.2}
+.ind-acc .ip.open img{transform:scale(1)}
+.ind-acc .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px;background:linear-gradient(transparent,rgba(18,18,18,.88));color:#fff}
+.ind-acc .disp{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.ind-acc .ip:not(.open) .cap{top:0;right:auto;padding:20px 14px;writing-mode:vertical-rl;transform:rotate(180deg);background:none}
+.ind-acc .ip:not(.open) .disp{font-size:18px}
+.ind-acc .ip.open .disp{white-space:normal;max-width:min(560px,92%)}
+.ind-acc .ip::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,18,18,.7),rgba(18,18,18,.2));opacity:0;transition:opacity .6s}
+.ind-acc .ip:not(.open)::after{opacity:1}
+.ind-acc .rng{display:flex;align-items:flex-start;gap:9px;margin:10px 0 0;max-width:440px;font-size:13px;font-weight:500;letter-spacing:.01em;line-height:1.4;color:rgba(255,255,255,.8);opacity:0;transform:translateY(6px);transition:opacity .5s .3s,transform .6s var(--ease) .3s}
+.ind-acc .rng::before{content:"";flex:none;width:16px;height:2px;margin-top:.62em;background:var(--red)}
+.ind-acc .ip.open .rng{opacity:1;transform:none}
+.ind-acc .ip:not(.open) .rng{display:none}
 
 /* how it works */
 .how{background:var(--soft)}
@@ -315,13 +350,21 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 /* ---------------- responsive ---------------- */
 @media (max-width:1100px){
   .hdr nav .nl,.hdr nav .dd{display:none}
-  .sys-grid,.cra-grid,.adv-grid,.how-grid,.fin-grid{grid-template-columns:1fr;gap:40px}
+  .sys-grid,.cra-grid,.adv-grid,.how-grid,.fin-grid,.st-grid{grid-template-columns:1fr;gap:40px}
   .adv-img{max-width:560px;aspect-ratio:16/12}
   .wc-grid{grid-template-columns:repeat(2,1fr)}
   .msl-row{grid-template-columns:1fr}
   .msl-row .meter{max-width:420px}
 }
 @media (max-width:900px){
+  .ind-acc{flex-direction:column;height:auto;gap:10px;margin-top:32px}
+  .ind-acc .ip{flex:none;height:64px;transition:height .7s var(--ease)}
+  .ind-acc .ip.open{flex:none;height:320px}
+  .ind-acc .ip:not(.open) .cap{writing-mode:horizontal-tb;transform:none;top:auto;right:0;bottom:0;padding:0 18px;height:100%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(18,18,18,.78),rgba(18,18,18,.25))}
+  .ind-acc .disp{font-size:22px;white-space:normal}
+  .ind-acc .ip:not(.open) .disp{font-size:17px}
+  .ind-acc .ip::after{display:none}
+  .ind-acc .rng{font-size:13px;margin-top:8px}
   .cra-peek{max-width:340px;margin:8px auto 0}
   .res-grid{grid-template-columns:1fr}
   .lg-grid{grid-template-columns:1fr 1fr}
@@ -377,7 +420,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 }
 @media (prefers-reduced-motion:reduce){
   .cra-peek-dot i,.hs-ring,.p-live i,.scroll-cue i{animation:none}
-  .toast,.wc,.wc::before,.mt-bar span::after,.cd-list .cd,.fig-cap{transition:none}
+  .toast,.wc,.wc::before,.mt-bar span::after,.cd-list .cd,.fig-cap,.ind-acc .ip,.ind-acc .ip img,.ind-acc .rng{transition:none}
 }
 </style>
 </head>
@@ -496,6 +539,59 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   </div>
 </section>
 
+<!-- 2b. State credit picker: the live page's "State R&D Tax Credit Viewer" (same 16 states, same text, same behavior), restyled.
+     On both versions of the page; the basic (Program NO) version keeps the live page's original picker. -->
+<section class="sec st" id="states">
+  <div class="wrap st-grid">
+    <div>
+      <div class="eyebrow rv">State credits</div>
+      <h2 class="rv">Your state may add its own credit.</h2>
+      <p class="lead rv">On top of the federal R&amp;D credit, these 16 states offer one of their own. Pick yours to see how it works there.</p>
+    </div>
+    <div class="st-card rv">
+      <label for="stateSel">State R&amp;D Tax Credit Viewer</label>
+      <select class="st-sel" id="stateSel">
+        <option value="">-- Select Your State --</option>
+        <option value="arizona">Arizona</option>
+        <option value="arkansas">Arkansas</option>
+        <option value="california">California</option>
+        <option value="colorado">Colorado</option>
+        <option value="connecticut">Connecticut</option>
+        <option value="delaware">Delaware</option>
+        <option value="florida">Florida</option>
+        <option value="louisiana">Louisiana</option>
+        <option value="maryland">Maryland</option>
+        <option value="michigan">Michigan (2025)</option>
+        <option value="new-york">New York</option>
+        <option value="north-dakota">North Dakota</option>
+        <option value="ohio">Ohio</option>
+        <option value="pennsylvania">Pennsylvania</option>
+        <option value="rhode-island">Rhode Island</option>
+        <option value="south-carolina">South Carolina</option>
+      </select>
+      <div class="st-out" id="stateOut" aria-live="polite">
+        <div class="st-prompt" id="statePrompt"><p>Select a state from the dropdown menu to view its R&amp;D tax credit details. If your state is not listed, it does not currently have a state-level R&amp;D credit.</p></div>
+        <div class="st-d" data-state="arizona"><h3>Arizona</h3><p>24% up to $2.5M; 15% thereafter; partially refundable</p></div>
+        <div class="st-d" data-state="arkansas"><h3>Arkansas</h3><p>20% over base; up to 33% for targeted/university</p></div>
+        <div class="st-d" data-state="california"><h3>California</h3><p>15% over base; 24% basic; alt rates ~1.5–2.5%</p></div>
+        <div class="st-d" data-state="colorado"><h3>Colorado</h3><p>3% over base in Enterprise Zones (claimed over 4 years)</p></div>
+        <div class="st-d" data-state="connecticut"><h3>Connecticut</h3><p>20% over base; small biz at 6%; limited % of tax liability</p></div>
+        <div class="st-d" data-state="delaware"><h3>Delaware</h3><p>10% over base; small biz may choose alternate structures</p></div>
+        <div class="st-d" data-state="florida"><h3>Florida</h3><p>10%; limited to industries; up to 50% of tax liability</p></div>
+        <div class="st-d" data-state="louisiana"><h3>Louisiana</h3><p>30% incremental (&lt;50 employees); annual cap; fees apply</p></div>
+        <div class="st-d" data-state="maryland"><h3>Maryland</h3><p>10% over base; 3% basic; $250K cap</p></div>
+        <div class="st-d" data-state="michigan"><h3>Michigan (2025)</h3><p>3% / 10% or 10% / 4% structures; $2M cap, 15-year carryforward</p></div>
+        <div class="st-d" data-state="new-york"><h3>New York</h3><p>50% federal credit, up to 6%; 8% for green/CHIPS projects</p></div>
+        <div class="st-d" data-state="north-dakota"><h3>North Dakota</h3><p>25% first $100K; 8% thereafter; alt 17.5%/5.6%</p></div>
+        <div class="st-d" data-state="ohio"><h3>Ohio</h3><p>7% over three-year avg (ASC method)</p></div>
+        <div class="st-d" data-state="pennsylvania"><h3>Pennsylvania</h3><p>10%, 20% small biz; $55M cap; transferable</p></div>
+        <div class="st-d" data-state="rhode-island"><h3>Rhode Island</h3><p>22.5% up to $111K; 16.9% beyond</p></div>
+        <div class="st-d" data-state="south-carolina"><h3>South Carolina</h3><p>5% over base; cannot reduce tax below 50%</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 3. What counts -->
 <section class="sec" id="counts">
   <div class="wrap">
@@ -512,10 +608,25 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
       <div class="wc rv-c"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg></span><h3>New materials</h3><p>Trying a new metal, plastic, coating or ingredient to see if it does the job better.</p><span class="eg">"We switched resins and it took a few tries."</span></div>
       <div class="wc rv-c"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Testing &amp; trial runs</h3><p>Running it, measuring it, adjusting, and running it again until it's right.</p><span class="eg">"We ran test batches until it held tolerance."</span></div>
     </div>
-    <div class="who-row rv" aria-label="Who it's for">
-      <span>Machine shops</span><span>Fabricators</span><span>Tool &amp; die</span><span>Plastics &amp; molding</span><span>Food processing</span><span>Engineering firms</span><span>Custom software teams</span>
+  </div>
+</section>
+
+<!-- 3b. Who qualifies (industry accordion from the home page) -->
+<section class="sec qual" id="qualify">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Who qualifies</div>
+      <h2 class="rv">Businesses like yours claim it every year.</h2>
+      <p class="lead rv">R&amp;D shows up in more places than most owners expect. Open yours to see what typically counts.</p>
     </div>
-    <p class="note rv">Not sure your work counts? You don't have to know. That's what the free analysis is for.</p>
+    <div class="ind-acc" id="rdAcc">
+      <div class="ip open" tabindex="0" role="button" aria-expanded="true"><img src="assets/rdq-manufacturing.webp" alt="" loading="lazy"><div class="cap"><div class="disp">Manufacturers &amp; fabricators</div><p class="rng">New parts, tooling and fixtures, and faster, cleaner ways to make them.</p></div></div>
+      <div class="ip" tabindex="0" role="button" aria-expanded="false"><img src="assets/rdq-software.webp" alt="" loading="lazy"><div class="cap"><div class="disp">Software &amp; IT</div><p class="rng">New features, integrations and tools you build for customers or your own team.</p></div></div>
+      <div class="ip" tabindex="0" role="button" aria-expanded="false"><img src="assets/rdq-engineering.webp" alt="" loading="lazy"><div class="cap"><div class="disp">Architecture &amp; engineering</div><p class="rng">Custom designs, models and new answers to tricky project problems.</p></div></div>
+      <div class="ip" tabindex="0" role="button" aria-expanded="false"><img src="assets/rdq-food.webp" alt="" loading="lazy"><div class="cap"><div class="disp">Food &amp; beverage producers</div><p class="rng">New recipes, packaging and process improvements.</p></div></div>
+      <div class="ip" tabindex="0" role="button" aria-expanded="false"><img src="assets/rdq-medtech.webp" alt="" loading="lazy"><div class="cap"><div class="disp">Biotech &amp; medical devices</div><p class="rng">New products, prototypes, lab work and testing.</p></div></div>
+    </div>
+    <p class="note rv">Not sure if your work counts? The free analysis checks.</p>
   </div>
 </section>
 
@@ -753,6 +864,72 @@ function sizeStages(){
 }
 sizeStages();
 
+/* ---- who qualifies (accordion from home; works without GSAP too) ---- */
+var rdAcc = $('#rdAcc'), accTimer = null, accUser = false;
+function openPanel(p){ $$('.ip', rdAcc).forEach(function(x){ x.classList.toggle('open', x === p); x.setAttribute('aria-expanded', x === p ? 'true' : 'false'); }); }
+$$('.ip', rdAcc).forEach(function(p){
+  p.addEventListener('click', function(){ accUser = true; openPanel(p); });
+  p.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); accUser = true; openPanel(p); } });
+  p.addEventListener('focus', function(){ if (p.matches(':focus-visible')){ accUser = true; openPanel(p); } });
+  if (FINE) p.addEventListener('mouseenter', function(){ accUser = true; openPanel(p); });
+});
+
+/* ---- state credit picker (same behavior as the live viewer; listener attached here, no inline handler) ---- */
+var stateSel = $('#stateSel'), statePrompt = $('#statePrompt');
+function showStateDetails(){
+  var v = stateSel.value;
+  $$('.st-d', $('#stateOut')).forEach(function(d){ d.classList.toggle('on', !!v && d.getAttribute('data-state') === v); });
+  statePrompt.style.display = v ? 'none' : 'block';
+}
+stateSel.addEventListener('change', showStateDetails);
+showStateDetails();
+
+/* ---- keep the moment's cards clear of the header, the headline block and the meter (Kendra, Dec 12) ----
+   Pure layout math (no reading of moving boxes): each card gets a fixed margin nudge per screen size,
+   worked out over the whole stretch of camera pan while that card is showing. */
+var GAP = 16;
+function layoutCards(){
+  if (!FULL) return;
+  var vw = ms.clientWidth, vh = ms.clientHeight, sw = stage.offsetWidth, sh = stage.offsetHeight;
+  var S = 1.06, cx = vw/2, cy = vh/2, sx0 = (vw - sw)/2, sy0 = (vh - sh)/2;
+  var hdrH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 72;
+  var topMin = hdrH + GAP, botMax = vh - GAP;
+  /* the left column: headline block + meter (offset boxes, so their own fade-in moves don't matter) */
+  var mc = $('.mo-copy'), mm = $('#moMeter'), col = {l:1e9, t:1e9, r:-1e9, b:-1e9};
+  $$('.eyebrow, h2, p', mc).concat([mm]).forEach(function(el){
+    var l = el === mm ? mm.offsetLeft : mc.offsetLeft + el.offsetLeft, t = el === mm ? mm.offsetTop : mc.offsetTop + el.offsetTop, w = el.offsetWidth;
+    if (el !== mm){ var rg = document.createRange(); rg.selectNodeContents(el); var rr = rg.getBoundingClientRect(); if (rr.width) w = Math.min(w, rr.right - l); } /* the words, not the max-width box */
+    col.l = Math.min(col.l, l); col.t = Math.min(col.t, t); col.r = Math.max(col.r, l + w); col.b = Math.max(col.b, t + el.offsetHeight);
+  });
+  function scr(x, y){ return {x:cx + (x - cx)*S, y:cy + (y - cy)*S}; }
+  SPOTS.forEach(function(s, k){
+    var c = s.card; c.style.marginLeft = '0px'; c.style.marginTop = '0px';
+    var w = c.offsetWidth, h = c.offsetHeight, toL = c.classList.contains('to-l');
+    var lx = parseFloat(c.style.left)/100*sw - (toL ? w : 0), ty = parseFloat(c.style.top)/100*sh - h/2;
+    var xEnd = k < SPOTS.length - 1 ? SPOTS.at(k + 1).x : X1;
+    var pA = panFor(s.x), pB = panFor(xEnd);              /* pan when the card appears / leaves */
+    var a = scr(sx0 + pA + lx, sy0 + ty), b = scr(sx0 + pB + lx, sy0 + ty);
+    var W = w*S, H = h*S, top = a.y, left = Math.min(a.x, b.x), right = Math.max(a.x, b.x) + W;
+    var dx = 0, dy = 0;
+    /* screen edges and the fixed header */
+    if (top < topMin) dy = topMin - top;
+    if (top + dy + H > botMax) dy = botMax - H - top;
+    /* left column: move below it if there is room, otherwise to the right of it */
+    if (top + dy < col.b + GAP && top + dy + H > col.t - GAP && left < col.r + GAP){
+      if (col.b + GAP + H <= botMax) dy = col.b + GAP - top;
+      else dx = col.r + GAP - left;
+    }
+    /* own hotspot (dot + tag): a card never covers the spot it describes; slide sideways, away from it */
+    var tw = (s.tag.offsetWidth || 120) + 24, hsx = s.x/100*sw, hsy = parseFloat(s.hs.style.top)/100*sh;
+    var tL = s.hs.classList.contains('l') ? hsx - tw : hsx - 16, tR = s.hs.classList.contains('l') ? hsx + 16 : hsx + tw;
+    var cT = ty + dy/S, cL = lx + dx/S, cR = cL + w;
+    var m = GAP + 30; /* 30 = the card's slide-in distance */
+    if (cT < hsy + 18 && cT + h > hsy - 18 && cR > tL - m && cL < tR + m) dx += toL ? (tL - m - cR)*S : (tR + m - cL)*S;
+    if (right + dx > vw - GAP) dx = Math.min(dx, vw - GAP - right);
+    c.style.marginLeft = (dx/S).toFixed(1) + 'px'; c.style.marginTop = (dy/S).toFixed(1) + 'px';
+  });
+}
+
 /* ---- toast ---- */
 var toast = $('#toast'), tT;
 function showToast(){ toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(function(){ toast.classList.remove('on'); }, 3800); }
@@ -842,6 +1019,7 @@ function boot(){
     gsap.set($$('.hs-tag', stage), {autoAlpha:0});
     $$('.cd', stage).forEach(function(c){ gsap.set(c, {xPercent:c.classList.contains('to-l') ? -100 : 0, yPercent:-50, x:0, y:0}); });
     setMeter(0);
+    layoutCards();
     var S0 = .1, SD = .7, sp = {x:X0 - 2};
     setScan(sp.x);
     var lastN = -1;
@@ -868,6 +1046,8 @@ function boot(){
         .fromTo(s.card, {autoAlpha:0, x:dx}, {autoAlpha:1, x:0, duration:.03, ease:'power2.out'}, at + .016)
         .to(s.card, {autoAlpha:0, y:-10, duration:.022, ease:'power1.in'}, nxt - .012);
     });
+    /* a refresh (resize, fonts, images) re-renders the timeline without callbacks: put the scan line and meter back in step */
+    ScrollTrigger.addEventListener('refresh', function(){ lastN = hitCount(tl.time(), SD, S0); setMeter(lastN); setScan(sp.x); });
     tl.to('.mo-copy p', {autoAlpha:0, duration:.02}, .84)
       .fromTo('.mo-close p', {opacity:0, y:18}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, .87)
       .to({}, {duration:.08}, .92);
@@ -906,6 +1086,16 @@ function boot(){
   gsap.from('.rv-c', {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'.wc-grid', start:'top 88%'}});
   gsap.from('.rv-r', {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:.14, scrollTrigger:{trigger:'.res-grid', start:'top 88%'}});
   gsap.from('.rv-l', {y:24, opacity:0, duration:.85, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'.lg-grid', start:'top 88%'}});
+  /* ---- who qualifies ---- */
+  gsap.from('#rdAcc .ip', {y:60, opacity:0, duration:1, ease:'expo.out', stagger:.06, scrollTrigger:{trigger:'#rdAcc', start:'top 85%'}});
+  ScrollTrigger.create({trigger:'#rdAcc', start:'top 80%', end:'bottom 20%', onToggle:function(st){
+    clearInterval(accTimer);
+    if (st.isActive && SHOT === null) accTimer = setInterval(function(){
+      if (accUser) return clearInterval(accTimer);
+      var ps = $('.ip', rdAcc), i = ps.findIndex(function(p){ return p.classList.contains('open'); });
+      openPanel(ps.at((i + 1) % ps.length));
+    }, 3800);
+  }});
   if (!FULL) gsap.from('#cdList .cd', {y:20, duration:.8, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'#cdList', start:'top 92%'}});
 
   /* ---- proof count-ups ---- */
@@ -930,8 +1120,8 @@ function boot(){
   done();
 
   function done(){
-    var rT; window.addEventListener('resize', function(){ clearTimeout(rT); rT = setTimeout(function(){ sizeStages(); ScrollTrigger.refresh(); }, 150); });
-    if (document.fonts) document.fonts.ready.then(sizeStages);
+    var rT; window.addEventListener('resize', function(){ clearTimeout(rT); rT = setTimeout(function(){ sizeStages(); layoutCards(); ScrollTrigger.refresh(); }, 150); });
+    if (document.fonts) document.fonts.ready.then(function(){ sizeStages(); layoutCards(); });
     if (SHOT !== null){
       intro.progress(1); if (pushTw) pushTw.progress(1);
       window.scrollTo(0, SHOT);
