@@ -177,6 +177,10 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .ind-acc .disp{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .ind-acc .ip:not(.open) .cap{top:0;right:auto;padding:20px 14px;writing-mode:vertical-rl;transform:rotate(180deg);background:none}
 .ind-acc .ip:not(.open) .disp{font-size:18px}
+.ind-acc .ip.open .disp{white-space:normal;max-width:min(560px,92%)}
+/* more contrast between "before" and "after" on Main Street (Kendra, Dec 12) */
+img.base{filter:brightness(.58) saturate(.75)}
+.lit{filter:brightness(1.15) saturate(1.2)}
 .ind-acc .ip::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,18,18,.7),rgba(18,18,18,.2));opacity:0;transition:opacity .6s}
 .ind-acc .ip:not(.open)::after{opacity:1}
 .ind-acc .rng{display:flex;align-items:flex-start;gap:9px;margin:10px 0 0;max-width:440px;font-size:13px;font-weight:500;letter-spacing:.01em;line-height:1.4;color:rgba(255,255,255,.8);opacity:0;transform:translateY(6px);transition:opacity .5s .3s,transform .6s var(--ease) .3s}
@@ -501,7 +505,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
       <div class="stats3" id="stats3">
         <div class="stat"><div class="k">Since</div><div class="v"><span class="count" data-from="1990" data-to="2004">2004</span></div><div class="d">Helping local owners</div></div>
         <div class="stat"><div class="k">Identified</div><div class="v">$<span class="count" data-to="37">37</span>B+</div><div class="d">For owners nationwide</div></div>
-        <div class="stat"><div class="k">Advisors in</div><div class="v">All <span class="count" data-to="50">50</span></div><div class="d">States, each with local advisors</div></div>
+        <div class="stat"><div class="k">Advisors in</div><div class="v">All <span class="count" data-to="50">50</span></div><div class="d">states</div></div>
       </div>
     </div>
   </div>
