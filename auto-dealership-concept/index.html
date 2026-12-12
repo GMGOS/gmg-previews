@@ -130,7 +130,8 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .sk-bars{width:78px;height:24px;flex:none;background:repeating-linear-gradient(90deg,#121212 0 2px,transparent 2px 4px,#121212 4px 5px,transparent 5px 8px,#121212 8px 11px,transparent 11px 13px,#121212 13px 14px,transparent 14px 17px);opacity:.8}
 .sk-fine{font-size:9.5px;color:var(--mute);line-height:1.35}
 /* report face (pinned morph only) */
-.sk-rep{position:absolute;left:0;right:0;top:6px;bottom:0;background:#fff;clip-path:inset(0 0 100% 0);z-index:2;display:flex;flex-direction:column}
+.sk-rep{position:absolute;left:0;right:0;top:6px;bottom:0;background:#fff;clip-path:inset(0 0 100% 0);z-index:2;display:flex;align-items:center;justify-content:center;padding:14px}
+.sk-rep-img{width:100%;height:100%;object-fit:contain;display:block}
 .sk-wipe{position:absolute;left:0;right:0;top:0;height:2px;background:var(--red);box-shadow:0 0 16px 2px rgba(212,56,64,.6);opacity:0;z-index:5}
 .rep-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--ink);color:#fff}
 .rep-top b{font-size:15px;font-weight:800;letter-spacing:-.01em}
@@ -175,6 +176,8 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .wss-then{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;margin-top:64px}
 .wss-then h3{font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
 .wss-then .btn{margin-top:22px}
+.report-gif{position:relative}
+.report-gif img{width:100%;display:block}
 .report{background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden;border:1px solid var(--line)}
 .wss-close{margin-top:48px;font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15}
 .wss-close span{color:#ff7a80}
@@ -577,22 +580,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
         <div class="sk-tot"><div class="k">Estimated cash recovery<br><span class="sk-chip">Sample</span></div><div class="v" id="skTot">$158,200</div></div>
         <div class="sk-foot"><span class="sk-bars"></span><span class="sk-fine">Sample figures for illustration only. Your numbers come from your own analysis.</span></div>
       </div>
-      <div class="sk-rep">
-        <div class="rep-top"><b>Cash Recovery Analysis</b></div>
-        <div class="rep-body">
-          <div class="boxes">
-            <div class="box main"><div class="k">Estimated Cash Recovery</div><div class="v" id="repV">$186,400</div></div>
-            <div class="box"><div class="k">Incentives Identified</div><div class="v">3</div></div>
-            <div class="box"><div class="k">Additional Incentives Flagged</div><div class="v">6</div><div class="s">*Will review on your call</div></div>
-          </div>
-          <div class="rows">
-            <div class="rrow"><div class="name">Cost Segregation Study</div><div class="rt"><div class="rb" style="width:84%"></div></div></div>
-            <div class="rrow"><div class="name">Worker Opportunity Tax Credits</div><div class="rt"><div class="rb" style="width:30%"></div></div></div>
-            <div class="rrow nr"><div class="name">Property Tax Review</div><div class="st">Not reviewed yet</div></div>
-          </div>
-        </div>
-        <div class="rep-foot">Sample numbers for illustration. Your report uses your own answers.</div>
-      </div>
+      <div class="sk-rep"><img class="sk-rep-img" src="assets/cra-report-still.webp" alt="Sample Cash Recovery Analysis report"></div>
       <div class="sk-wipe"></div>
     </div>
   </div>
@@ -633,22 +621,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
         <h3 class="rv">Then your sticker becomes your free Cash Recovery Analysis.</h3>
         <a class="btn rv" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
       </div>
-      <div class="report rv" id="report" aria-label="Sample Cash Recovery Analysis report">
-        <div class="rep-top"><b>Cash Recovery Analysis</b></div>
-        <div class="rep-body">
-          <div class="boxes">
-            <div class="box main"><div class="k">Estimated Cash Recovery</div><div class="v">$<span class="count" data-to="186400" data-fmt="1">186,400</span></div></div>
-            <div class="box"><div class="k">Incentives Identified</div><div class="v">3</div></div>
-            <div class="box"><div class="k">Additional Incentives Flagged</div><div class="v">6</div><div class="s">*Will review on your call</div></div>
-          </div>
-          <div class="rows">
-            <div class="rrow"><div class="name">Cost Segregation Study</div><div class="rt"><div class="rb" style="width:84%"></div></div></div>
-            <div class="rrow"><div class="name">Worker Opportunity Tax Credits</div><div class="rt"><div class="rb" style="width:30%"></div></div></div>
-            <div class="rrow nr"><div class="name">Property Tax Review</div><div class="st">Not reviewed yet</div></div>
-          </div>
-        </div>
-        <div class="rep-foot">Sample numbers for illustration. Your report uses your own answers.</div>
-      </div>
+      <div class="report-gif rv" id="report"><img src="https://media.beefree.cloud/pub/bfra/r215rndw/eoh/0us/ixy/cash_recovery_analysis_transparent.gif" alt="Sample Cash Recovery Analysis" loading="lazy"></div>
     </div>
     <p class="wss-close rv">Our engineers itemize every line. <span>You keep the difference.</span></p>
   </div>
@@ -1059,8 +1032,6 @@ function boot(){
       .to('#skPin .sk-wipe', {opacity:0, duration:.01}, .84)
       .to('.ws-copy', {autoAlpha:0, duration:.04}, .76)
       .fromTo('.ws-morph', {autoAlpha:0, y:16}, {autoAlpha:1, y:0, duration:.05, ease:'power2.out'}, .8)
-      .fromTo(rObj, {v:158200}, {v:186400, duration:.06, ease:'power1.out', onUpdate:function(){ repV.textContent = money(rObj.v); }}, .84)
-      .from('#skPin .sk-rep .rb', {scaleX:0, transformOrigin:'left', duration:.05, stagger:.015, ease:'power2.out'}, .84)
       .fromTo('.ws-close p', {opacity:0, y:18}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, .88)
       .to({}, {duration:.06}, .94);
   } else {
@@ -1114,7 +1085,6 @@ function boot(){
   });
 
   /* ---- static report ---- */
-  gsap.from('#report .rb', {scaleX:0, transformOrigin:'left', duration:1.4, stagger:.2, ease:'power3.out', scrollTrigger:{trigger:'#report', start:'top 75%'}});
 
   /* ---- image programs: photo drifts, timeline draws ---- */
   gsap.fromTo('.reno-img img', {yPercent:-4}, {yPercent:4, ease:'none', scrollTrigger:{trigger:'.reno-img', start:'top bottom', end:'bottom top', scrub:true}});
