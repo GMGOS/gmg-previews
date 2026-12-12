@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%23D43840%27/%3E%3C/svg%3E">
+<title>R&amp;D Tax Credit | GMG Savings (concept: You're already doing it)</title>
+<meta name="description" content="The everyday work that makes your shop better can earn the R&amp;D tax credit. Get your free Cash Recovery Analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/shop-2400.webp" imagesrcset="assets/shop-1280.webp 1280w, assets/shop-2400.webp 2400w" imagesizes="max(100vw,177.78vh)">
+<style>
+:root{
+  --red:#D43840;--red-h:#A82C32;--ink:#121212;--ink2:#262626;--ink3:#454444;
+  --mute:#5f5f5f;--line:#e7e7e7;--soft:#f6f6f6;--white:#fff;--night:#141518;
+  --ease:cubic-bezier(.22,.61,.36,1);--hdr:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--red);display:inline-block}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.04}
+h2{font-size:clamp(32px,4vw,52px);font-weight:900;text-wrap:balance}
+h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.lead{font-size:19px;color:var(--ink3);font-weight:400;line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:16px 26px;border-radius:4px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);text-align:center;line-height:1.2}
+.btn:hover{background:var(--red-h);border-color:var(--red-h)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.sure{margin-top:14px;font-size:13px;font-weight:500;color:var(--mute);display:flex;align-items:center;gap:8px}
+.sure::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+
+/* ---------------- header (same as home) ---------------- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid rgba(0,0,0,.06);transition:box-shadow .3s var(--ease)}
+.hdr-in{max-width:1280px;margin:0 auto;padding:0 32px;height:var(--hdr);display:flex;align-items:center;gap:28px;transition:height .35s var(--ease)}
+.hdr .logo img{height:40px;width:auto;transition:height .35s var(--ease)}
+.hdr nav{display:flex;gap:26px;margin-left:auto;align-items:center}
+.hdr nav .nl{font-size:13px;font-weight:600;color:var(--ink2);position:relative;padding:6px 0;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.hdr nav .nl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.hdr nav .nl:hover::after,.dd:focus-within .nl::after{transform:scaleX(1)}
+.nl svg{width:10px;height:10px;transition:transform .3s var(--ease)}
+.dd{position:relative}
+.dd-menu{position:absolute;top:100%;left:-18px;padding-top:14px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
+.dd-menu ul{list-style:none;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 50px rgba(18,18,18,.14);padding:8px;min-width:250px}
+.dd-menu a{display:block;font-size:14px;font-weight:600;color:var(--ink2);padding:10px 12px;border-radius:5px}
+.dd-menu a:hover,.dd-menu a.cur{background:var(--soft);color:var(--red)}
+.dd-menu small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:none}
+.dd:hover .nl svg,.dd:focus-within .nl svg{transform:rotate(180deg)}
+.hdr .btn{padding:12px 18px;font-size:12px}
+.hdr.small .hdr-in{height:58px}
+.hdr.small .logo img{height:32px}
+.hdr.small{box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+
+/* ---------------- hero + shop stage ---------------- */
+.ms{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--night);color:#fff}
+.ms-cam,.ms-push,.ms-pan{position:absolute;inset:0;will-change:transform}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%);--sh:900px}
+.stage .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(10,12,16,.56);opacity:0;pointer-events:none}
+.lit{position:absolute;max-width:none;filter:brightness(1.1) saturate(1.08);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+/* the red scan line: a thin vertical line that walks across the shop */
+.scan{position:absolute;left:30%;top:0;bottom:0;width:2px;background:var(--red);box-shadow:0 0 18px 2px rgba(212,56,64,.75);transform:translateX(-50%);opacity:0;pointer-events:none;z-index:2}
+.scan::before{content:"";position:absolute;right:2px;top:0;bottom:0;width:calc(var(--sh) * .18);background:linear-gradient(90deg,rgba(212,56,64,0),rgba(212,56,64,.12))}
+/* hotspots (0x0 anchor at the spot, % of the stage) */
+.hs{position:absolute;width:0;height:0;z-index:3;--fs:max(11px,calc(var(--sh) * .0148))}
+.hs-dot{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--red);border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hs-ring{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--red);animation:ring 2.6s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}
+.hs-tag{position:absolute;top:0;white-space:nowrap;font-size:var(--fs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;background:#fff;color:var(--red);border-radius:3px;padding:.55em .75em;box-shadow:0 8px 24px rgba(0,0,0,.4);transform:translateY(-50%)}
+.hs-tag::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--red);margin-right:.5em;vertical-align:.02em}
+.hs.r .hs-tag{left:24px}
+.hs.l .hs-tag{right:24px}
+/* close-up cards (inside the stage in full mode) */
+.cd{position:absolute;width:clamp(300px,23vw,360px);display:flex;gap:14px;align-items:center;background:#fff;color:var(--ink);border-radius:8px;padding:10px;box-shadow:0 22px 60px rgba(0,0,0,.5);z-index:4;opacity:0;visibility:hidden}
+.cd img{width:42%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:5px;flex:none}
+.cd .n{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.cd h3{font-size:16px;margin:3px 0 5px;line-height:1.2}
+.cd p{font-size:13px;line-height:1.4;color:var(--ink3)}
+.cd .ok{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:3px;padding:4px 7px}
+.cd.to-l{transform:translate(-100%,-50%)} /* JS re-applies this as xPercent/yPercent */
+.cd.to-r{transform:translate(0,-50%)}
+/* scrims */
+.ms-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,14,18,.82) 0%,rgba(12,14,18,.55) 30%,rgba(12,14,18,0) 52%)}
+.ms-scrim2{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(12,14,18,.7) 0%,rgba(12,14,18,0) 30%),linear-gradient(0deg,rgba(12,14,18,.82) 0%,rgba(12,14,18,0) 28%)}
+/* hero copy */
+.hero-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%);z-index:5}
+.hero-copy .in,.mo-copy .in,.mo-close .in{max-width:none;margin:0;padding:0 56px 0 clamp(56px,calc(50vw - 584px),160px)}
+.hero-copy .hbox{max-width:580px}
+.hero-copy .eyebrow{color:#fff}
+.hero-copy h1{font-size:clamp(44px,4.7vw,74px);font-weight:900;letter-spacing:-.04em;line-height:.98;margin:18px 0 22px}
+.hero-copy h1 em{font-style:normal;color:#ff6b72}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block}
+.hero-copy .sub{font-size:19px;line-height:1.6;color:rgba(255,255,255,.9);max-width:540px;font-weight:400}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-copy .sure{color:rgba(255,255,255,.84)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5}
+.scroll-cue i{width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,0));animation:cue 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* full-mode overlays */
+.mo-copy,.mo-meter,.mo-close,.stage .cd{display:none}
+.m-full .stage .cd{display:flex}
+.m-full .mo-copy{display:block;position:absolute;left:0;right:0;top:calc(var(--hdr) + 36px);z-index:5;opacity:0;pointer-events:none}
+
+.mo-copy .eyebrow{color:#fff}
+.mo-copy h2{font-size:clamp(30px,2.9vw,46px);max-width:470px;color:#fff;margin-top:12px}
+.mo-copy p{margin-top:12px;max-width:400px;font-size:16px;line-height:1.55;color:rgba(255,255,255,.86)}
+.m-full .mo-meter{display:block;position:absolute;left:clamp(56px,calc(50vw - 584px),160px);top:calc(var(--hdr) + 236px);z-index:5;opacity:0;width:272px}
+.m-full .mo-close{display:block;position:absolute;left:0;right:0;bottom:46px;z-index:5;pointer-events:none}
+.mo-close p{font-size:clamp(28px,2.7vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.12;color:#fff;max-width:760px;opacity:0;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.mo-close p span{color:#ff6b72;display:block}
+
+/* the credit meter (sample, no dollar figure) */
+.meter{background:rgba(18,18,18,.86);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px 18px 14px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.mt-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mt-top b{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.mt-top i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);border-radius:3px;padding:3px 7px;color:rgba(255,255,255,.85)}
+.mt-v{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.mt-n{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#ff6b72;font-variant-numeric:tabular-nums}
+.mt-of{font-size:16px;font-weight:700;color:rgba(255,255,255,.8)}
+.mt-l{font-size:13px;font-weight:500;color:rgba(255,255,255,.78);margin-top:4px}
+.mt-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px}
+.mt-bar span{height:6px;border-radius:3px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.mt-bar span::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.mt-bar span.on::after{transform:scaleX(1)}
+.mt-f{font-size:11.5px;color:rgba(255,255,255,.6);margin-top:10px;line-height:1.4}
+
+/* ---------------- moment, lite version (phones, tablets, reduced motion) ---------------- */
+.msl{background:var(--night);color:#fff;padding:88px 0 84px}
+.m-full .msl{display:none}
+.msl .eyebrow{color:#fff}
+.msl h2{color:#fff;margin-top:14px;max-width:760px}
+.msl .lead{color:rgba(255,255,255,.86);margin-top:16px;max-width:680px}
+.msl-fig{position:relative;margin-top:36px;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
+.msl-fig .stage{left:0;top:0;width:100%;height:100%;transform:none}
+.msl-fig .dim{opacity:1}
+.msl-fig.pan{aspect-ratio:4/5}
+.msl-fig.pan .stage{width:auto;aspect-ratio:16/9}
+.fig-cap{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:6px;padding:9px 12px;font-size:14px;font-weight:700;line-height:1.3;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s var(--ease)}
+.fig-cap.on{opacity:1;transform:none}
+.msl-fig.one .hs .hs-tag{display:none}
+.msl-fig.one .hs.cur .hs-tag{display:block}
+.fig-cap b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.replay{position:absolute;right:10px;top:10px;z-index:6;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(18,18,18,.78);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:8px 10px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}
+.replay.on{opacity:1;visibility:visible}
+.msl-row{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-top:16px;align-items:start}
+.cd-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cd-list .cd{position:static;width:auto;opacity:.4;visibility:visible;box-shadow:none;transition:opacity .5s,box-shadow .5s;background:#fff;border-left:4px solid transparent}
+.cd-list .cd img{width:38%}
+.cd-list .cd .ok{visibility:hidden}
+.cd-list .cd.on{opacity:1;border-left-color:var(--red)}
+.cd-list .cd.on .ok{visibility:visible}
+.msl-close{margin-top:40px;font-size:clamp(26px,3.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.14;max-width:820px}
+.msl-close span{color:#ff6b72}
+
+/* ---------------- sections ---------------- */
+.sec{padding:112px 0}
+.sec-head{max-width:780px}
+.sec-head h2{margin-top:16px}
+.sec-head .lead{margin-top:18px}
+.note{margin-top:28px;font-size:16px;color:var(--ink3);display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.note::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--red)}
+.more{margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);display:inline-flex;gap:8px;align-items:center}
+.more i{font-style:normal;transition:transform .3s var(--ease)}
+.more:hover i{transform:translateX(4px)}
+
+/* what counts */
+.wc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.wc{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 24px 26px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.wc::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--red);transform:scaleX(.18);transform-origin:left;transition:transform .6s var(--ease)}
+.wc:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(18,18,18,.1)}
+.wc:hover::before{transform:scaleX(1)}
+.wc-ic{width:44px;height:44px;border-radius:50%;background:#fff5f5;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.wc-ic svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wc h3{font-size:20px}
+.wc p{margin-top:8px;color:var(--ink3);font-size:16px}
+.wc .eg{display:block;margin-top:12px;font-size:13px;font-weight:600;color:var(--mute);font-style:italic}
+.who-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.who-row span{font-size:13px;font-weight:700;color:var(--ink2);background:var(--soft);border:1px solid var(--line);border-radius:100px;padding:7px 14px}
+
+/* how it works */
+.how{background:var(--soft)}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:48px}
+.steps{display:grid;gap:30px;position:relative}
+.step{display:grid;grid-template-columns:48px 1fr;gap:18px;position:relative}
+.step:not(:last-of-type)::after{content:"";position:absolute;left:23px;top:54px;bottom:-26px;width:2px;background:linear-gradient(var(--red),rgba(212,56,64,.15))}
+.step .num{width:48px;height:48px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px;background:#fff;position:relative;z-index:1}
+.step .who{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.step p{color:var(--ink3);margin-top:6px;font-size:16px}
+.steps .btn{justify-self:start;margin-top:4px}
+.no-sw{margin-top:6px;font-size:14px;font-weight:600;color:var(--ink2);display:flex;gap:10px;align-items:center}
+.no-sw::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.cra-peek{position:relative;width:100%;max-width:460px;justify-self:center;perspective:1200px}
+.cra-peek-in{position:relative;transform:rotate(-4deg) rotateX(8deg);transform-origin:50% 100%;filter:drop-shadow(0 30px 40px rgba(18,18,18,.18)) drop-shadow(0 6px 10px rgba(18,18,18,.08))}
+.cra-peek-in img{width:100%;display:block}
+.cra-peek-dot{position:absolute;left:31.5%;top:26.5%;width:0;height:0}
+.cra-peek-dot i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;border:2px solid var(--red);animation:craPing 2.2s var(--ease) infinite}
+.cra-peek-dot::after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+@keyframes craPing{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.peek-cap{margin-top:22px;text-align:center;font-size:13px;color:var(--mute);font-weight:500}
+
+/* results */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.res{border:1px solid var(--line);border-radius:8px;padding:30px;background:#fff;position:relative;overflow:hidden}
+.res::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--red)}
+.res .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.res .v{font-size:56px;font-weight:900;letter-spacing:-.04em;color:var(--red);line-height:1;margin:14px 0 10px;font-variant-numeric:tabular-nums}
+.res .s{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--soft);border-radius:3px;padding:4px 8px;margin-bottom:10px}
+.res p{color:var(--ink3);font-size:16px}
+.res-note{margin-top:16px;font-size:13px;color:var(--mute)}
+
+/* finance team (Michelle) */
+.fin{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.fin::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 90%,rgba(212,56,64,.2),rgba(212,56,64,0) 45%)}
+.fin .wrap{position:relative}
+.fin-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.fin .eyebrow{color:#fff}
+.fin h2{color:#fff;margin-top:16px}
+.fin .lead{color:rgba(255,255,255,.82);margin-top:18px}
+.fin-list{list-style:none;margin-top:30px;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.12)}
+.fin-list li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;color:rgba(255,255,255,.8)}
+.fin-list b{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ff8a90;padding-top:2px}
+.fin-img{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+.fin-img img{width:100%;height:100%;object-fit:cover}
+.fin-img figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:6px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35;border-left:4px solid var(--red)}
+
+/* always on: Tax Management System (from home) */
+.sys{background:#fff}
+.sys-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
+.sys-grid h2{margin-top:16px}
+.sys-grid .lead{margin-top:18px}
+.ticks{list-style:none;margin-top:26px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;font-weight:600;color:var(--ink2);font-size:16px}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.sys-grid .more{margin-top:26px}
+.panel{position:relative;background:var(--night);color:#fff;border-radius:10px;padding:22px 24px 18px;box-shadow:0 30px 80px rgba(18,18,18,.25);overflow:hidden;isolation:isolate}
+.panel::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0%,rgba(212,56,64,.18),rgba(212,56,64,0) 50%);z-index:-1}
+.p-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.p-top b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.p-live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.p-live i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(212,56,64,.6);animation:live 2s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(212,56,64,.6)}70%{box-shadow:0 0 0 8px rgba(212,56,64,0)}100%{box-shadow:0 0 0 0 rgba(212,56,64,0)}}
+.p-month{font-variant-numeric:tabular-nums;color:#fff}
+.p-body{position:relative}
+.p-grp{padding-top:12px}
+.p-grp>span{display:block;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px}
+.p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:500;color:rgba(255,255,255,.88)}
+.chipx{flex:none;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;padding:4px 8px;min-width:86px;text-align:center;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.55);transition:background .4s,color .4s,border-color .4s}
+.chipx.found{background:rgba(212,56,64,.18);border-color:var(--red);color:#ff8a90}
+.chipx.claimed{background:var(--red);border-color:var(--red);color:#fff}
+.p-more{padding:12px 0 2px;font-size:13px;color:rgba(255,255,255,.6);font-weight:500}
+.p-foot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.65);font-weight:600}
+.p-foot b{color:#fff;font-variant-numeric:tabular-nums}
+.p-scan{position:absolute;left:-24px;right:-24px;top:0;height:2px;background:var(--red);box-shadow:0 0 14px 2px rgba(212,56,64,.6);opacity:0;pointer-events:none}
+.p-scan::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:70px;background:linear-gradient(180deg,rgba(212,56,64,0),rgba(212,56,64,.12))}
+
+/* is this legit (from home) */
+.legit{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.legit::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(212,56,64,.22),rgba(212,56,64,0) 45%),linear-gradient(90deg,#121212 0%,#262626 55%,#3a3939 100%)}
+.legit .wrap{position:relative}
+.legit .eyebrow{color:#fff}
+.legit h2{color:#fff}
+.legit .lead{color:rgba(255,255,255,.82)}
+.lg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.12)}
+.lg{padding:28px 28px 30px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.lg:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid rgba(255,255,255,.12)}
+.lg .n{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--red)}
+.lg h3{color:#fff;margin-top:10px;font-size:20px}
+.lg p{margin-top:8px;color:rgba(255,255,255,.76);font-size:15px}
+.lg.big h3{color:#ff6b72}
+
+/* hometown advisor (from home) */
+.adv{background:var(--soft)}
+.adv-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.adv-img{border-radius:8px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.adv-img img{width:100%;height:112%;object-fit:cover;position:absolute;top:-6%}
+.adv-grid h2{margin-top:16px}
+.adv-grid .lead{margin-top:18px}
+.adv-grid .lead+.lead{margin-top:14px}
+.adv-name{font-weight:800;color:var(--ink);box-shadow:inset 0 -.38em 0 rgba(212,56,64,.18)}
+.adv-btn{margin-top:30px;max-width:520px;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.35;text-align:left;justify-content:flex-start;padding:16px 22px}
+.adv-btn b{font-weight:800}
+.adv-arrow{display:flex;align-items:flex-start;gap:14px;margin-top:30px;color:var(--ink3);font-size:15px;font-weight:600}
+.adv-arrow svg{flex:none;width:46px;height:64px;overflow:visible}
+.adv-arrow path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.adv-arrow span{padding-top:10px;max-width:360px}
+
+/* CRA (from home) */
+.cra{background:#fff}
+.cra-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.cra-side .lead{margin-top:16px}
+.cra-side ul{list-style:none;margin-top:28px;display:grid;gap:14px}
+.cra-side li{display:flex;gap:12px;font-weight:600;color:var(--ink2);font-size:16px}
+.cra-side li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.cra-cta{margin-top:32px}
+.cra-art{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+.cra-art img{width:100%;height:100%;object-fit:cover}
+.cra-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,0) 50%,rgba(18,18,18,.55))}
+.cra-art span{position:absolute;left:18px;bottom:16px;z-index:1;color:#fff;font-size:14px;font-weight:700;max-width:360px;line-height:1.35}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160%);visibility:hidden;z-index:80;background:var(--ink);color:#fff;padding:14px 20px;border-radius:6px;font-size:14px;font-weight:600;box-shadow:0 18px 50px rgba(0,0,0,.35);border-left:4px solid var(--red);transition:transform .45s var(--ease),visibility .45s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.end-pad{height:40px;background:var(--ink)}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:1100px){
+  .hdr nav .nl,.hdr nav .dd{display:none}
+  .sys-grid,.cra-grid,.adv-grid,.how-grid,.fin-grid{grid-template-columns:1fr;gap:40px}
+  .adv-img{max-width:560px;aspect-ratio:16/12}
+  .wc-grid{grid-template-columns:repeat(2,1fr)}
+  .msl-row{grid-template-columns:1fr}
+  .msl-row .meter{max-width:420px}
+}
+@media (max-width:900px){
+  .cra-peek{max-width:340px;margin:8px auto 0}
+  .res-grid{grid-template-columns:1fr}
+  .lg-grid{grid-template-columns:1fr 1fr}
+  .lg,.lg:not(:nth-child(3n+1)){padding:24px 20px 24px 0;border-left:0}
+  .lg:nth-child(2n){padding-left:20px;border-left:1px solid rgba(255,255,255,.12)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  :root{--hdr:62px}
+  .hdr-in{padding:0 16px;gap:12px}
+  .hdr .logo img{height:32px}
+  .hdr .btn{padding:10px 12px;font-size:11px;letter-spacing:.06em}
+  .hdr.small .hdr-in{height:56px}
+  .hdr.small .logo img{height:28px}
+  .ms{min-height:660px}
+  .ms .stage{top:var(--hdr);height:52%;width:auto;aspect-ratio:16/9;transform:translate(-56%,0)}
+  .ms-scrim{background:linear-gradient(180deg,rgba(12,14,18,0) 0%,rgba(12,14,18,0) 38%,rgba(12,14,18,.9) 58%,rgba(12,14,18,1) 70%)}
+  .hero-copy{top:auto;bottom:0;transform:none;padding-bottom:28px}
+  .hero-copy .in{padding:0 18px}
+  .hero-copy h1{font-size:38px;margin:12px 0 14px}
+  .hero-copy .sub{font-size:16px;line-height:1.5}
+  .ctas{flex-direction:column;align-items:stretch;margin-top:20px}
+  .hero-copy .sure{font-size:12.5px}
+  .scroll-cue{display:none}
+  .sec{padding:76px 0}
+  .msl{padding:72px 0 64px}
+  .msl-fig{margin-left:-6px;margin-right:-6px;margin-top:28px}
+  .hs-dot{left:-11px;top:-11px;width:22px;height:22px;font-size:11px}
+  .hs-ring{left:-11px;top:-11px;width:22px;height:22px}
+  .hs.r .hs-tag{left:17px}
+  .hs.l .hs-tag{right:17px}
+  .fig-cap{font-size:13px;left:8px;right:8px;bottom:8px;padding:8px 10px}
+  .cd-list{grid-template-columns:1fr;gap:8px}
+  .cd-list .cd{padding:8px}
+  .cd-list .cd img{width:34%}
+  .cd-list .cd h3{font-size:15px}
+  .meter{padding:14px 16px 12px}
+  .mt-n{font-size:38px}
+  .msl-close{margin-top:32px}
+  .wc-grid{grid-template-columns:1fr;gap:12px;margin-top:32px}
+  .wc{padding:22px 20px}
+  .step .who{font-size:10px}
+  .fin-list li{grid-template-columns:1fr;gap:4px}
+  .panel{padding:18px 16px 14px}
+  .p-scan{left:-16px;right:-16px}
+  .p-row{font-size:13px}
+  .chipx{min-width:76px;padding:4px 6px}
+  .lg-grid{grid-template-columns:1fr}
+  .lg,.lg:not(:nth-child(3n+1)),.lg:nth-child(2n){padding:22px 0;border-left:0}
+  .res .v{font-size:48px}
+  .adv-btn{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cra-peek-dot i,.hs-ring,.p-live i,.scroll-cue i{animation:none}
+  .toast,.wc,.wc::before,.mt-bar span::after,.cd-list .cd,.fig-cap{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#top" data-go="#top" aria-label="GMG Savings home"><img src="https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/r215rndw/hpr/y4g/8zg/GMG%20Logo.png" alt="GMG Savings" height="40"></a>
+    <nav aria-label="Main">
+      <div class="dd">
+        <button class="nl" type="button" aria-haspopup="true">Industries <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="dd-menu"><ul>
+          <li><a href="https://gmg.me/pages/restaurant-tax-credits/220671">Restaurants</a></li>
+          <li><a href="https://gmgos.github.io/gmg-previews/auto-dealership-concept/">Auto Dealerships</a></li>
+          <li><a href="https://gmg.me/pages/hotel-tax-credits/220671">Hotels</a></li>
+          <li><a href="https://gmg.me/pages/manufacturing-tax-credits/220671">Manufacturing</a></li>
+          <li><a href="https://gmg.me/pages/retailer-tax-credits/220671">Retail</a></li>
+          <li><a href="#analysis" data-go="#analysis">Medical<small>Page coming soon</small></a></li>
+          <li><a href="#analysis" data-go="#analysis">Any business<small>With employees or a building</small></a></li>
+        </ul></div>
+      </div>
+      <div class="dd">
+        <button class="nl" type="button" aria-haspopup="true">Services <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="dd-menu"><ul>
+          <li><a href="https://gmgos.github.io/gmg-previews/cost-segregation-xray/">Cost Segregation</a></li>
+          <li><a class="cur" href="#top" data-go="#top" aria-current="page">R&amp;D Tax Credit</a></li>
+          <li><a href="https://gmg.me/pages/wotc-overview/220671">WOTC (hiring credits)</a></li>
+          <li><a href="https://gmg.me/pages/fica-tip-credit/220671">FICA Tip Credit</a></li>
+          <li><a href="https://gmg.me/pages/tax-incentive-overview/220671">Tax Management System<small>Hundreds of programs, always checking</small></a></li>
+        </ul></div>
+      </div>
+      <a class="nl" href="https://gmg.me/pages/lets-talk/220671">Let's Talk</a>
+      <a class="btn" href="#analysis" data-go="#analysis">Get My Free Analysis</a>
+    </nav>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main id="top">
+
+<!-- 1 + 2. HERO that becomes "You're already doing it" (pinned on desktop) -->
+<section class="ms" id="ms" aria-label="R&amp;D tax credit">
+  <div class="ms-cam"><div class="ms-push"><div class="ms-pan" id="msPan">
+    <div class="stage" id="stage">
+      <img class="base" src="assets/shop-2400.webp" srcset="assets/shop-1280.webp 1280w, assets/shop-2400.webp 2400w" sizes="max(100vw,177.78vh)" alt="A small family machine shop on a weekday morning: the owner at a CNC machine, a worker at the bench, a colleague in the glass office, and a younger worker by the bar-stock rack" fetchpriority="high">
+      <div class="dim" id="dim"></div>
+      <!-- full-mode cards (the phone list below repeats them for screen readers) -->
+      <div class="cd to-l" data-i="0" aria-hidden="true" style="left:37%;top:71%"><img src="assets/card-settings.webp" alt=""><div><div class="n">01 · Machine settings</div><h3>Dialing in a setting</h3><p>Tweaking feeds and speeds to cut cycle time.</p><span class="ok">This counts</span></div></div>
+      <div class="cd to-l" data-i="1" aria-hidden="true" style="left:55%;top:83%"><img src="assets/card-fixture.webp" alt=""><div><div class="n">02 · Fixtures &amp; jigs</div><h3>Testing a fixture you built</h3><p>So the part fits right the first time.</p><span class="ok">This counts</span></div></div>
+      <div class="cd to-l" data-i="2" aria-hidden="true" style="left:72.5%;top:19%"><img src="assets/card-software.webp" alt=""><div><div class="n">03 · Software</div><h3>Improving your own software</h3><p>Making the system that runs your jobs work better.</p><span class="ok">This counts</span></div></div>
+      <div class="cd to-l" data-i="3" aria-hidden="true" style="left:87%;top:86%"><img src="assets/card-material.webp" alt=""><div><div class="n">04 · Materials</div><h3>Trying a new material</h3><p>To see if it holds up better or costs less.</p><span class="ok">This counts</span></div></div>
+    </div>
+  </div></div></div>
+  <div class="ms-scrim"></div>
+  <div class="ms-scrim2"></div>
+
+  <div class="hero-copy"><div class="in"><div class="hbox">
+    <div class="eyebrow">R&amp;D Tax Credit</div>
+    <h1><span class="ln"><span>Making your</span></span><span class="ln"><span>shop better</span></span><span class="ln"><span>already <em>counts.</em></span></span></h1>
+    <p class="sub">The new setting, the fixture you built, the material you tried. That everyday problem-solving can earn a federal R&amp;D tax credit, and often a state one too. Most owners never knew it counted.</p>
+    <div class="ctas">
+      <a class="btn" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+    </div>
+    <p class="sure">Confidential. No obligation. Works alongside your CPA.</p>
+  </div></div></div>
+  <div class="scroll-cue" aria-hidden="true">Walk the shop floor<i></i></div>
+
+  <div class="mo-copy" aria-hidden="true"><div class="in">
+    <div class="eyebrow">You're already doing it</div>
+    <h2>A regular week in a hometown shop.</h2>
+    <p>Watch what counts as we walk the floor.</p>
+  </div></div>
+  <div class="mo-meter" id="moMeter" aria-hidden="true"></div>
+  <div class="mo-close" aria-hidden="true"><div class="in"><p>You've been doing R&amp;D for years. <span>You just never called it that.</span></p></div></div>
+</section>
+
+<!-- 2 (phones, tablets, reduced motion). The same moment, unpinned -->
+<section class="msl" id="msl">
+  <div class="wrap">
+    <div class="eyebrow rv">You're already doing it</div>
+    <h2 class="rv">A regular week in a hometown shop.</h2>
+    <p class="lead rv">Watch what counts as we walk the floor.</p>
+    <div class="msl-fig" id="mslFig">
+      <div class="stage" id="mslStage">
+        <img class="base" src="assets/shop-1280.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="dim"></div>
+        <img class="lit" data-i="0" src="assets/lit-settings.webp" alt="" aria-hidden="true" style="left:37.583%;top:31.259%;width:16.792%;height:48%">
+        <img class="lit" data-i="1" src="assets/lit-fixture.webp" alt="" aria-hidden="true" style="left:54.583%;top:37.259%;width:20.292%;height:57.481%">
+        <img class="lit" data-i="2" src="assets/lit-software.webp" alt="" aria-hidden="true" style="left:72.583%;top:13.259%;width:20.792%;height:25.481%">
+        <img class="lit" data-i="3" src="assets/lit-material.webp" alt="" aria-hidden="true" style="left:80.583%;top:34.296%;width:13.792%;height:50.963%">
+        <div class="scan" aria-hidden="true"></div>
+        <div class="hs r" data-i="0" data-x="48" style="left:48%;top:45.5%"><span class="hs-ring"></span><span class="hs-dot">1</span><span class="hs-tag">This counts</span></div>
+        <div class="hs r" data-i="1" data-x="63" style="left:63%;top:65.5%"><span class="hs-ring"></span><span class="hs-dot">2</span><span class="hs-tag">This counts</span></div>
+        <div class="hs l" data-i="2" data-x="81" style="left:81%;top:31.5%"><span class="hs-ring"></span><span class="hs-dot">3</span><span class="hs-tag">This counts</span></div>
+        <div class="hs l" data-i="3" data-x="89.5" style="left:89.5%;top:43%"><span class="hs-ring"></span><span class="hs-dot">4</span><span class="hs-tag">This counts</span></div>
+      </div>
+      <div class="fig-cap" id="figCap" aria-hidden="true"><b>1</b><span>Dialing in a machine setting</span></div>
+      <button class="replay" id="replay" type="button">Play again</button>
+    </div>
+    <div class="msl-row">
+      <div class="meter" id="meter" aria-label="Sample credit meter: four everyday jobs in this shop can count">
+        <div class="mt-top"><b>Credit meter</b><i>Sample</i></div>
+        <div class="mt-v"><span class="mt-n">4</span><span class="mt-of">of 4</span></div>
+        <div class="mt-l">everyday jobs in this shop can count</div>
+        <div class="mt-bar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <div class="mt-f">A sample shop, not a client. Your number comes from your free analysis.</div>
+      </div>
+      <ul class="cd-list" id="cdList">
+        <li class="cd on" data-i="0"><img src="assets/card-settings.webp" alt="The owner pressing a key on a CNC control panel" loading="lazy"><div><div class="n">01 · Machine settings</div><h3>Dialing in a setting</h3><p>Tweaking feeds and speeds to cut cycle time.</p><span class="ok">This counts</span></div></li>
+        <li class="cd on" data-i="1"><img src="assets/card-fixture.webp" alt="A worker clamping a machined part into a new fixture at the bench" loading="lazy"><div><div class="n">02 · Fixtures &amp; jigs</div><h3>Testing a fixture you built</h3><p>So the part fits right the first time.</p><span class="ok">This counts</span></div></li>
+        <li class="cd on" data-i="2"><img src="assets/card-software.webp" alt="A woman at her desk in the shop office updating software" loading="lazy"><div><div class="n">03 · Software</div><h3>Improving your own software</h3><p>Making the system that runs your jobs work better.</p><span class="ok">This counts</span></div></li>
+        <li class="cd on" data-i="3"><img src="assets/card-material.webp" alt="A young worker comparing a new material sample with a steel bar" loading="lazy"><div><div class="n">04 · Materials</div><h3>Trying a new material</h3><p>To see if it holds up better or costs less.</p><span class="ok">This counts</span></div></li>
+      </ul>
+    </div>
+    <p class="msl-close rv">You've been doing R&amp;D for years. <span>You just never called it that.</span></p>
+  </div>
+</section>
+
+<!-- 3. What counts -->
+<section class="sec" id="counts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">What counts</div>
+      <h2 class="rv">If you're making it better, it probably counts.</h2>
+      <p class="lead rv">R&amp;D isn't just lab coats and test tubes. For a hometown shop, it's the trial and error your team does every week to make the work better, faster or cheaper. Even when it doesn't pan out.</p>
+    </div>
+    <div class="wc-grid">
+      <div class="wc rv-c"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><h3>Better processes</h3><p>Changing how something gets made to save time, steps or scrap.</p><span class="eg">"We cut that job from three setups to two."</span></div>
+      <div class="wc rv-c"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><h3>Prototypes</h3><p>Building a first version to see if a new part, product or design will work.</p><span class="eg">"A customer asked if we could make it. We figured out how."</span></div>
+      <div class="wc rv-c"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>Fixtures, jigs &amp; tooling</h3><p>Making the tools your team needs when nothing off the shelf fits.</p><span class="eg">"We built our own fixture for that part."</span></div>
+      <div class="wc rv-c"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8.5 9l-2 1.5 2 1.5M15.5 9l2 1.5-2 1.5"/></svg></span><h3>Software</h3><p>Building or improving the software that runs your machines, jobs or quotes.</p><span class="eg">"Our scheduling used to live on a whiteboard."</span></div>
+      <div class="wc rv-c"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg></span><h3>New materials</h3><p>Trying a new metal, plastic, coating or ingredient to see if it does the job better.</p><span class="eg">"We switched resins and it took a few tries."</span></div>
+      <div class="wc rv-c"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Testing &amp; trial runs</h3><p>Running it, measuring it, adjusting, and running it again until it's right.</p><span class="eg">"We ran test batches until it held tolerance."</span></div>
+    </div>
+    <div class="who-row rv" aria-label="Who it's for">
+      <span>Machine shops</span><span>Fabricators</span><span>Tool &amp; die</span><span>Plastics &amp; molding</span><span>Food processing</span><span>Engineering firms</span><span>Custom software teams</span>
+    </div>
+    <p class="note rv">Not sure your work counts? You don't have to know. That's what the free analysis is for.</p>
+  </div>
+</section>
+
+<!-- 4. How it works -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">How it works</div>
+      <h2 class="rv">Your part is small. We do the heavy lifting.</h2>
+    </div>
+    <div class="how-grid">
+      <div class="steps">
+        <div class="step rv"><div class="num">1</div><div><span class="who">You · about 60 seconds</span><h3>Get your free Cash Recovery Analysis.</h3><p>Answer a few questions about your business. Your report builds instantly, and your advisor walks you through it.</p></div></div>
+        <div class="step rv"><div class="num">2</div><div><span class="who">Our engineers &amp; specialists</span><h3>We document the work.</h3><p>We talk with you and your team about what you've been improving, then write it all up the way the IRS asks for it.</p></div></div>
+        <div class="step rv"><div class="num">3</div><div><span class="who">Your CPA</span><h3>Your CPA files it.</h3><p>Your CPA gets finished, documented numbers and files the credit with your return. Nothing changes about who you trust.</p></div></div>
+        <p class="no-sw rv">No software for you to learn. No new system to run.</p>
+        <a class="btn rv" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
+      </div>
+      <div>
+        <div class="cra-peek" id="craPeek">
+          <div class="cra-peek-in">
+            <img src="assets/cra-report-still.webp" alt="A real Cash Recovery Analysis report showing estimated cash recovery for a business" loading="lazy">
+            <span class="cra-peek-dot" aria-hidden="true"><i></i></span>
+          </div>
+        </div>
+        <p class="peek-cap rv">Step 1 looks like this: your own Cash Recovery Analysis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Proof -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Real results</div>
+      <h2 class="rv">Shops like yours. Real cash back in the business.</h2>
+    </div>
+    <div class="res-grid">
+      <div class="res rv-r"><div class="k">Plastics manufacturer</div><div class="v">$<span class="count" data-to="570">570</span>K</div><span class="s">R&amp;D Tax Credit</span><p>from the R&amp;D credit, in a single year.</p></div>
+      <div class="res rv-r"><div class="k">Manufacturer</div><div class="v">$<span class="count" data-to="600">600</span>K</div><span class="s">R&amp;D Tax Credit</span><p>from the R&amp;D credit, for work they were already doing.</p></div>
+      <div class="res rv-r"><div class="k">Food processing plant</div><div class="v">$1.1M</div><span class="s">R&amp;D Tax Credit</span><p>from the R&amp;D credit on their recipes, equipment and process work.</p></div>
+    </div>
+    <p class="res-note rv">Examples of total client benefit, not typical results. Shared without names, because most owners keep their numbers private.</p>
+  </div>
+</section>
+
+<!-- 6. For the finance team (Michelle) -->
+<section class="sec fin" id="finance">
+  <div class="wrap fin-grid">
+    <div>
+      <div class="eyebrow rv">For the finance team</div>
+      <h2 class="rv">No new project for your team.</h2>
+      <p class="lead rv">You don't need to track hours in a new system or chase engineers for notes. We gather what we need in a few short conversations, do the documenting ourselves, and hand your CPA finished numbers.</p>
+      <ul class="fin-list rv">
+        <li><b>Your time</b><span>A few short conversations, scheduled around your close.</span></li>
+        <li><b>The paperwork</b><span>Written up by our engineers and specialists, the way the IRS asks for it.</span></li>
+        <li><b>What you get</b><span>Clear, documented, CPA-ready numbers, year after year.</span></li>
+      </ul>
+    </div>
+    <figure class="fin-img rv"><img src="assets/card-software.webp" alt="A finance manager at her desk in the shop office" loading="lazy"><figcaption>Your team keeps closing the books. We handle the R&amp;D paperwork.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 7. Always on: the Tax Management System -->
+<section class="sec sys" id="system">
+  <div class="wrap sys-grid">
+    <div>
+      <div class="eyebrow rv">Always on</div>
+      <h2 class="rv">R&amp;D is where it starts. We keep checking.</h2>
+      <p class="lead rv">Our Tax Management System also checks hundreds of local, state and federal programs for your business, and it never stops. New projects, new hires, new rules: your credits stay current and claimed, so the cash keeps coming.</p>
+      <ul class="ticks rv">
+        <li>Federal and state R&amp;D credits, checked every year.</li>
+        <li>Hundreds of other local, state and federal programs, too.</li>
+        <li>Your CPA gets finished numbers.</li>
+      </ul>
+      <a class="more rv" href="https://gmg.me/pages/tax-incentive-overview/220671">How the Tax Management System works <i>→</i></a>
+    </div>
+    <div class="panel rv" id="panel" aria-label="Illustration: the Tax Management System checking federal, state and local programs every month">
+      <div class="p-top"><b>Tax Management System</b><span class="p-live"><i></i>Checking <span class="p-month" id="pMonth">March</span></span></div>
+      <div class="p-body" id="pBody">
+        <div class="p-scan" id="pScan" aria-hidden="true"></div>
+        <div class="p-grp"><span>Federal</span>
+          <div class="p-row">R&amp;D tax credit<i class="chipx claimed">Claimed</i></div>
+          <div class="p-row">Work Opportunity Tax Credit<i class="chipx found">Found</i></div>
+          <div class="p-row">Energy-efficient building incentives<i class="chipx">Watching</i></div>
+        </div>
+        <div class="p-grp"><span>State</span>
+          <div class="p-row">State R&amp;D credit<i class="chipx claimed">Claimed</i></div>
+          <div class="p-row">Hiring &amp; training grants<i class="chipx">Watching</i></div>
+          <div class="p-row">Job creation credits<i class="chipx found">Found</i></div>
+        </div>
+        <div class="p-grp"><span>Local</span>
+          <div class="p-row">Property tax abatements<i class="chipx">Watching</i></div>
+          <div class="p-row">Utility &amp; energy rebates<i class="chipx">Watching</i></div>
+        </div>
+        <div class="p-more">+ hundreds more local, state and federal programs</div>
+      </div>
+      <div class="p-foot"><span>Credits found this year: <b id="pFound">4</b></span><span>Claimed: <b id="pClaimed">2</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Is this legit? -->
+<section class="sec legit" id="legit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Fair question</div>
+      <h2 class="rv">Is this legit? Yes. It's the tax code working the way it was written.</h2>
+      <p class="lead rv">Congress wrote the R&amp;D credit on purpose, to reward businesses that keep improving what they make and how they make it. Claiming it is simply using the law as intended.</p>
+    </div>
+    <div class="lg-grid">
+      <div class="lg rv-l"><div class="n">01</div><h3>Written into the law</h3><p>The R&amp;D credit has been in the tax code for decades, and the IRS publishes its own guidance on it.</p></div>
+      <div class="lg rv-l"><div class="n">02</div><h3>Engineers on staff</h3><p>Our engineers and specialists document your work, and every number comes with the paperwork behind it.</p></div>
+      <div class="lg rv-l"><div class="n">03</div><h3>Your CPA files it</h3><p>We work alongside your CPA, and your CPA files it. They get finished, documented numbers; nothing changes about who you trust.</p></div>
+      <div class="lg rv-l"><div class="n">04</div><h3>Confidential</h3><p>Your numbers stay between you, your advisor and your CPA. We never share an owner's name or results.</p></div>
+      <div class="lg big rv-l"><div class="n">05</div><h3>One IRS challenge since 2004</h3><p>GMG started with the R&amp;D credit in 2004. More than 20 years and $37B+ identified for owners, and the IRS has challenged our work only once.</p></div>
+      <div class="lg rv-l"><div class="n">06</div><h3>A real person nearby</h3><p>Your local GMG advisor knows your town. You can call them by name.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Your hometown advisor -->
+<section class="sec adv" id="advisor">
+  <div class="wrap adv-grid">
+    <div class="adv-img rv"><img src="assets/advisor-1100.webp" srcset="assets/advisor-700.webp 700w, assets/advisor-1100.webp 1100w" sizes="(max-width:1100px) 92vw, 520px" alt="A local business advisor shaking hands with a cafe owner outside her shop on Main Street" loading="lazy"></div>
+    <div>
+      <div class="eyebrow rv">Your hometown advisor</div>
+      <h2 class="rv">A nationwide company. A neighbor in your corner.</h2>
+      <p class="lead rv">GMG works with owners all across the country, but your community has its own GMG advisor. Your advisor, <span class="adv-name" data-shortcode="agent_full_name">Jane Smith</span>, knows your town and businesses like yours.</p>
+      <p class="lead rv">When you're ready to talk numbers, your advisor brings a GMG specialist along. Local know-how and a nationwide team, on the same call.</p>
+      <a class="btn adv-btn rv" href="https://gmg.me/pages/lets-talk/220671"><span><b>Talk to a real person:</b> your local advisor and a GMG specialist, on one call</span></a>
+      <div class="adv-arrow rv"><svg viewBox="0 0 46 64" aria-hidden="true"><path class="aw" d="M6 4c22 4 34 20 28 50"/><path class="ah" d="M26 46l8 10 7-11"/></svg><span>Your advisor's name and number are at the bottom of this page.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Cash Recovery Analysis -->
+<section class="sec cra" id="analysis">
+  <div class="wrap cra-grid">
+    <div class="cra-side">
+      <div class="eyebrow rv">Free Cash Recovery Analysis</div>
+      <h2 class="rv" style="margin-top:16px">Get My Free Cash Recovery Analysis</h2>
+      <p class="lead rv">See your own number first. It takes about 60 seconds.</p>
+      <ul class="rv">
+        <li>Answer a few questions about your business.</li>
+        <li>Your report builds instantly, with R&amp;D and hundreds of other programs checked.</li>
+        <li>Your local advisor and a GMG specialist walk you through every number.</li>
+      </ul>
+      <a class="btn cra-cta rv" id="craCta" href="#">Get My Free Cash Recovery Analysis</a>
+      <p class="sure rv">Confidential. No obligation. Works alongside your CPA.</p>
+    </div>
+    <div class="cra-art rv"><img src="assets/card-settings.webp" alt="A shop owner adjusting a setting on his CNC machine" loading="lazy"><span>The work you already do. The credit you've already earned.</span></div>
+  </div>
+</section>
+
+</main>
+
+<div class="end-pad" aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Preview only. On the live page this button opens the calculator.</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+'use strict';
+/* Written to convert to GMG Pages later: no square-bracket words, no template strings, no HTML entities. */
+var Q = new URLSearchParams(location.search);
+var SHOT = Q.has('shot') ? parseInt(Q.get('shot'),10)||0 : null;
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('reduce');
+var WIDE = matchMedia('(min-width: 1025px)').matches;
+var FINE = matchMedia('(pointer: fine)').matches;
+var PHONE = matchMedia('(max-width: 640px)').matches;
+var HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
+var FULL = HAS_GSAP && WIDE && !REDUCE && window.innerHeight >= 560;
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+document.documentElement.classList.add(FULL ? 'm-full' : 'm-lite');
+if (SHOT !== null && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+var hdr = $('#hdr'), prog = $('#prog');
+function onScrollHeader(y){
+  hdr.classList.toggle('small', y > 40);
+  var max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y/max) : 0) + ')';
+}
+
+/* ---- the shop pieces: in full mode they move into the pinned hero ---- */
+var ms = $('#ms'), stage = $('#stage'), fig = $('#mslFig'), figStage = $('#mslStage');
+if (FULL){
+  var firstCard = $('.cd', stage);
+  $$('.lit, .scan, .hs', figStage).forEach(function(el){ stage.insertBefore(el, firstCard); });
+  $('#moMeter').appendChild($('#meter'));
+}
+var mStage = FULL ? stage : figStage;
+var PAN = !FULL && PHONE && !REDUCE && HAS_GSAP;
+if (PAN) fig.classList.add('pan');
+if (PHONE) fig.classList.add('one');
+var CAP = ['Dialing in a machine setting', 'Testing a fixture you built', 'Improving your own software', 'Trying a new material'];
+var SPOTS = $$('.hs', mStage).map(function(h){
+  var i = parseInt(h.getAttribute('data-i'), 10);
+  return {i:i, hs:h, x:parseFloat(h.getAttribute('data-x')), lit:mStage.querySelector('.lit[data-i="' + i + '"]'), tag:h.querySelector('.hs-tag'), card:FULL ? stage.querySelector('.cd[data-i="' + i + '"]') : $('#cdList .cd[data-i="' + i + '"]')};
+});
+var X0 = 30, X1 = 97;
+function tOf(x){ return (x - X0)/(X1 - X0); }
+var scanEl = $('.scan', mStage);
+
+/* keep the scan line in view: the camera pans with it (clamped to the picture) */
+var panEl = FULL ? $('#msPan') : figStage;
+function panFor(x){
+  var vw = FULL ? ms.clientWidth : fig.clientWidth, sw = mStage.offsetWidth;
+  if (sw <= vw + 1) return 0;
+  var L = Math.min(0, Math.max(vw - sw, vw*.6 - x/100*sw));
+  return FULL ? L - (vw - sw)/2 : L;
+}
+function setScan(x){ scanEl.style.left = x + '%'; if (FULL || PAN) gsap.set(panEl, {x:panFor(x)}); }
+
+/* the credit meter */
+var meter = $('#meter'), mN = $('.mt-n', meter), mSeg = $$('.mt-bar span', meter), figCap = $('#figCap');
+function setMeter(n){
+  mN.textContent = String(n);
+  mSeg.forEach(function(s,k){ s.classList.toggle('on', k < n); });
+  if (!FULL){
+    SPOTS.forEach(function(s){ s.card.classList.toggle('on', s.i < n); s.hs.classList.toggle('cur', s.i === n - 1 && n < 5 && !REDUCE && HAS_GSAP); });
+    if (n > 0){ figCap.classList.add('on'); $('b', figCap).textContent = String(n); $('span', figCap).textContent = CAP.at(n - 1); }
+    else figCap.classList.remove('on');
+  }
+}
+
+function sizeStages(){
+  if (FULL) stage.style.setProperty('--sh', Math.max(ms.clientWidth*9/16, ms.clientHeight) + 'px');
+  else figStage.style.setProperty('--sh', figStage.clientHeight + 'px');
+}
+sizeStages();
+
+/* ---- toast ---- */
+var toast = $('#toast'), tT;
+function showToast(){ toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(function(){ toast.classList.remove('on'); }, 3800); }
+$('#craCta').addEventListener('click', function(e){ e.preventDefault(); showToast(); });
+
+/* ---- in-page links (with the Cost Seg settle fix) ---- */
+var lenis = null;
+function goTo(sel){
+  var el = sel === '#top' ? 0 : $(sel); if (el === null) return;
+  function target(){ return el === 0 ? 0 : Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset - 56)); }
+  function settle(){ var t = target(); if (Math.abs(window.pageYOffset - t) > 4){ if (lenis) lenis.scrollTo(t, {immediate:true, force:true}); else window.scrollTo(0, t); } }
+  if (lenis){
+    lenis.scrollTo(window.pageYOffset, {immediate:true, force:true});
+    lenis.scrollTo(target(), {duration:1.4, force:true, onComplete:function(){ setTimeout(settle, 60); }});
+  } else {
+    window.scrollTo({top:target(), behavior: REDUCE ? 'auto' : 'smooth'});
+    setTimeout(settle, REDUCE ? 60 : 1200);
+  }
+}
+$$('[data-go]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); goTo(a.getAttribute('data-go')); }); });
+window.addEventListener('scroll', function(){ if (!lenis) onScrollHeader(window.scrollY); }, {passive:true});
+onScrollHeader(window.scrollY);
+
+/* ---- Tax Management System panel (calm loop, from home) ---- */
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var pRows = $$('#pBody .p-row'), pScan = $('#pScan'), pBody = $('#pBody'), pMonth = $('#pMonth'), pFound = $('#pFound'), pClaimed = $('#pClaimed');
+var sysM = 2, sysCycle = 0, sysOn = false, sysTl = null;
+function chipOf(r){ return r.querySelector('.chipx'); }
+function setChip(c, s){ c.classList.remove('found','claimed'); if (s) c.classList.add(s); c.textContent = s === 'found' ? 'Found' : s === 'claimed' ? 'Claimed' : 'Watching'; }
+function countChips(){ var f = 0, c = 0; pRows.forEach(function(r){ var k = chipOf(r); if (k.classList.contains('claimed')) { c++; f++; } else if (k.classList.contains('found')) f++; }); pFound.textContent = f; pClaimed.textContent = c; }
+function sysPass(){
+  if (!sysOn) return;
+  sysCycle++;
+  var h = pBody.offsetHeight;
+  sysTl = gsap.timeline({onComplete:function(){ sysTl = gsap.delayedCall(1.6, sysPass); }});
+  sysTl.set(pScan, {y:0, opacity:1})
+       .call(function(){ sysM = (sysM + 1) % 12; pMonth.textContent = MONTHS.at(sysM); if (sysM === 0) pRows.forEach(function(r){ setChip(chipOf(r), ''); }); countChips(); })
+       .to(pScan, {y:h, duration:4.6, ease:'none'}, 0)
+       .to(pScan, {opacity:0, duration:.4}, 4.4);
+  pRows.forEach(function(r, i){
+    var at = 4.6 * (r.offsetTop + r.offsetHeight/2) / h;
+    sysTl.call(function(){
+      var c = chipOf(r);
+      if (c.classList.contains('found')) setChip(c, 'claimed');
+      else if (!c.classList.contains('claimed') && (i*5 + sysCycle*3) % 7 === 0) setChip(c, 'found');
+      countChips();
+      gsap.fromTo(c, {scale:1.12}, {scale:1, duration:.5, ease:'power2.out'});
+    }, null, at);
+  });
+}
+function sysStart(){ if (sysOn) return; sysOn = true; sysPass(); }
+function sysStop(){ sysOn = false; if (sysTl) sysTl.kill(); sysTl = null; gsap.set(pScan, {opacity:0}); }
+
+function boot(){
+  if (!HAS_GSAP) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var scrub = SHOT !== null ? true : 0.9;
+
+  if (window.Lenis && FINE && !REDUCE && SHOT === null){
+    lenis = new Lenis({duration:1.2, smoothWheel:true});
+    lenis.on('scroll', function(e){ ScrollTrigger.update(); onScrollHeader(e.scroll); });
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* ---- hero intro: the button and words are there from the first frame; only the shop eases in ---- */
+  var intro = gsap.timeline({defaults:{ease:'power3.out'}}), PUSH = 1.06;
+  var pushTw = REDUCE ? null : gsap.fromTo('.ms-push', {scale:1.02}, {scale:PUSH, duration:7, ease:'power2.out'});
+  if (!REDUCE){
+    intro.from('#ms .base', {opacity:0, duration:1.2, ease:'power1.out'}, 0)
+         .from('.hero-copy .ln > span', {yPercent:40, opacity:0, duration:.9, stagger:.1}, .1)
+         .from('.scroll-cue', {opacity:0, duration:1}, 1.2);
+  } else { gsap.set('.ms-push', {scale:1.03}); }
+
+  if (FULL && FINE && SHOT === null){
+    var pxq = gsap.quickTo('.ms-cam', 'x', {duration:1.4, ease:'power3.out'}), pyq = gsap.quickTo('.ms-cam', 'y', {duration:1.4, ease:'power3.out'});
+    var moved = false;
+    window.addEventListener('mousemove', function(e){ if (window.scrollY > 40) { if (moved){ pxq(0); pyq(0); moved = false; } return; } moved = true; var nx = e.clientX/innerWidth - .5, ny = e.clientY/innerHeight - .5; pxq(-nx*14); pyq(-ny*8); }, {passive:true});
+  }
+
+  function hitCount(t, D, S0){ var n = 0; SPOTS.forEach(function(s){ if (t >= S0 + D*tOf(s.x) - .0001) n++; }); return n; }
+
+  /* ================= THE BIG MOMENT (desktop, pinned) ================= */
+  if (FULL){
+    gsap.set($$('.lit', stage), {opacity:0});
+    gsap.set($$('.hs', stage), {autoAlpha:0, scale:.4});
+    gsap.set($$('.hs-tag', stage), {autoAlpha:0});
+    $$('.cd', stage).forEach(function(c){ gsap.set(c, {xPercent:c.classList.contains('to-l') ? -100 : 0, yPercent:-50, x:0, y:0}); });
+    setMeter(0);
+    var S0 = .1, SD = .7, sp = {x:X0 - 2};
+    setScan(sp.x);
+    var lastN = -1;
+    var tl = gsap.timeline({defaults:{ease:'none'}, onUpdate:function(){ var n = hitCount(tl.time(), SD, S0); if (n !== lastN){ lastN = n; setMeter(n); } },
+      scrollTrigger:{trigger:'#ms', start:'top top', end:'+=600%', pin:true, scrub:scrub, anticipatePin:1, invalidateOnRefresh:true,
+      onUpdate:function(st){ if (pushTw && st.progress > 0 && pushTw.progress() < 1) pushTw.progress(1); }}});
+    tl.to('.hero-copy', {autoAlpha:0, y:-40, duration:.05, ease:'power1.in'}, 0)
+      .to('.scroll-cue', {autoAlpha:0, duration:.02}, 0)
+      .to('.ms-scrim', {opacity:0, duration:.06}, 0)
+      .to('.ms-scrim2', {opacity:1, duration:.06}, .02)
+      .to('#dim', {opacity:1, duration:.06}, .02)
+      .to('.mo-copy', {autoAlpha:1, duration:.04}, .05)
+      .fromTo('.mo-copy .eyebrow, .mo-copy h2, .mo-copy p', {y:22}, {y:0, duration:.06, ease:'power2.out', stagger:.008}, .05)
+      .fromTo('#moMeter', {autoAlpha:0, y:16}, {autoAlpha:1, y:0, duration:.04, ease:'power2.out'}, .07)
+      .to(scanEl, {opacity:1, duration:.01}, S0 - .01)
+      .fromTo(sp, {x:X0 - 2}, {x:X1, duration:SD, onUpdate:function(){ setScan(sp.x); }}, S0)
+      .to(scanEl, {opacity:0, duration:.015}, S0 + SD - .005);
+    SPOTS.forEach(function(s, k){
+      var at = S0 + SD*tOf(s.x), nxt = k < SPOTS.length - 1 ? S0 + SD*tOf(SPOTS.at(k + 1).x) : .86;
+      var dx = s.card.classList.contains('to-l') ? 30 : -30;
+      tl.to(s.lit, {opacity:1, duration:.03, ease:'power1.inOut'}, at - .008)
+        .to(s.hs, {autoAlpha:1, scale:1, duration:.02, ease:'back.out(2)'}, at)
+        .fromTo(s.tag, {autoAlpha:0, x:s.hs.classList.contains('l') ? 8 : -8}, {autoAlpha:1, x:0, duration:.02, ease:'power2.out'}, at + .012)
+        .fromTo(s.card, {autoAlpha:0, x:dx}, {autoAlpha:1, x:0, duration:.03, ease:'power2.out'}, at + .016)
+        .to(s.card, {autoAlpha:0, y:-10, duration:.022, ease:'power1.in'}, nxt - .012);
+    });
+    tl.to('.mo-copy p', {autoAlpha:0, duration:.02}, .84)
+      .fromTo('.mo-close p', {opacity:0, y:18}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, .87)
+      .to({}, {duration:.08}, .92);
+  } else if (!REDUCE){
+    /* ================= the same moment for phones and tablets (plays on its own) ================= */
+    gsap.set($$('.lit', figStage), {opacity:0});
+    gsap.set($$('.hs', figStage), {autoAlpha:0, scale:.4});
+    setMeter(0);
+    var D = PHONE ? 7 : 6, sp2 = {x:X0 - 2}, lastM = -1;
+    setScan(sp2.x);
+    var lt = gsap.timeline({paused:true, onUpdate:function(){ var n = hitCount(lt.time(), D, 0); if (n !== lastM){ lastM = n; setMeter(n); } }, onComplete:function(){ $('#replay').classList.add('on'); }});
+    lt.set(scanEl, {opacity:1}, 0)
+      .fromTo(sp2, {x:X0 - 2}, {x:X1, duration:D, ease:'none', onUpdate:function(){ setScan(sp2.x); }}, 0)
+      .to(scanEl, {opacity:0, duration:.3}, D - .1);
+    SPOTS.forEach(function(s){
+      var at = D*tOf(s.x);
+      lt.fromTo(s.lit, {opacity:0}, {opacity:1, duration:.6, ease:'power1.inOut'}, at - .15)
+        .fromTo(s.hs, {autoAlpha:0, scale:.4}, {autoAlpha:1, scale:1, duration:.45, ease:'back.out(2)'}, at);
+    });
+    if (PHONE) lt.call(function(){ figCap.classList.remove('on'); }, null, D + .6);
+    if (SHOT !== null){ lt.progress(Q.has('ltp') ? parseFloat(Q.get('ltp')) : 1); }
+    else ScrollTrigger.create({trigger:fig, start:'top 62%', once:true, onEnter:function(){ lt.play(0); }});
+    $('#replay').addEventListener('click', function(){
+      $('#replay').classList.remove('on');
+      lastM = -1; lt.pause(0); setMeter(0); lt.play(0);
+    });
+  }
+
+  if (REDUCE){ done(); return; }
+
+  /* ---- generic fade-ups ---- */
+  $$('.rv').forEach(function(el){
+    if (el.closest('#ms')) return;
+    gsap.from(el, {y:26, opacity:0, duration:.95, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 90%'}});
+  });
+  gsap.from('.rv-c', {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'.wc-grid', start:'top 88%'}});
+  gsap.from('.rv-r', {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:.14, scrollTrigger:{trigger:'.res-grid', start:'top 88%'}});
+  gsap.from('.rv-l', {y:24, opacity:0, duration:.85, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'.lg-grid', start:'top 88%'}});
+  if (!FULL) gsap.from('#cdList .cd', {y:20, duration:.8, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'#cdList', start:'top 92%'}});
+
+  /* ---- proof count-ups ---- */
+  $$('#results .count').forEach(function(el){
+    var to = parseFloat(el.getAttribute('data-to')), o = {v:0};
+    if (SHOT !== null) return;
+    el.textContent = '0';
+    gsap.to(o, {v:to, duration:1.5, ease:'power2.out', onUpdate:function(){ el.textContent = String(Math.round(o.v)); }, scrollTrigger:{trigger:el, start:'top 90%'}});
+  });
+
+  /* ---- Tax Management System: loops only while on screen ---- */
+  if (SHOT === null) ScrollTrigger.create({trigger:'#panel', start:'top 85%', end:'bottom 10%', onToggle:function(st){ if (st.isActive) sysStart(); else sysStop(); }});
+  else gsap.set(pScan, {y:pBody.offsetHeight*.46, opacity:1});
+
+  /* ---- advisor photo drift + arrow draw ---- */
+  gsap.fromTo('.adv-img img', {yPercent:-4}, {yPercent:4, ease:'none', scrollTrigger:{trigger:'.adv-img', start:'top bottom', end:'bottom top', scrub:true}});
+  $$('.adv-arrow path').forEach(function(p){ var L = p.getTotalLength(); gsap.fromTo(p, {strokeDasharray:L, strokeDashoffset:L}, {strokeDashoffset:0, duration:1.1, ease:'power2.inOut', delay:p.classList.contains('ah') ? .9 : .2, scrollTrigger:{trigger:'.adv-arrow', start:'top 88%'}}); });
+
+  /* ---- the real report in How it works ---- */
+  gsap.fromTo('#craPeek .cra-peek-in', {y:70, rotate:-9, rotateX:22, opacity:0}, {y:0, rotate:-4, rotateX:8, opacity:1, ease:'power2.out', scrollTrigger:{trigger:'#craPeek', start:'top 95%', end:'top 55%', scrub:.8}});
+
+  done();
+
+  function done(){
+    var rT; window.addEventListener('resize', function(){ clearTimeout(rT); rT = setTimeout(function(){ sizeStages(); ScrollTrigger.refresh(); }, 150); });
+    if (document.fonts) document.fonts.ready.then(sizeStages);
+    if (SHOT !== null){
+      intro.progress(1); if (pushTw) pushTw.progress(1);
+      window.scrollTo(0, SHOT);
+      onScrollHeader(SHOT);
+      ScrollTrigger.refresh();
+      window.scrollTo(0, SHOT);
+      setTimeout(function(){
+        ScrollTrigger.update();
+        ScrollTrigger.getAll().forEach(function(st){ if (st.animation && !st.vars.scrub && (st.progress === 1 || st.isActive || st.start < SHOT + innerHeight)) st.animation.progress(1); });
+        onScrollHeader(SHOT);
+      }, 60);
+    }
+  }
+}
+
+/* reduced motion or no GSAP: the finished picture, nothing moves */
+if (!HAS_GSAP || REDUCE){ setMeter(4); if (figCap) figCap.classList.remove('on'); }
+
+var started = false;
+function start(){ if (started) return; started = true; boot(); }
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(start); setTimeout(start, 2500); } else start();
+})();
+</script>
+</body>
+</html>
