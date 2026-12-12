@@ -1,5 +1,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+.row:has(> .col-md-12 > #csx){margin-left:0;margin-right:0}
+.col-md-12:has(> #csx){padding-left:0;padding-right:0}
 /* ===== GMG Pages: everything below is scoped to #csx ===== */
 #csx{display:block;position:relative;text-align:left;-webkit-text-size-adjust:100%}
 #csx *:not(:where(.csx-calc *))::before,#csx *:not(:where(.csx-calc *))::after{box-sizing:border-box}
