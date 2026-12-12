@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>My GMG art review</title>
+<style>
+  :root { --red:#D43840; --ink:#121212; --muted:#6b6b6b; --line:#e6e6e6; --bg:#fafafa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width:1560px; margin:0 auto; padding:28px 20px 40px; }
+  header { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--ink); padding-bottom:12px; margin-bottom:22px; }
+  h1 { font-size:28px; margin:0; letter-spacing:-.02em; }
+  h1 span { color:var(--red); }
+  .meta { color:var(--muted); font-size:13px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--red); margin:26px 0 10px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .grid.three { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .card .img { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#f0f0f0; }
+  .card .img.wide { aspect-ratio:16/9; }
+  .card .img.banner { aspect-ratio:2/1; }
+  .card .img.r32 { aspect-ratio:3/2; }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .img.alpha img { object-fit:contain; }
+  .checker { background-color:#fff; background-image:linear-gradient(45deg,#d9d9d9 25%,transparent 25%),linear-gradient(-45deg,#d9d9d9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d9d9d9 75%),linear-gradient(-45deg,transparent 75%,#d9d9d9 75%); background-size:20px 20px; background-position:0 0,0 10px,10px -10px,-10px 0; }
+  .cap { padding:9px 12px 11px; }
+  .cap b { font-size:14px; }
+  .cap b i { font-style:normal; color:var(--red); margin-right:6px; }
+  .cap p { margin:3px 0 0; font-size:12.5px; color:var(--muted); }
+  .cap p.flag { color:#9a3a00; }
+  .span2 { grid-column:span 2; }
+  /* composite */
+  .comp { position:relative; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#000; }
+  .comp .bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .comp .shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(18,18,18,.78) 0%, rgba(18,18,18,.45) 34%, rgba(18,18,18,0) 58%); }
+  .comp .people { position:absolute; right:4%; bottom:-1%; width:50%; filter:drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
+  .comp .fg { position:absolute; left:-4%; bottom:-13%; width:108%; filter:blur(8px); opacity:.95; }
+  .comp .head { position:absolute; left:5%; top:22%; width:38%; color:#fff; }
+  .comp .head small { color:#ff8a90; letter-spacing:.14em; font-size:12px; font-weight:700; text-transform:uppercase; }
+  .comp .head div { font-size:clamp(20px,3.2vw,46px); font-weight:800; line-height:1.02; letter-spacing:-.03em; margin-top:6px; }
+  .comp .tag { position:absolute; left:12px; bottom:10px; background:rgba(0,0,0,.6); color:#fff; font-size:11px; padding:4px 8px; border-radius:4px; }
+  .notes { background:#fff; border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:12px 16px; font-size:13.5px; }
+  .notes ul { margin:6px 0 0; padding-left:18px; }
+  @media (max-width:900px) { .grid, .grid.three { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (max-width:520px) { .wrap { padding:18px 16px; } .grid, .grid.three { grid-template-columns:1fr; } .span2 { grid-column:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>My GMG <span>art review</span></h1>
+    <div class="meta">Contact sheet for review only. Nano Banana 3 on fal.ai, Dec 12, 2026. 12 runs, about $0.76. Example people, not real staff or clients.</div>
+  </header>
+
+  <h2>1. Hero (layers) and quick stacked composite</h2>
+  <div class="grid three">
+    <div class="card span2">
+      <div class="comp">
+        <img class="bg" src="img/01a-hero-bg-restaurant.jpg" alt="">
+        <div class="shade"></div>
+        <div class="head"><small>Example headline space</small><div>Show a business owner this.</div></div>
+        <img class="people" src="img/01b-hero-cutout-advisor-owner.webp" alt="">
+        <img class="fg" src="img/01c-hero-foreground-mugs.webp" alt="">
+        <span class="tag">Quick composite: 1a + 1b + 1c (1c blurred in CSS). Not the final page.</span>
+      </div>
+      <div class="cap"><b><i>1</i>Hero composite</b><p>Shows how the layers stack. Final page would add a contact shadow, scale and light matching, and a live web page on the tablet.</p></div>
+    </div>
+    <div class="card">
+      <div class="img wide"><img src="img/01a-hero-bg-restaurant.jpg" alt=""></div>
+      <div class="cap"><b><i>1a</i>Background plate, restaurant after lunch (2K)</b><p>Calm cream wall on the left for the headline; red booths at right.</p><p class="flag">Depth of field is fairly sharp, not soft. Two left windows look a bit staged. Fine for a parallax plate.</p><div class="notes" style="margin-top:14px">
+      <b>What to decide</b>
+      <ul>
+        <li>Hero: keep 1b as is (camera-facing, screen perfect for a live page) or reroll once for a more candid "talking together" pose (about $0.06).</li>
+        <li>Hero or alt: restaurant (1) or dealership (2) as the main one.</li>
+        <li>Any picture to reroll (one retry each, about $0.05-0.09).</li>
+      </ul></div></div>
+    </div>
+    <div class="card">
+      <div class="img r32 alpha checker"><img src="img/01b-hero-cutout-advisor-owner.webp" alt=""></div>
+      <div class="cap"><b><i>1b</i>Cutout: Sam with tablet + Maria (transparent)</b><p>Same faces as 4 and 5 (used as references). Tablet screen is flat, white, straight-on: easy to place a live page on.</p><p class="flag">Both face the camera like a posed photo rather than talking to each other; Sam holds the tablet up to the viewer. Lighting is soft and flat, so it may look pasted-in without a shadow and warm grade. Arms run off the image edges, so the composite shows a hard straight edge at the sides; it needs to sit lower or be masked.</p></div>
+    </div>
+    <div class="card">
+      <div class="img wide alpha checker"><img src="img/01c-hero-foreground-mugs.webp" alt=""></div>
+      <div class="cap"><b><i>1c</i>Foreground: mugs + menu edge (transparent)</b><p>Clean alpha, blank menu, no text.</p><p class="flag">Came out sharp, not blurred (needs CSS blur, as in the composite). Mugs are large.</p></div>
+    </div>
+    <div class="card">
+      <div class="img wide"><img src="img/02-alt-hero-dealership.jpg" alt=""></div>
+      <div class="cap"><b><i>2</i>Alt hero: dealership sales office</b><p>Owner in navy polo, advisor holding tablet; screen plain white.</p><p class="flag">Screen is slightly angled (needs a perspective transform for a live page). Desk clutter; bulletin-board papers and wall calendar have blurry fake lines, no readable text.</p></div>
+    </div>
+  </div>
+
+  <h2>People and email banner</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="img"><img src="img/03-team-leader-headshot.jpg" alt=""></div>
+      <div class="cap"><b><i>3</i>Team Leader headshot (example)</b><p>Warm, confident, neutral studio. Square.</p><p class="flag">No problems seen.</p></div>
+    </div>
+    <div class="card">
+      <div class="img"><img src="img/04-sam-headshot.jpg" alt=""></div>
+      <div class="cap"><b><i>4</i>Advisor "Sam" headshot</b><p>Friendly 50s, business casual. Works for site and email signature.</p><p class="flag">No problems seen.</p></div>
+    </div>
+    <div class="card">
+      <div class="img"><img src="img/05-maria-portrait.jpg" alt=""></div>
+      <div class="cap"><b><i>5</i>Client "Maria" in her kitchen</b><p>Real, warm, proud owner.</p><p class="flag">Kitchen background is fairly sharp and busy; small blurry squeeze-bottle labels.</p></div>
+    </div>
+    <div class="card">
+      <div class="img banner"><img src="img/09-email-banner-team.jpg" alt=""></div>
+      <div class="cap"><b><i>9</i>Email hero banner (2:1)</b><p>Owner and staff behind the counter. Made at 16:9 and cropped to 2:1 (there is no 2:1 setting).</p><p class="flag">Hands on the counter look natural. A small blank chalkboard sits at the far left. The owner looks like Maria's twin but isn't the same face.</p></div>
+    </div>
+  </div>
+
+  <h2>Premium social posts and R&amp;D</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="img"><img src="img/06-social-restaurant-dining.jpg" alt=""></div>
+      <div class="cap"><b><i>6</i>Busy restaurant dining room</b><p>Full, warm, servers carrying plates.</p><p class="flag">Crowd faces get soft in the back; tiny ketchup and sauce bottles may show label shapes up close.</p></div>
+    </div>
+    <div class="card">
+      <div class="img"><img src="img/07-social-main-street.jpg" alt=""></div>
+      <div class="cap"><b><i>7</i>Main Street at golden hour</b><p>Brick shops, awnings, lamp posts.</p><p class="flag">Signs came out blank. Golden hour is soft (more late afternoon than glowing sunset).</p></div>
+    </div>
+    <div class="card">
+      <div class="img"><img src="img/08-social-dealership-dusk.jpg" alt=""></div>
+      <div class="cap"><b><i>8</i>Small-town dealership at dusk</b><p>Lot lights on, glowing showroom, wet asphalt.</p><p class="flag">Reads as a modest used-car lot. Grilles look like real makes (no badges shown, but shapes are recognizable).</p></div>
+    </div>
+    <div class="card">
+      <div class="img"><img src="img/10-rd-machine-shop.jpg" alt=""></div>
+      <div class="cap"><b><i>10</i>Machine shop (R&amp;D post)</b><p>Machinist measuring a part with calipers at a CNC mill.</p><p class="flag">Hands look right. Caliper display shows small digits; tool racks are busy.</p></div>
+    </div>  </div>
+</div>
+</body>
+</html>
