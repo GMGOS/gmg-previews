@@ -95,7 +95,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .ms-scrim2{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(12,14,18,.7) 0%,rgba(12,14,18,0) 30%),linear-gradient(0deg,rgba(12,14,18,.82) 0%,rgba(12,14,18,0) 28%)}
 /* hero copy */
 .hero-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%);z-index:5}
-.hero-copy .in,.mo-copy .in,.mo-close .in{max-width:none;margin:0;padding:0 56px 0 clamp(56px,calc(50vw - 584px),160px)}
+.hero-copy .in,.mo-copy .in,.mo-close .in,.mo-real .in{max-width:none;margin:0;padding:0 56px 0 clamp(56px,calc(50vw - 584px),160px)}
 .hero-copy .hbox{max-width:580px}
 .hero-copy .eyebrow{color:#fff}
 .hero-copy h1{font-size:clamp(44px,4.7vw,74px);font-weight:900;letter-spacing:-.04em;line-height:.98;margin:18px 0 22px}
@@ -120,6 +120,21 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .m-full .mo-close{display:block;position:absolute;left:0;right:0;bottom:46px;z-index:5;pointer-events:none}
 .mo-close p{font-size:clamp(28px,2.7vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.12;color:#fff;max-width:760px;opacity:0;text-shadow:0 2px 20px rgba(0,0,0,.5)}
 .mo-close p span{color:#ff6b72;display:block}
+
+/* real results reveal, inside the moment (after spot 4; real clients, not the sample shop) */
+.mo-real,.mo-shade{display:none}
+.m-full .mo-shade{display:block;position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(12,14,18,.9) 0%,rgba(12,14,18,.74) 42%,rgba(12,14,18,.22) 72%,rgba(12,14,18,0) 88%)}
+.m-full .mo-real{display:block;position:absolute;left:0;right:0;top:calc(var(--hdr) + 36px);z-index:5;opacity:0;visibility:hidden;pointer-events:none}
+.rr-h{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.rr-list{list-style:none;display:flex;gap:44px;margin-top:16px;flex-wrap:wrap}
+.rr-list li{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rr-v{display:flex;align-items:baseline;gap:8px}
+.rr-v i{font-style:normal;font-size:15px;font-weight:700;color:rgba(255,255,255,.72)}
+.rr-n{font-size:clamp(44px,4.4vw,68px);font-weight:900;letter-spacing:-.04em;line-height:1;color:#ff6b72;font-variant-numeric:tabular-nums}
+.rr-k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;border-top:2px solid var(--red);padding-top:8px}
+.rr-f{margin-top:18px;font-size:13px;color:rgba(255,255,255,.66)}
+.msl-real{transition:opacity .8s var(--ease),transform .8s var(--ease);margin-top:40px;padding:26px 28px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.msl-real .rr-n{font-size:clamp(40px,6vw,56px)}
 
 /* the credit meter (sample, no dollar figure) */
 .meter{background:rgba(18,18,18,.86);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px 18px 14px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
@@ -161,6 +176,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .cd-list .cd .ok{visibility:hidden}
 .cd-list .cd.on{opacity:1;border-left-color:var(--red)}
 .cd-list .cd.on .ok{visibility:visible}
+.msl-real.wait{opacity:0;transform:translateY(16px)}
 .msl-close{margin-top:40px;font-size:clamp(26px,3.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.14;max-width:820px}
 .msl-close span{color:#ff6b72}
 
@@ -254,6 +270,18 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .res .s{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--soft);border-radius:3px;padding:4px 8px;margin-bottom:10px}
 .res p{color:var(--ink3);font-size:16px}
 .res-note{margin-top:16px;font-size:13px;color:var(--mute)}
+/* testimonials (slider, as on home and Cost Seg) */
+.tst-box{position:relative;background:var(--soft);border-radius:8px;padding:56px 64px;min-height:300px}
+.tst-mark{font-size:120px;line-height:.6;font-weight:900;color:var(--red);height:48px}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.slide.on{opacity:1;visibility:visible}
+.slide q{display:block;font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.3;quotes:none;max-width:900px}
+.slide .who{margin-top:20px;font-size:14px;color:var(--mute);font-weight:600}
+.slide .who b{color:var(--ink)}
+.dots{display:flex;gap:10px;margin-top:22px}
+.dots button{width:28px;height:4px;border:0;border-radius:2px;background:#d5d5d5;cursor:pointer;padding:0}
+.dots button.on{background:var(--red)}
 
 /* finance team (Michelle) */
 .fin{background:var(--ink);color:#fff;position:relative;overflow:hidden}
@@ -355,6 +383,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   .wc-grid{grid-template-columns:repeat(2,1fr)}
   .msl-row{grid-template-columns:1fr}
   .msl-row .meter{max-width:420px}
+  .tst-box{padding:44px 30px}
 }
 @media (max-width:900px){
   .ind-acc{flex-direction:column;height:auto;gap:10px;margin-top:32px}
@@ -416,11 +445,15 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   .lg-grid{grid-template-columns:1fr}
   .lg,.lg:not(:nth-child(3n+1)),.lg:nth-child(2n){padding:22px 0;border-left:0}
   .res .v{font-size:48px}
+  .tst-box{padding:36px 22px;min-height:0}
+  .msl-real{margin-top:28px;padding:20px 18px}
+  .rr-list{flex-direction:column;gap:18px}
+  .rr-h{font-size:12px}
   .adv-btn{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .cra-peek-dot i,.hs-ring,.p-live i,.scroll-cue i{animation:none}
-  .toast,.wc,.wc::before,.mt-bar span::after,.cd-list .cd,.fig-cap,.ind-acc .ip,.ind-acc .ip img,.ind-acc .rng{transition:none}
+  .msl-real,.slide,.toast,.wc,.wc::before,.mt-bar span::after,.cd-list .cd,.fig-cap,.ind-acc .ip,.ind-acc .ip img,.ind-acc .rng{transition:none}
 }
 
 .st-d .st-note{margin-top:8px;font-size:13px;opacity:.7}
@@ -497,6 +530,13 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   </div></div>
   <div class="mo-meter" id="moMeter" aria-hidden="true"></div>
   <div class="mo-close" aria-hidden="true"><div class="in"><p>You've been doing R&amp;D for years. <span>You just never called it that.</span></p></div></div>
+  <!-- real results reveal (after spot 4): real R&D client results, not the sample shop -->
+  <div class="mo-shade" aria-hidden="true"></div>
+  <div class="mo-real"><div class="in"><div class="rr" aria-label="Shops like this one have claimed about $570K (a plastics manufacturer), about $600K (a manufacturer) and about $1.1M (a food processing plant) from the R&amp;D credit. Examples of total client benefit, not typical results.">
+    <p class="rr-h" aria-hidden="true">Shops like this one have claimed:</p>
+    <ul class="rr-list" aria-hidden="true"><li><span class="rr-v"><i>about</i><b class="rr-n" data-to="570">$570K</b></span><span class="rr-k">Plastics manufacturer</span></li><li><span class="rr-v"><i>about</i><b class="rr-n" data-to="600">$600K</b></span><span class="rr-k">Manufacturer</span></li><li><span class="rr-v"><i>about</i><b class="rr-n" data-to="1100">$1.1M</b></span><span class="rr-k">Food processing plant</span></li></ul>
+    <p class="rr-f" aria-hidden="true">Examples of total client benefit, not typical results.</p>
+  </div></div></div>
 </section>
 
 <!-- 2 (phones, tablets, reduced motion). The same moment, unpinned -->
@@ -536,6 +576,11 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
         <li class="cd on" data-i="2"><img src="assets/card-software.webp" alt="A woman at her desk in the shop office updating software" loading="lazy"><div><div class="n">03 · Software</div><h3>Improving your own software</h3><p>Making the system that runs your jobs work better.</p><span class="ok">This counts</span></div></li>
         <li class="cd on" data-i="3"><img src="assets/card-material.webp" alt="A young worker comparing a new material sample with a steel bar" loading="lazy"><div><div class="n">04 · Materials</div><h3>Trying a new material</h3><p>To see if it holds up better or costs less.</p><span class="ok">This counts</span></div></li>
       </ul>
+    </div>
+    <div class="rr msl-real" id="mslReal">
+      <p class="rr-h">Shops like this one have claimed:</p>
+      <ul class="rr-list"><li><span class="rr-v"><i>about</i><b class="rr-n" data-to="570">$570K</b></span><span class="rr-k">Plastics manufacturer</span></li><li><span class="rr-v"><i>about</i><b class="rr-n" data-to="600">$600K</b></span><span class="rr-k">Manufacturer</span></li><li><span class="rr-v"><i>about</i><b class="rr-n" data-to="1100">$1.1M</b></span><span class="rr-k">Food processing plant</span></li></ul>
+      <p class="rr-f">Examples of total client benefit, not typical results.</p>
     </div>
     <p class="msl-close rv">You've been doing R&amp;D for years. <span>You just never called it that.</span></p>
   </div>
@@ -660,19 +705,19 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   </div>
 </section>
 
-<!-- 5. Proof -->
-<section class="sec" id="results">
+<!-- 5. Testimonials (the live R&D page's three quotes, word for word; first name + initial; no photos).
+     The three real results that used to be here now count up inside the moment. -->
+<section class="sec tst" id="results" aria-label="What owners say">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow rv">Real results</div>
-      <h2 class="rv">Shops like yours. Real cash back in the business.</h2>
+    <div class="tst-box rv">
+      <div class="tst-mark" aria-hidden="true">“</div>
+      <div class="slides" id="slides">
+        <figure class="slide on"><q>We uncovered over $350,000 in R&amp;D credits with GMG. Their team handled everything from qualification to documentation, making the process seamless.</q><figcaption class="who"><b>James P.</b>, Managing Partner</figcaption></figure>
+        <figure class="slide"><q>Thanks to GMG, we claimed nearly $200,000 in R&amp;D credits for work we thought wouldn't qualify. Their system made it easy.</q><figcaption class="who"><b>Sara M.</b>, CFO</figcaption></figure>
+        <figure class="slide"><q>GMG helped us secure $415,000 in R&amp;D tax incentives. Their knowledge and streamlined platform saved us time and money.</q><figcaption class="who"><b>Chris D.</b>, Co-Founder</figcaption></figure>
+      </div>
+      <div class="dots" id="dots" role="tablist" aria-label="Choose a testimonial"><button type="button" class="on" aria-label="Testimonial 1"></button><button type="button" aria-label="Testimonial 2"></button><button type="button" aria-label="Testimonial 3"></button></div>
     </div>
-    <div class="res-grid">
-      <div class="res rv-r"><div class="k">Plastics manufacturer</div><div class="v">$<span class="count" data-to="570">570</span>K</div><span class="s">R&amp;D Tax Credit</span><p>from the R&amp;D credit, in a single year.</p></div>
-      <div class="res rv-r"><div class="k">Manufacturer</div><div class="v">$<span class="count" data-to="600">600</span>K</div><span class="s">R&amp;D Tax Credit</span><p>from the R&amp;D credit, for work they were already doing.</p></div>
-      <div class="res rv-r"><div class="k">Food processing plant</div><div class="v">$1.1M</div><span class="s">R&amp;D Tax Credit</span><p>from the R&amp;D credit on their recipes, equipment and process work.</p></div>
-    </div>
-    <p class="res-note rv">Examples of total client benefit, not typical results. Shared without names, because most owners keep their numbers private.</p>
   </div>
 </section>
 
@@ -754,7 +799,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 <!-- 9. Your hometown advisor -->
 <section class="sec adv" id="advisor">
   <div class="wrap adv-grid">
-    <div class="adv-img rv"><img src="assets/advisor-1100.webp" srcset="assets/advisor-700.webp 700w, assets/advisor-1100.webp 1100w" sizes="(max-width:1100px) 92vw, 520px" alt="A local business advisor shaking hands with a cafe owner outside her shop on Main Street" loading="lazy"></div>
+    <div class="adv-img rv"><img src="assets/advisor-rd-1100.webp" srcset="assets/advisor-rd-700.webp 700w, assets/advisor-rd-1100.webp 1100w" sizes="(max-width:1100px) 92vw, 520px" alt="A local business advisor shaking hands with a machine shop owner inside his shop" loading="lazy"></div>
     <div>
       <div class="eyebrow rv">Your hometown advisor</div>
       <h2 class="rv">A nationwide company. A neighbor in your corner.</h2>
@@ -860,6 +905,11 @@ function setMeter(n){
   }
 }
 
+/* real results reveal (inside the moment, after spot 4): counts up to real client results */
+function fmtK(v){ return v >= 1000 ? '$' + (v/1000).toFixed(1) + 'M' : '$' + Math.round(v) + 'K'; }
+function setReal(box, p){ $$('.rr-n', box).forEach(function(n){ n.textContent = fmtK(parseFloat(n.getAttribute('data-to'))*p); }); }
+var moReal = $('.mo-real'), mslReal = $('#mslReal');
+
 function sizeStages(){
   if (FULL) stage.style.setProperty('--sh', Math.max(ms.clientWidth*9/16, ms.clientHeight) + 'px');
   else figStage.style.setProperty('--sh', figStage.clientHeight + 'px');
@@ -936,6 +986,13 @@ function layoutCards(){
 var toast = $('#toast'), tT;
 function showToast(){ toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(function(){ toast.classList.remove('on'); }, 3800); }
 $('#craCta').addEventListener('click', function(e){ e.preventDefault(); showToast(); });
+
+/* ---- testimonials (slider, as on home) ---- */
+var slides = $$('#slides .slide'), dots = $$('#dots button'), cur = 0, sT;
+function slideTo(i){ cur = (i + slides.length) % slides.length; slides.forEach(function(s,k){ s.classList.toggle('on', k === cur); }); dots.forEach(function(d,k){ d.classList.toggle('on', k === cur); }); }
+function slideAuto(){ clearInterval(sT); if (!REDUCE && SHOT === null) sT = setInterval(function(){ slideTo(cur + 1); }, 6500); }
+dots.forEach(function(d,k){ d.addEventListener('click', function(){ slideTo(k); slideAuto(); }); });
+slideAuto();
 
 /* ---- in-page links (with the Cost Seg settle fix) ---- */
 var lenis = null;
@@ -1026,7 +1083,7 @@ function boot(){
     setScan(sp.x);
     var lastN = -1;
     var tl = gsap.timeline({defaults:{ease:'none'}, onUpdate:function(){ var n = hitCount(tl.time(), SD, S0); if (n !== lastN){ lastN = n; setMeter(n); } },
-      scrollTrigger:{trigger:'#ms', start:'top top', end:'+=600%', pin:true, scrub:scrub, anticipatePin:1, invalidateOnRefresh:true,
+      scrollTrigger:{trigger:'#ms', start:'top top', end:'+=700%', pin:true, scrub:scrub, anticipatePin:1, invalidateOnRefresh:true,
       onUpdate:function(st){ if (pushTw && st.progress > 0 && pushTw.progress() < 1) pushTw.progress(1); }}});
     tl.to('.hero-copy', {autoAlpha:0, y:-40, duration:.05, ease:'power1.in'}, 0)
       .to('.scroll-cue', {autoAlpha:0, duration:.02}, 0)
@@ -1049,10 +1106,17 @@ function boot(){
         .to(s.card, {autoAlpha:0, y:-10, duration:.022, ease:'power1.in'}, nxt - .012);
     });
     /* a refresh (resize, fonts, images) re-renders the timeline without callbacks: put the scan line and meter back in step */
-    ScrollTrigger.addEventListener('refresh', function(){ lastN = hitCount(tl.time(), SD, S0); setMeter(lastN); setScan(sp.x); });
+    var rp = {p:0};
+    setReal(moReal, 0);
+    ScrollTrigger.addEventListener('refresh', function(){ lastN = hitCount(tl.time(), SD, S0); setMeter(lastN); setScan(sp.x); setReal(moReal, rp.p); });
     tl.to('.mo-copy p', {autoAlpha:0, duration:.02}, .84)
       .fromTo('.mo-close p', {opacity:0, y:18}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, .87)
-      .to({}, {duration:.08}, .92);
+      /* then the real money: the sample meter and headline step aside, real client results count up */
+      .to('.mo-copy .eyebrow, .mo-copy h2, #moMeter', {autoAlpha:0, y:-14, duration:.03, ease:'power1.in'}, .93)
+      .to('.mo-shade', {opacity:1, duration:.05}, .93)
+      .fromTo(moReal, {autoAlpha:0, y:22}, {autoAlpha:1, y:0, duration:.04, ease:'power2.out'}, .955)
+      .fromTo(rp, {p:0}, {p:1, duration:.09, ease:'power2.out', onUpdate:function(){ setReal(moReal, rp.p); }}, .965)
+      .to({}, {duration:.1}, 1.055);
   } else if (!REDUCE){
     /* ================= the same moment for phones and tablets (plays on its own) ================= */
     gsap.set($$('.lit', figStage), {opacity:0});
@@ -1060,7 +1124,16 @@ function boot(){
     setMeter(0);
     var D = PHONE ? 7 : 6, sp2 = {x:X0 - 2}, lastM = -1;
     setScan(sp2.x);
-    var lt = gsap.timeline({paused:true, onUpdate:function(){ var n = hitCount(lt.time(), D, 0); if (n !== lastM){ lastM = n; setMeter(n); } }, onComplete:function(){ $('#replay').classList.add('on'); }});
+    /* real results wait until the walk-through finishes, then count up (once) */
+    var realDone = false;
+    mslReal.classList.add('wait'); setReal(mslReal, 0);
+    function realRun(){ var o = {p:0}; mslReal.classList.remove('wait'); if (SHOT !== null) return setReal(mslReal, 1); gsap.to(o, {p:1, duration:1.6, delay:.3, ease:'power2.out', onUpdate:function(){ setReal(mslReal, o.p); }}); }
+    function realShow(){
+      if (realDone) return; realDone = true;
+      if (SHOT !== null || mslReal.getBoundingClientRect().top < innerHeight*.92) realRun();
+      else ScrollTrigger.create({trigger:mslReal, start:'top 92%', once:true, onEnter:realRun});
+    }
+    var lt = gsap.timeline({paused:true, onUpdate:function(){ var n = hitCount(lt.time(), D, 0); if (n !== lastM){ lastM = n; setMeter(n); } }, onComplete:function(){ $('#replay').classList.add('on'); realShow(); }});
     lt.set(scanEl, {opacity:1}, 0)
       .fromTo(sp2, {x:X0 - 2}, {x:X1, duration:D, ease:'none', onUpdate:function(){ setScan(sp2.x); }}, 0)
       .to(scanEl, {opacity:0, duration:.3}, D - .1);
@@ -1086,7 +1159,6 @@ function boot(){
     gsap.from(el, {y:26, opacity:0, duration:.95, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 90%'}});
   });
   gsap.from('.rv-c', {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'.wc-grid', start:'top 88%'}});
-  gsap.from('.rv-r', {y:30, opacity:0, duration:.9, ease:'power2.out', stagger:.14, scrollTrigger:{trigger:'.res-grid', start:'top 88%'}});
   gsap.from('.rv-l', {y:24, opacity:0, duration:.85, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'.lg-grid', start:'top 88%'}});
   /* ---- who qualifies ---- */
   gsap.from('#rdAcc .ip', {y:60, opacity:0, duration:1, ease:'expo.out', stagger:.06, scrollTrigger:{trigger:'#rdAcc', start:'top 85%'}});
@@ -1099,14 +1171,6 @@ function boot(){
     }, 3800);
   }});
   if (!FULL) gsap.from('#cdList .cd', {y:20, duration:.8, ease:'power2.out', stagger:.08, scrollTrigger:{trigger:'#cdList', start:'top 92%'}});
-
-  /* ---- proof count-ups ---- */
-  $$('#results .count').forEach(function(el){
-    var to = parseFloat(el.getAttribute('data-to')), o = {v:0};
-    if (SHOT !== null) return;
-    el.textContent = '0';
-    gsap.to(o, {v:to, duration:1.5, ease:'power2.out', onUpdate:function(){ el.textContent = String(Math.round(o.v)); }, scrollTrigger:{trigger:el, start:'top 90%'}});
-  });
 
   /* ---- Tax Management System: loops only while on screen ---- */
   if (SHOT === null) ScrollTrigger.create({trigger:'#panel', start:'top 85%', end:'bottom 10%', onToggle:function(st){ if (st.isActive) sysStart(); else sysStop(); }});
@@ -1140,7 +1204,7 @@ function boot(){
 }
 
 /* reduced motion or no GSAP: the finished picture, nothing moves */
-if (!HAS_GSAP || REDUCE){ setMeter(4); if (figCap) figCap.classList.remove('on'); }
+if (!HAS_GSAP || REDUCE){ setMeter(4); if (figCap) figCap.classList.remove('on'); setReal(mslReal, 1); setReal(moReal, 1); }
 
 var started = false;
 function start(){ if (started) return; started = true; boot(); }
