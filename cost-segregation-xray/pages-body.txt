@@ -270,11 +270,17 @@
   font-size:14px;line-height:1.428571429;color:#333;letter-spacing:normal;text-transform:none;font-weight:400;overflow-wrap:break-word}
 @media (max-width:640px){ #csx .csx-calc{padding:24px 18px} }
 
-#csx .ind-acc .rng{margin:8px 0 0;max-width:440px;font-size:16px;font-weight:500;line-height:1.45;color:rgba(255,255,255,.92);opacity:0;transform:translateY(8px);transition:opacity .5s .25s,transform .6s var(--ease) .25s}
+#csx .ind-acc .rng{display:flex;align-items:flex-start;gap:9px;margin:10px 0 0;max-width:420px;font-size:13px;font-weight:500;letter-spacing:.01em;line-height:1.4;color:rgba(255,255,255,.74);opacity:0;transform:translateY(6px);transition:opacity .5s .3s,transform .6s var(--ease) .3s}
+#csx .ind-acc .rng::before{content:"";flex:none;width:16px;height:2px;margin-top:.62em;background:var(--red)}
 #csx .ind-acc .ip.open .rng{opacity:1;transform:none}
 #csx .ind-acc .ip:not(.open) .rng{display:none}
-@media (max-width:900px){ #csx .ind-acc .rng{font-size:14px} }
+@media (max-width:900px){ #csx .ind-acc .rng{font-size:12px;margin-top:8px} }
 @media (prefers-reduced-motion:reduce){ #csx .ind-acc .rng{transition:none} }
+
+#csx .csx-calc .csx-calc-h{font-family:inherit;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ink);margin:0 0 20px;padding:0}
+#csx .csx-calc .csx-calc-trust{display:flex;align-items:center;gap:10px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink3)}
+#csx .csx-calc .csx-calc-trust::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media (max-width:640px){ #csx .csx-calc .csx-calc-h{font-size:19px;margin-bottom:16px} }
 </style>
 [component row-header-gmg-premium-clientfacing][component asset-sti-site-tracking]
 <div id="csx">
@@ -369,7 +375,7 @@
         <li>A GMG Savings team leader walks you through every number.</li>
       </ul>
     </div>
-    <div class="csx-calc">[component client-creator-calculator redirect="https://gmg.me/pages/client/cra/${clientID}"]</div>
+    <div class="csx-calc"><h3 class="csx-calc-h">Tell us about your business</h3>[component client-creator-calculator redirect="https://gmg.me/pages/client/cra/${clientID}"]<p class="csx-calc-trust">Free · About 60 seconds · No obligation</p></div>
   </div>
 </section>
 

@@ -393,10 +393,11 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   .tile img,.slide,.toast,.ind-acc .ip,.ind-acc .ip img{transition:none}
 }
 
-.ind-acc .rng{margin:8px 0 0;max-width:440px;font-size:16px;font-weight:500;line-height:1.45;color:rgba(255,255,255,.92);opacity:0;transform:translateY(8px);transition:opacity .5s .25s,transform .6s var(--ease) .25s}
+.ind-acc .rng{display:flex;align-items:flex-start;gap:9px;margin:10px 0 0;max-width:420px;font-size:13px;font-weight:500;letter-spacing:.01em;line-height:1.4;color:rgba(255,255,255,.74);opacity:0;transform:translateY(6px);transition:opacity .5s .3s,transform .6s var(--ease) .3s}
+.ind-acc .rng::before{content:"";flex:none;width:16px;height:2px;margin-top:.62em;background:var(--red)}
 .ind-acc .ip.open .rng{opacity:1;transform:none}
 .ind-acc .ip:not(.open) .rng{display:none}
-@media (max-width:900px){ .ind-acc .rng{font-size:14px} }
+@media (max-width:900px){ .ind-acc .rng{font-size:12px;margin-top:8px} }
 @media (prefers-reduced-motion:reduce){ .ind-acc .rng{transition:none} }
 </style>
 </head>
