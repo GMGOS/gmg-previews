@@ -452,6 +452,37 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   </div>
 </section>
 
+<!-- Cash Recovery Analysis form (mimics the live calculator) -->
+<section class="sec cra" id="analysis">
+  <div class="wrap cra-grid">
+    <div class="cra-side">
+      <div class="eyebrow rv">Free Cash Recovery Analysis</div>
+      <h2 class="rv" style="margin-top:16px">Get My Free Cash Recovery Analysis</h2>
+      <p class="lead rv">Free. About 60 seconds. No obligation.</p>
+      <ul class="rv">
+        <li>Answer a few questions about your business and property.</li>
+        <li>Your report builds instantly.</li>
+        <li>A GMG Savings team leader walks you through every number.</li>
+      </ul>
+    </div>
+    <form class="form rv" id="craForm" novalidate>
+      <h3>Tell us about your business</h3>
+      <p class="micro2">Preview of the live calculator. <span class="tag-n" title="On the live page this is the real calculator component">Mock form</span></p>
+      <div class="fgrid">
+        <div class="field full"><label for="f-ind">Industry</label>
+          <select id="f-ind" required><option value="">Select your industry</option><option>Hotel</option><option>Manufacturing</option><option>Restaurant</option><option>Auto Dealership</option><option>Software/IT</option><option>BioTech/BioMed</option><option>Funeral Home</option><option>Accounting/CPA</option><option>Grocery Store</option><option>Architectural/Engineering</option><option>Medical</option><option>Commercial Contractor</option><option>Salon/Spa</option><option>Staffing Company</option><option>Other</option></select></div>
+        <div class="field"><label for="f-emp"># of Employees</label><input id="f-emp" type="number" min="0" inputmode="numeric" placeholder="e.g. 40"></div>
+        <div class="field"><label for="f-bld"># of Buildings</label><input id="f-bld" type="number" min="0" inputmode="numeric" placeholder="e.g. 1"></div>
+        <div class="field full"><span class="lbl" id="own-l">Do you own your building?</span><div class="chips" role="group" aria-labelledby="own-l"><button type="button" class="chip" aria-pressed="false">Yes</button><button type="button" class="chip" aria-pressed="false">No</button></div></div>
+        <div class="field"><label for="f-fn">First name</label><input id="f-fn" type="text" autocomplete="given-name"></div>
+        <div class="field"><label for="f-em">Email</label><input id="f-em" type="email" autocomplete="email"></div>
+      </div>
+      <button class="btn" type="submit">Get My Free Cash Recovery Analysis</button>
+      <p class="prev">This preview doesn't send anything.</p>
+    </form>
+  </div>
+</section>
+
 <!-- 4. Industries -->
 <section class="sec" id="qualifies">
   <div class="wrap">
@@ -616,37 +647,6 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
       <a class="btn ghost" href="#analysis" data-go="#analysis">Let's Talk</a>
     </div>
     <p class="ps rv"><b>P.S.</b> Own more than one building? One analysis covers all of them. <span class="tag-c" title="Confirm">[CONFIRM]</span></p>
-  </div>
-</section>
-
-<!-- Cash Recovery Analysis form (mimics the live calculator) -->
-<section class="sec cra" id="analysis">
-  <div class="wrap cra-grid">
-    <div class="cra-side">
-      <div class="eyebrow rv">Free Cash Recovery Analysis</div>
-      <h2 class="rv" style="margin-top:16px">Get My Free Cash Recovery Analysis</h2>
-      <p class="lead rv">Free. About 60 seconds. No obligation.</p>
-      <ul class="rv">
-        <li>Answer a few questions about your business and property.</li>
-        <li>Your report builds instantly.</li>
-        <li>A GMG Savings team leader walks you through every number.</li>
-      </ul>
-    </div>
-    <form class="form rv" id="craForm" novalidate>
-      <h3>Tell us about your business</h3>
-      <p class="micro2">Preview of the live calculator. <span class="tag-n" title="On the live page this is the real calculator component">Mock form</span></p>
-      <div class="fgrid">
-        <div class="field full"><label for="f-ind">Industry</label>
-          <select id="f-ind" required><option value="">Select your industry</option><option>Hotel</option><option>Manufacturing</option><option>Restaurant</option><option>Auto Dealership</option><option>Software/IT</option><option>BioTech/BioMed</option><option>Funeral Home</option><option>Accounting/CPA</option><option>Grocery Store</option><option>Architectural/Engineering</option><option>Medical</option><option>Commercial Contractor</option><option>Salon/Spa</option><option>Staffing Company</option><option>Other</option></select></div>
-        <div class="field"><label for="f-emp"># of Employees</label><input id="f-emp" type="number" min="0" inputmode="numeric" placeholder="e.g. 40"></div>
-        <div class="field"><label for="f-bld"># of Buildings</label><input id="f-bld" type="number" min="0" inputmode="numeric" placeholder="e.g. 1"></div>
-        <div class="field full"><span class="lbl" id="own-l">Do you own your building?</span><div class="chips" role="group" aria-labelledby="own-l"><button type="button" class="chip" aria-pressed="false">Yes</button><button type="button" class="chip" aria-pressed="false">No</button></div></div>
-        <div class="field"><label for="f-fn">First name</label><input id="f-fn" type="text" autocomplete="given-name"></div>
-        <div class="field"><label for="f-em">Email</label><input id="f-em" type="email" autocomplete="email"></div>
-      </div>
-      <button class="btn" type="submit">Get My Free Cash Recovery Analysis</button>
-      <p class="prev">This preview doesn't send anything.</p>
-    </form>
   </div>
 </section>
 
