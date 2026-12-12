@@ -437,7 +437,7 @@
         <div class="step rv"><div class="num">3</div><div><h3>We do the engineering.</h3><p>Our engineers complete the study and work with your team to put it to use.</p></div></div>
         <a class="btn rv" href="#analysis" data-go="#analysis">Get My Free Cash Recovery Analysis</a>
       </div>
-      <div class="report-gif rv" id="csx-report"><img src="https://media.beefree.cloud/pub/bfra/r215rndw/eoh/0us/ixy/cash_recovery_analysis_transparent.gif" alt="Sample Cash Recovery Analysis" loading="lazy"><span class="report-sample">Sample report</span></div>
+      <div class="report-gif rv" id="csx-report"><img src="https://media.beefree.cloud/pub/bfra/r215rndw/eoh/0us/ixy/cash_recovery_analysis_transparent.gif" alt="Sample Cash Recovery Analysis" loading="lazy"></div>
     </div>
   </div>
 </section>
