@@ -278,7 +278,7 @@ p.down{position:relative;z-index:2;width:fit-content;background:var(--lane);padd
   <div class="key">
     <span><span class="id adv">Advisor ID page</span> ai4sales.com/&lt;slug&gt;/&lt;advisor_id&gt;</span>
     <span><span class="id cli">Client ID page</span> app.ai4sales.com/&lt;slug&gt;/&lt;client_id&gt;</span>
-    <span><b>Source:</b> January Public Launch card + journey.md (Ryan, Dec 3), updated by Ryan Dec 13</span>
+    <span><b>Source:</b> January Public Launch card + journey.md (Ryan, Dec 3), updated by Ryan Dec 13 and Dec 22 (Automations 1 and 3, Stryde-branded Step 3)</span>
   </div>
   <label class="tog"><input type="checkbox" id="autoTog"><span class="sw" aria-hidden="true"></span>Show automations</label>
   <label class="tog"><input type="checkbox" id="socTog"><span class="sw soc" aria-hidden="true"></span>Show social</label>
@@ -393,6 +393,17 @@ p.down{position:relative;z-index:2;width:fit-content;background:var(--lane);padd
         </div><span class="tag">not built</span></div>
         <div class="note"><span class="id adv">Advisor ID</span> so the inviting advisor gets credit (no link = house account).<br><b>Behind the scenes:</b> Client Creator Short makes the client card, adds the product and a tag, and starts the automations.</div>
       </div>
+      <div class="arrow">or, from Automation 3</div>
+      <div class="step" id="s3s">
+        <div class="num">STEP 3 · STRYDE</div><div class="title">Stryde-branded registration page</div>
+        <div class="scr"><div class="bar"><i></i><i></i><i></i></div><div class="in">
+          <div class="cols">
+            <div><div class="h"></div><div class="h" style="width:70%"></div><div class="l"></div><div class="fld">First name</div><div class="fld">Email</div><span class="btn">Save my seat</span></div>
+            <div><div class="vid" style="height:64px;font-size:12px">Stryde + AI4S</div></div>
+          </div>
+        </div><span class="tag">not built</span></div>
+        <div class="note"><span class="id adv">Advisor ID</span> Its own URL. Same as Step 3, but Stryde branded and explains the Stryde + AI for Sales partnership.<br><b>Who lands here:</b> Automation 3 people with no client card. Registering here makes the client card and adds the Registration tag (then Automation 2).</div>
+      </div>
     </div>
     <p class="down">↓ Everyone watches on Step 4: guests from their registration link, and advisors straight from their own client ID link (dev is building client IDs for advisors).</p>
   </section>
@@ -401,9 +412,9 @@ p.down{position:relative;z-index:2;width:fit-content;background:var(--lane);padd
   <section class="lane" id="autolane">
     <div class="lane-h"><h2>Automations</h2><span class="phase">Emails and texts</span></div>
     <div class="augrid">
-      <div id="au1" class="au " style="grid-column:1"><div class="au-m"><span class="mc">Mailchimp</span><span class="plus">+</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l11 8-11 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ActiveCampaign</div><div class="au-t"><span class="au-n">1</span>Invite to the National Call</div><div class="au-w"><b>Who:</b> existing advisors</div><div class="au-tr"><b>Trigger:</b> Manual</div></div>
+      <div id="au1" class="au " style="grid-column:1"><div class="au-m"><span class="mc">Mailchimp</span><span class="plus">+</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l11 8-11 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ActiveCampaign</div><div class="au-t"><span class="au-n">1</span>Invite to the National Call</div><div class="au-w"><b>Who:</b> existing advisors</div><div class="au-tr"><b>Trigger:</b> Manual</div><div class="au-s"><b>1A Mailchimp, before and after the call:</b> from Stryde, sent as Jason. Heather builds it, and also sends nudges from Jason after the call.</div><div class="au-s"><b>1B ActiveCampaign, before and after the call:</b> supporting invites from Stryde, a mix of senders (at least one personal from Ryan). Kendra builds it.</div></div>
       <div id="au2" class="au " style="grid-column:2"><div class="au-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l11 8-11 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ActiveCampaign</div><div class="au-t"><span class="au-n">2</span>Registered → invite to the launch event</div><div class="au-w"><b>Who:</b> everyone who registered</div><div class="au-tr"><b>Trigger:</b> Registration tag</div></div>
-      <div id="au3" class="au " style="grid-column:3"><div class="au-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l11 8-11 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ActiveCampaign</div><div class="au-t"><span class="au-n">3</span>Invite to register</div><div class="au-w"><b>Who:</b> potential advisors we know about</div><div class="au-tr"><b>Trigger:</b> Manual</div></div>
+      <div id="au3" class="au " style="grid-column:3"><div class="au-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l11 8-11 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ActiveCampaign</div><div class="au-t"><span class="au-n">3</span>Invite potential advisors to register</div><div class="au-w"><b>Who:</b> potential advisors we know about, in 3 groups: Facebook funnel people (have a client ID, know Stryde); Underpayment event watchers (know Jason a little); everyone else (only know the Stryde name).</div><div class="au-tr"><b>Trigger:</b> Manual. From Stryde, mostly the company (maybe a mix). Kendra builds it.</div><div class="au-s"><b>↖ Has a client card:</b> clicking adds the Registration tag and goes straight to Step 4 (watch page), then into Automation 2.</div><div class="au-s"><b>↗ No client card:</b> NO Registration tag (we never assume they registered). Goes to the Stryde-branded Step 3 page, registers there, gets a client ID, then flows into Automation 2.</div><div class="au-s"><b>Rule:</b> nothing is sent "from Jason" unless he took part in the content.</div></div>
       <div id="au5" class="au au-post" style="grid-column:4"><div class="au-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l11 8-11 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ActiveCampaign</div><div class="au-t"><span class="au-n">4</span>Post Event</div><div class="au-w"><b>Who:</b> registered but didn't buy</div><div class="au-tr open"><b>Trigger:</b> Fed by 2 and 3 (date based?)</div><div class="au-s"><b>↙ Registered, didn't watch:</b> sent to the launch event replay, with the First AI4S Call as the carrot.</div><div class="au-s"><b>↘ Watched, didn't buy:</b> all about the First AI4S Call: get in before then.</div></div>
       <div id="au4" class="au au-call" style="grid-column:5"><div class="au-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l11 8-11 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ActiveCampaign</div><div class="au-t"><span class="au-n">5</span>Invite to the First AI4S Call</div><div class="au-w"><b>Who:</b> everyone: existing and potential advisors</div><div class="au-tr open"><b>Trigger:</b> Need to map how it's fed</div></div>
     </div>
@@ -541,8 +552,10 @@ p.down{position:relative;z-index:2;width:fit-content;background:var(--lane);padd
     h+=path([[x3,s3.b+4],[x3,my-7],[a2.c,my-7],[a2.c,a2.t-4]],'ac','mac');
     var gy=(al.b+lL.t)/2;
     h+=path([[a2.c,a2.b],[a2.c,gy],[hL.c,gy],[hL.c,hL.t-4]],'ac','mac');
+    h+=path([[a3.c,a3.b],[a3.c,gy+8],[hL.c+40,gy+8],[hL.c+40,hL.t-4]],'ac','mac');
     /* 3: automation 3 up to Step 3 */
-    h+=path([[a3.c,a3.t],[a3.c,my+7],[s3.c+45,my+7],[s3.c+45,s3.b+6]],'ac','mac');
+    /* 3: no client card -> up to the Stryde-branded Step 3; has a client card -> down to Step 4 */
+    var s3s=r('s3s');h+=path([[a3.c,a3.t],[a3.c,my+7],[s3s.c,my+7],[s3s.c,s3s.b+6]],'ac','mac');
     /* 5: Post Event: didn't watch -> launch event replay; watched -> First AI4S Call */
     h+=path([[a5.l+40,a5.b],[a5.l+40,gy],[lL.r-50,gy],[lL.r-50,lL.t-2]],'ac','mac');
     h+=path([[a5.r-40,a5.b],[a5.r-40,lR.t-2]],'tl','mtl');
